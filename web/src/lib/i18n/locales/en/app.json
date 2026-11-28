@@ -369,6 +369,16 @@
       "paused": "Listening to the sounds: paused"
     }
   },
+  "dot": {
+    "ok": "Everything is up to date",
+    "details": "Details",
+    "analyse": "Analyse now",
+    "stop": "Stop the analysis",
+    "pause": "Pause the listening",
+    "resume": "Resume the listening",
+    "downloading": "Downloading the listening model: {pct}%",
+    "audioError": "Listening to sounds: {error}"
+  },
   "report": {
     "title": "Diagnostic report",
     "hint": "If the analysis seems stuck or keeps starting again at the same place: create this report and send it. It holds the version, the size of your base, what is being analysed and where, and the end of the app's journal (file paths). Nothing is sent by the app: you choose to pass it on.",

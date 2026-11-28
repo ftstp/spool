@@ -1,70 +1,110 @@
 <script lang="ts">
-  // The sidebar's status, in two lines that never hide each other: the long work going on in
-  // the background (a full analysis, the listening to the sounds, however many files are
-  // left, even while it waits for the computer or for Live), and the quick checks that keep
-  // what the app shows up to date. A click anywhere opens the details.
+  // The sidebar's status: one dot, quiet on purpose (the app works in the background, it
+  // does not need to be watched).
+  //   green          nothing to do, everything is up to date
+  //   orange, fading the app is reading projects or listening to sounds
+  //   orange, still  work waits (the computer is busy, projects changed with the automatic
+  //                  analysis off)
+  //   grey           the listening is paused by the user
+  //   red            something needs the user (an error): the only state that asks for a look
+  // Hover: one sentence. Click: the details (steps, counts, stop). Right-click: the actions.
+  import * as api from "../api";
   import { app } from "../state.svelte";
   import { t, fmtNum } from "../i18n/index.svelte";
   import { ago, aboutTime } from "../format";
-  import ScanProgress from "./ScanProgress.svelte";
+  import { openMenu, type MenuItem } from "../menu.svelte";
+
+  type Level = "ok" | "work" | "wait" | "paused" | "bad";
 
   const s = $derived(app.scan);
   const a = $derived(s?.audio);
-  const longScan = $derived(!!s?.running && !!s.full);
-  const quick = $derived(!!s?.running && !s.full);
   // what the listening still has to do (renders, then samples), whether it runs right now or not
   const left = $derived(a && a.enabled && a.ready ? Math.max(0, Number(a.renders) - Number(a.analysed)) + Number(a.samples_todo) + Number(a.samples_rest) : 0);
-  const audioState = $derived(!a || !left ? "" : a.paused ? "paused" : a.running ? (a.live ? "live" : "running") : a.busy_wait ? "busy" : "waiting");
-  const audioPct = $derived(a && a.running && a.total ? Math.min(100, Math.round((Number(a.done) / Number(a.total)) * 100)) : null);
-  const quickText = $derived(
-    quick ? t("app.activity.checking") : app.busy ? t("app.status.busy") : s?.error ? t("app.status.error", { error: s.error }) : s?.last ? t("app.status.upToDate", { ago: ago(s.last) }) : "",
+  const audioErr = $derived(a?.enabled && a.error ? a.error : "");
+  const listening = $derived(!!a && (a.downloading || (left > 0 && a.running)));
+  const raw = $derived<Level>(
+    s?.error || audioErr
+      ? "bad"
+      : s?.running || app.busy || listening
+        ? "work"
+        : s?.pending || (left > 0 && !a?.paused)
+          ? "wait"
+          : left > 0 && a?.paused
+            ? "paused"
+            : "ok",
   );
+
+  // A quick check lasts a blink and comes often: the dot turns orange only for work that
+  // lasts, and stays orange a moment between two steps (no flicker).
+  let level = $state<Level>("ok");
+  $effect(() => {
+    const r = raw;
+    if (r === level) return;
+    const wait = r === "work" ? 1200 : level === "work" ? 800 : 0;
+    if (!wait) {
+      level = r;
+      return;
+    }
+    const timer = setTimeout(() => (level = r), wait);
+    return () => clearTimeout(timer);
+  });
+
+  // the one sentence of the hover: what is going on, in the user's words
+  const scanText = $derived(
+    !s?.running
+      ? ""
+      : s.full
+        ? s.total
+          ? `${t("app.activity.long")} : ${fmtNum(s.done)} / ${fmtNum(s.total)}`
+          : t("app.activity.long")
+        : t("app.activity.checking"),
+  );
+  const audioText = $derived.by(() => {
+    if (!a || !a.enabled) return "";
+    if (audioErr) return t("app.dot.audioError", { error: audioErr });
+    if (a.downloading) return t("app.dot.downloading", { pct: a.dl_total ? Math.round((Number(a.dl_done) / Number(a.dl_total)) * 100) : 0 });
+    if (!left) return "";
+    const state = a.paused ? "paused" : a.running ? (a.live ? "live" : "running") : a.busy_wait ? "busy" : "waiting";
+    const eta = a.running && a.eta_s ? ` · ${aboutTime(Number(a.eta_s))}` : "";
+    return `${t(`app.activity.audio.${state}`)} : ${t("app.activity.left", { n: fmtNum(left) })}${eta}`;
+  });
+  const tip = $derived(
+    [
+      s?.error ? t("app.status.error", { error: s.error }) : "",
+      scanText,
+      app.busy && !s?.running ? t("app.status.busy") : "",
+      s?.pending && !s?.running ? t("app.analyse.pendingTip") : "",
+      audioText,
+    ]
+      .filter(Boolean)
+      .join(" · ") || (s?.last ? t("app.status.upToDate", { ago: ago(s.last) }) : t("app.dot.ok")),
+  );
+
   const open = () => (app.audioDetails = !app.audioDetails);
+  const act = (p: Promise<unknown>) => p.catch((e) => app.say(String(e), { error: true }));
+  function menu(e: MouseEvent) {
+    const items: MenuItem[] = [{ label: t("app.dot.details"), run: () => (app.audioDetails = true) }, { sep: true }];
+    if (s?.running) items.push({ label: t("app.dot.stop"), run: () => act(api.cancelScan()) });
+    else items.push({ label: t("app.dot.analyse"), hint: s?.pending ? t("app.analyse.pending") : undefined, run: () => act(api.analyseNow()) });
+    if (a?.enabled && a.ready) items.push({ label: a.paused ? t("app.dot.resume") : t("app.dot.pause"), run: () => act(api.audioPause(!a.paused)) });
+    openMenu(e, items, t("app.activity.title"));
+  }
 </script>
 
-<div class="act" role="button" tabindex="0" aria-expanded={app.audioDetails} title={t("app.activity.open")}
-  onclick={(e) => { if (!(e.target as HTMLElement).closest("button")) open(); }}
-  onkeydown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open())}>
-  {#if longScan}
-    <div class="kind small">{t("app.activity.long")}</div>
-    <ScanProgress />
-  {/if}
-  {#if audioState}
-    <div class="line small two" class:dim={audioState !== "running" && audioState !== "live"}>
-      <i class="dot {audioState}"></i>
-      <span class="wrap">{t(`app.activity.audio.${audioState}`)}</span>
-    </div>
-    {#if audioPct !== null}<div class="bar"><i style:width={audioPct + "%"}></i></div>{/if}
-    <div class="faint small sub num">{t("app.activity.left", { n: fmtNum(left) })}{a && a.running && a.eta_s ? ` · ${aboutTime(Number(a.eta_s))}` : ""}</div>
-  {/if}
-  {#if quickText}<div class="line small quick" class:err={!!s?.error}>
-    {#if quick || app.busy}<span class="spin"></span>{:else}<i class="dot ok"></i>{/if}
-    <span class="ell">{quickText}</span>
-    {#if s?.pending}<span class="faint">{t("app.activity.pending")}</span>{/if}
-  </div>{/if}
-</div>
+<button class="dotb" aria-expanded={app.audioDetails} aria-label={tip} title={tip} onclick={open} oncontextmenu={menu}>
+  <i class="dot {level}"></i>
+</button>
 
 <style>
-  .act { display: grid; gap: 4px; min-width: 0; cursor: pointer; border-radius: 8px; }
-  .act:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .kind { font-weight: 600; color: var(--ink); }
-  .line { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--muted); }
-  .line.dim { color: var(--faint); }
-  .line.err { color: var(--bad); }
-  .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
-  .line.two { align-items: flex-start; }
-  .line.two .dot { margin-top: 4px; }
-  .wrap { min-width: 0; flex: 1; line-height: 1.35; }
-  .num { flex: none; font-variant-numeric: tabular-nums; }
-  .sub { padding-left: 15px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--faint); }
-  .dot.ok { background: var(--ok); }
-  .dot.running, .dot.live { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
-  .dot.busy, .dot.waiting { background: var(--s-draft, #c98500); }
-  .bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; margin-left: 15px; }
-  .bar i { display: block; height: 100%; background: var(--accent); }
-  .spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; flex: none; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes pulse { 50% { opacity: .45; } }
-  @media (prefers-reduced-motion: reduce) { .dot, .spin { animation: none; } }
+  .dotb { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; padding: 0; cursor: pointer; }
+  .dotb:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .dotb:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: block; transition: background-color .6s ease; }
+  .dot.ok { background: color-mix(in srgb, var(--ok) 80%, var(--faint)); }
+  .dot.work, .dot.wait { background: var(--s-draft, #c98500); }
+  .dot.work { animation: fade 3s ease-in-out infinite; }
+  .dot.paused { background: var(--faint); }
+  .dot.bad { background: var(--bad); }
+  @keyframes fade { 50% { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .dot.work { animation: none; } }
 </style>

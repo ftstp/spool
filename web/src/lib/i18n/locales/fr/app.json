@@ -369,6 +369,16 @@
       "paused": "Écoute des sons en pause"
     }
   },
+  "dot": {
+    "ok": "Tout est à jour",
+    "details": "Détails",
+    "analyse": "Analyser maintenant",
+    "stop": "Arrêter l'analyse",
+    "pause": "Mettre l'écoute en pause",
+    "resume": "Reprendre l'écoute",
+    "downloading": "Téléchargement du modèle d'écoute : {pct} %",
+    "audioError": "Écoute des sons : {error}"
+  },
   "report": {
     "title": "Rapport de diagnostic",
     "hint": "Si l'analyse semble bloquée ou recommence toujours au même endroit : crée ce rapport et envoie-le. Il contient la version, la taille de ta base, ce qui est en cours d'analyse et où, et la fin du journal de l'app (des chemins de fichiers). Rien n'est envoyé par l'app : c'est toi qui choisis de le transmettre.",

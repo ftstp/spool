@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.79 (2026-11-28)
+
+- The bottom of the sidebar is quieter: one dot instead of the progress of the analysis. Green, everything is up to date; orange, Spool is working (it fades slowly) or work is waiting; red, something needs you. Hover it for what is going on, click it for the details and the stop button, right-click it to analyse now or pause the listening.
+
+<details><summary>En français</summary>
+
+- Le bas de la barre latérale est plus calme : un point remplace la progression de l'analyse. Vert, tout est à jour ; orange, Spool travaille (le point pulse lentement) ou du travail attend ; rouge, quelque chose demande votre attention. Survolez-le pour savoir ce qui se passe, cliquez pour les détails et le bouton d'arrêt, faites un clic droit pour analyser maintenant ou mettre l'écoute en pause.
+
+</details>
+
 ## 0.1.78 (2026-11-27)
 
 - Where Spool is unsure of a song's style, it asks for a confirmation in one click ("Spool thinks this is dnb. Right?"), at the top of the Your styles page and on the song's sheet: yes, another style, mixed, or I don't know. A few at a time, and only where the answer also helps several songs that sound alike.

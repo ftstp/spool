@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { scanStageText } from "./lib/scanStage";
   import { onMount, untrack } from "svelte";
   import { app } from "./lib/state.svelte";
   import * as api from "./lib/api";
@@ -212,9 +211,6 @@
   const current = $derived(app.releases.filter((r) => !r.date || r.date >= today).slice(0, 20).map((r) => ({ r, s: summary(r, app.songs) })));
   // a song dragged from a list onto one of them: added to it
   let dropRel = $state<string | null>(null);
-  const status = $derived(
-    app.scan?.running ? t("app.status.running") : app.scan?.error ? t("app.status.error", { error: app.scan.error }) : app.scan?.last ? t("app.status.upToDate", { ago: ago(app.scan.last) }) : "",
-  );
 </script>
 
 {#if app.loaded && app.config && !app.config.setup_done}
@@ -270,26 +266,17 @@
     <!-- the songs open are the tabs of the Songs page: not listed here a second time -->
     <div class="grow"></div>
     <UpdateBanner {mini} />
-    <!-- the automatic analysis off (Settings): run it by hand, a dot when projects changed -->
-    {#if app.config && !app.config.auto_analysis}
+    <!-- the automatic analysis off (Settings) and projects changed: run it by hand (also in
+         the status dot's right-click menu, at any time) -->
+    {#if app.config && !app.config.auto_analysis && app.scan?.pending}
       <button class="nav analyse" disabled={app.scan?.running} title={app.scan?.pending ? t("app.analyse.pendingTip") : t("app.analyse.tip")} onclick={() => api.analyseNow()}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" /></svg><span>{t("app.analyse.label")}</span>
-        {#if app.scan?.pending}<i class="dot" aria-label={t("app.analyse.pending")}></i>{/if}
       </button>
     {/if}
     <a class="nav" title={mini ? t("app.nav.settings") : undefined} class:on={page === "settings"} href="#/settings" onclick={toggleSettings}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={SETTINGS_D} /></svg><span>{t("app.nav.settings")}</span>
     </a>
-    <!-- the analysis: its own small block, the fold button below it like a nav entry -->
-    <div class="status" class:run={app.scan?.running} class:err={!!app.scan?.error}
-      title={mini ? (app.scan?.running ? scanStageText(app.scan.stage) : app.busy ? t("app.status.busy") : status) : undefined}>
-      {#if !mini}<ActivityStatus />
-      {:else}
-        {#if app.busy && !app.scan?.running}<span class="spin"></span>{:else}<i class="sd" class:run={app.scan?.running}></i>{/if}
-        {#if !mini}<span class="st" title={app.busy && !app.scan?.running ? t("app.status.busy") : status}>{app.busy && !app.scan?.running ? t("app.status.busy") : status}</span>{/if}
-      {/if}
-    </div>
-    {#if app.audioDetails && !mini}
+    {#if app.audioDetails}
       <div class="audiopop" role="dialog" aria-label={t("app.activity.title")}>
         <button class="x" onclick={() => (app.audioDetails = false)} aria-label={t("common.close")}>✕</button>
         <b class="poptitle">{t("app.activity.title")}</b>
@@ -299,9 +286,13 @@
         <AudioDetails />
       </div>
     {/if}
-    <button class="nav foldb" onclick={fold} title={mini ? t("app.side.expand") : t("app.side.collapse")} aria-label={mini ? t("app.side.expand") : t("app.side.collapse")}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={mini ? "M13 6l6 6-6 6M5 6l6 6-6 6" : "M11 6l-6 6 6 6M19 6l-6 6 6 6"} /></svg><span>{t("app.side.fold")}</span>
-    </button>
+    <!-- the fold button and, at its end, the status dot (above it when folded) -->
+    <div class="foot">
+      <button class="nav foldb" onclick={fold} title={mini ? t("app.side.expand") : t("app.side.collapse")} aria-label={mini ? t("app.side.expand") : t("app.side.collapse")}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={mini ? "M13 6l6 6-6 6M5 6l6 6-6 6" : "M11 6l-6 6 6 6M19 6l-6 6 6 6"} /></svg><span>{t("app.side.fold")}</span>
+      </button>
+      <ActivityStatus />
+    </div>
   </aside>
   <div class="col">
     <!-- the app at work (a regrouping, a move, a page computed): a thin bar at the top, after
@@ -398,7 +389,6 @@
   .cap a { color: inherit; }
   button.nav.analyse { border: 0; background: none; font: inherit; cursor: pointer; text-align: left; width: 100%; position: relative; }
   button.nav.analyse:disabled { opacity: .5; cursor: default; }
-  .analyse .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: auto; }
   .cap.sec { padding-top: 16px; text-transform: none; letter-spacing: 0; }
   .sep { height: 1px; background: var(--line); margin: 8px 12px; }
   .cap a:hover { color: var(--ink); }
@@ -432,17 +422,10 @@
   .mini .nav { flex-direction: column; justify-content: center; gap: 3px; padding: 8px 0 6px; }
   .mini .count { margin: 0; padding: 0 5px; font-size: 10px; line-height: 15px; }
   .upd { display: inline-flex; align-items: center; gap: 8px; }
-  .status { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; padding: 9px 10px; border-radius: 9px; background: color-mix(in srgb, var(--line) 35%, transparent);
-    font-size: 12px; color: var(--muted); line-height: 1.35; }
-  .status.run { display: block; }
-  .status.err { color: var(--bad); }
-  .status { min-width: 0; max-width: 100%; overflow: hidden; }
-  .st { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mini .status, .mini .status.run { display: flex; justify-content: center; padding: 9px 0; background: none; }
+  .foot { display: flex; align-items: center; gap: 4px; }
+  .foot .foldb { flex: 1; min-width: 0; }
+  .mini .foot { flex-direction: column-reverse; gap: 2px; }
   .foldb { border: 0; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; color: var(--faint); }
-  .sd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: block; }
-  .sd.run { background: var(--accent); animation: blink 1s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .35; } }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .top { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 14px; border-bottom: 1px solid var(--line); }
   .top .pill { margin-left: auto; }
