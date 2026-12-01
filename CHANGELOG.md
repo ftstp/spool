@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.80 (2026-12-02)
+
+- The Your styles page could stay on "Loading..." for some libraries: it opens again.
+
+<details><summary>En français</summary>
+
+- La page Tes styles pouvait rester sur « Chargement... » selon les bibliothèques : elle s'ouvre de nouveau.
+
+</details>
+
 ## 0.1.79 (2026-11-28)
 
 - The bottom of the sidebar is quieter: one dot instead of the progress of the analysis. Green, everything is up to date; orange, Spool is working (it fades slowly) or work is waiting; red, something needs you. Hover it for what is going on, click it for the details and the stop button, right-click it to analyse now or pause the listening.

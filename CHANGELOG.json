@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.1.80",
+    "date": "2026-12-02",
+    "notes": {
+      "en": [
+        "The Your styles page could stay on \"Loading...\" for some libraries: it opens again."
+      ],
+      "fr": [
+        "La page Tes styles pouvait rester sur « Chargement... » selon les bibliothèques : elle s'ouvre de nouveau."
+      ]
+    }
+  },
+  {
     "version": "0.1.79",
     "date": "2026-11-28",
     "notes": {

@@ -46,7 +46,8 @@
         // a word of the style starts like the name typed ("orch", "deep"), not a part inside one ("orc" in horrorcore)
         if (!out.includes(s) && s.split(" ").some((w) => w.startsWith(k) || (w.length >= 4 && k.split(" ").includes(w)))) out.push(s);
       }
-    return out.filter((s) => s !== k);
+    // each name once: the list is keyed by name (a name twice stopped the page from drawing)
+    return out.filter((s, i) => s !== k && out.indexOf(s) === i);
   }
   $effect(() => {
     void app.version;

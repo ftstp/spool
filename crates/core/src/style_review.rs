@@ -598,7 +598,9 @@ fn candidates(
         let mut near: Vec<String> = Vec::new();
         if let Some((canon, (_, class, _))) = &best {
             near.push(canon.clone());
-            near.extend(catalog::heard_genres(class).into_iter().take(1).map(String::from));
+            // (not twice: a style heard may be its own genre, "jazz" for jazz; the page keys
+            // its offers by name, a name twice left it loading forever)
+            near.extend(catalog::heard_genres(class).into_iter().take(1).map(String::from).filter(|g| g != canon));
         }
         let others = best.as_ref().map_or(0, |(canon, _)| {
             heard
