@@ -5,6 +5,7 @@
   // wheel over it; a click on the value puts it back.
   import { transposeKey, type Pitch } from "../pitch";
   import { t } from "../i18n/index.svelte";
+  import { openMenu } from "../menu.svelte";
 
   let { p, base = null }: { p: Pitch; base?: string | null } = $props();
   const now = $derived(base ? transposeKey(base, p.semis) : null);
@@ -17,9 +18,14 @@
     node.addEventListener("wheel", on, { passive: false });
     return { destroy: () => node.removeEventListener("wheel", on) };
   }
+  // right-click: the voices' timbre kept or not (for the players that offer it)
+  function menu(e: MouseEvent) {
+    if (!p.setTimbre) return;
+    openMenu(e, [{ label: t("common.pitch.timbre"), hint: t("common.pitch.timbreHint"), checked: !!p.timbre, run: () => p.setTimbre?.(!p.timbre) }], t("common.pitch.label"));
+  }
 </script>
 
-<span class="ctl" title={t("common.pitch.tip")} use:wheel>
+<span class="ctl" title={p.setTimbre ? t("common.pitch.tipTimbre") : t("common.pitch.tip")} use:wheel oncontextmenu={menu} role="group">
   <button class="st" aria-label={t("common.pitch.down")} onclick={() => p.setSemis(p.semis - 1)}>−</button>
   <button class="v" class:changed={p.semis !== 0} aria-label={t("common.pitch.reset")} onclick={() => p.setSemis(0)}>
     <span class="lb">{t("common.pitch.label")}</span>

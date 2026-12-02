@@ -65,7 +65,9 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
   listening, or set by hand), so the playhead and the chords stay in time with it.
 - Switch between the project and its render at the same point, from the player bar, on any
   page.
-- Key control: transpose what plays a semitone at a time, without changing the tempo; the
+- Key and speed changed in one clean pass (Signalsmith Stretch): low notes stay clear and
+  attacks sharp, even at a fifth or at x0.5, and a voice can keep its timbre (right-click the
+  key). Key control: transpose what plays a semitone at a time, without changing the tempo; the
   player bar shows the key heard and the tempo in BPM, with a level meter under the volume
   and, for a render or a sample, the loudness in LUFS under it, so a loud master still reads.
 - The arrangement drawn from the project: tracks coloured by role, clips in place, MIDI
@@ -338,3 +340,6 @@ converted to ONNX by [`tools/clap/export.py`](tools/clap/export.py), and Microso
 Runtime (MIT). Their notices ship with the download.
 
 The recorded piano, strings and brass come from VSCO 2 Community Edition (public domain).
+
+Key and speed changes use Signalsmith Stretch by Geraint Luff (MIT,
+<https://signalsmith-audio.co.uk/code/stretch/>), shipped as `web/public/signalsmith-stretch.mjs`.

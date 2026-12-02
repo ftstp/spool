@@ -4,7 +4,7 @@ import { vol, onVolume } from "./volume.svelte";
 import * as api from "./api";
 import { t, fmtNum } from "./i18n/index.svelte";
 import { clampRate, lockRate, type Tempo } from "./tempo";
-import { clampSemis, pitchNode, setPitch, type Pitch } from "./pitch";
+import { clampSemis, pitchNode, type Pitch, type Shift } from "./pitch";
 
 const PEAKS = new Map<string, number[]>();
 const INFO = new Map<string, Promise<api.AudioInfo | null>>();
@@ -395,7 +395,8 @@ class Player implements Tempo, Pitch {
   t = $state(0);
   len = $state(0);
   error = $state("");
-  /** Faster or slower, the key kept (the browser's own time-stretch): see `tempo.ts`. */
+  /** Faster or slower, the key kept: played faster like a tape, the key put back by the
+   *  shifter (see `#tune`); see `tempo.ts`. */
   rate = $state(1);
   lock = $state(false);
   target = $state<number | null>(null);
@@ -428,50 +429,119 @@ class Player implements Tempo, Pitch {
   #apply() {
     const a = this.#audio;
     if (!a) return;
-    a.preservesPitch = true;
-    a.playbackRate = this.eff;
     a.loop = this.loop;
     a.volume = Math.max(0, Math.min(1, this.volume * vol.v));
+    this.#tune();
   }
   setVolume(v: number) {
     this.volume = v;
     this.#apply();
   }
 
-  /** Higher or lower by semitones, the speed kept. The element goes through the audio
-   *  engine (a transposing worklet) from the first change on; at 0 the worklet lets the
-   *  sound through untouched. */
+  /** Higher or lower by semitones, the speed kept. */
   semis = $state(0);
-  #pctx: AudioContext | null = null;
-  #pnode: AudioWorkletNode | null = null;
-  #routing: Promise<void> | null = null;
+  /** The voice's timbre kept when transposed (a voice moved up no longer sounds like a
+   *  cartoon); off, the timbre follows the key, as on a tape. Kept between launches. */
+  timbre = $state((() => {
+    try {
+      return localStorage.getItem("spool:timbre") === "1";
+    } catch {
+      return false;
+    }
+  })());
   setSemis(n: number) {
     this.semis = clampSemis(n);
-    this.#route();
+    this.#tune();
   }
-  #route() {
-    const a = this.#audio;
-    if (this.#pnode && this.#pctx) return setPitch(this.#pnode, this.#pctx, this.semis);
-    if (!a || !this.semis || this.#routing) return;
-    this.#routing = (async () => {
-      const ctx = (this.#pctx ??= new AudioContext());
-      await ctx.resume().catch(() => {});
-      const node = await pitchNode(ctx, this.semis);
-      if (!node) {
-        this.#routing = null;
-        return;
-      }
-      ctx.createMediaElementSource(a).connect(node);
-      node.connect(ctx.destination);
-      this.#pnode = node;
-      setPitch(node, ctx, this.semis);
-    })();
+  setTimbre(on: boolean) {
+    this.timbre = on;
+    try {
+      localStorage.setItem("spool:timbre", on ? "1" : "0");
+    } catch {
+      /* not kept */
+    }
+    this.#tune();
   }
 
-  /** Where the file is, read from the element itself (`t` is updated only a few times a
-   *  second): what anything played over it is put on. */
+  // ---- speed and key. As recorded (x1, 0 semitones) the element is heard as it is. Else it
+  // plays faster or slower like a tape (its key moving with it) and goes through the shifter,
+  // which moves the key to the one asked: one clean pass for both (the browser's own
+  // time-stretch, then a second shifter on top, smeared the sound at large changes). Until the
+  // shifter is there (a moment, the first time) the browser keeps the key.
+  #pctx: AudioContext | null = null;
+  #msrc: MediaElementAudioSourceNode | null = null;
+  #shift: Shift | null = null;
+  #making: Promise<void> | null = null;
+  /** Where the element's sound goes once the audio engine has it ("" not taken yet). */
+  #path: "" | "straight" | "shifter" = "";
+  #tune() {
+    const a = this.#audio;
+    if (!a) return;
+    const rate = this.eff;
+    const changed = this.semis !== 0 || Math.abs(rate - 1) > 0.001;
+    const sh = this.#shift;
+    if (!changed) {
+      a.preservesPitch = true;
+      a.playbackRate = rate;
+      return this.#via(false);
+    }
+    if (!sh) {
+      // the browser's way meanwhile
+      a.preservesPitch = true;
+      a.playbackRate = rate;
+      if (!this.#making) this.#making = this.#make(a).finally(() => (this.#making = null));
+      return;
+    }
+    if (sh.kind === "old") {
+      // the fallback is too rough to undo a speed change: the browser keeps the key, it moves it
+      a.preservesPitch = true;
+      a.playbackRate = rate;
+      sh.set(this.semis);
+    } else {
+      a.preservesPitch = false;
+      a.playbackRate = rate;
+      sh.set(this.semis, { resampled: 12 * Math.log2(rate), timbre: this.timbre });
+    }
+    this.#via(true);
+  }
+  async #make(a: HTMLAudioElement) {
+    const ctx = (this.#pctx ??= new AudioContext());
+    await ctx.resume().catch(() => {});
+    const sh = await pitchNode(ctx, this.semis);
+    if (!sh || this.#audio !== a) return;
+    this.#msrc ??= ctx.createMediaElementSource(a);
+    this.#shift = sh;
+    this.#tune();
+  }
+  /** The element heard through the shifter, or straight (once it goes through the audio
+   *  engine it stays there: an element can be taken by it only once). */
+  #via(shifted: boolean) {
+    const m = this.#msrc;
+    const sh = this.#shift;
+    if (!m || !this.#pctx) return;
+    const to = shifted && sh ? "shifter" : "straight";
+    if (to === this.#path) return;
+    m.disconnect();
+    // the shifter out of the graph when not heard: not computed for nothing
+    if (to === "shifter" && sh) {
+      sh.node.connect(this.#pctx.destination);
+      m.connect(sh.node);
+    } else {
+      sh?.node.disconnect();
+      m.connect(this.#pctx.destination);
+    }
+    this.#path = to;
+  }
+  /** The shifter's delay, in seconds of the file (0 when the sound goes straight). */
+  #late() {
+    return this.#path === "shifter" && this.#shift ? this.#shift.lat * (this.#audio?.playbackRate || 1) : 0;
+  }
+
+  /** Where the file is heard, read from the element itself (`t` is updated only a few times
+   *  a second): what anything played over it is put on. */
   pos() {
-    return this.#audio?.currentTime ?? this.t;
+    const a = this.#audio;
+    return a ? Math.max(0, a.currentTime - this.#late()) : this.t;
   }
   /** How fast it plays (1: as recorded). */
   speed() {
@@ -484,14 +554,21 @@ class Player implements Tempo, Pitch {
       // read through the audio engine once transposed: the media answer allows it (CORS)
       a.crossOrigin = "anonymous";
       a.preload = "metadata";
-      a.onplay = () => (this.playing = true);
-      a.onpause = () => (this.playing = false);
+      a.onplay = () => {
+        this.playing = true;
+        this.#pctx?.resume().catch(() => {});
+      };
+      // paused: the audio engine asleep too (the shifter computes nothing)
+      a.onpause = () => {
+        this.playing = false;
+        this.#pctx?.suspend().catch(() => {});
+      };
       a.onended = () => {
         this.playing = false;
         // a list playing through: the next song
         if (this.queue && this.queue.cur === this.src && this.queue.i < this.queue.items.length - 1) this.next();
       };
-      a.ontimeupdate = () => (this.t = a.currentTime);
+      a.ontimeupdate = () => (this.t = Math.max(0, a.currentTime - this.#late()));
       a.onloadedmetadata = () => (this.len = a.duration);
       a.onerror = () => {
         this.playing = false;

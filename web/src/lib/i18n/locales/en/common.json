@@ -61,7 +61,10 @@
     "tip": "Transpose what plays, a semitone at a time, without changing the tempo (mouse wheel over it; click: original key)",
     "label": "Key",
     "orig": "Original",
-    "from": "{key} {n}"
+    "from": "{key} {n}",
+    "timbre": "Keep the voices' timbre",
+    "timbreHint": "A transposed voice keeps its colour, no cartoon effect",
+    "tipTimbre": "Transpose what plays, a semitone at a time, without changing the tempo (mouse wheel over it; click: original key; right-click: keep the voices' timbre)"
   },
   "fav": {
     "on": "Add to favourites",

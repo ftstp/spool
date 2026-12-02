@@ -7,7 +7,7 @@ import * as api from "./api";
 import { t } from "./i18n/index.svelte";
 import { player, exclusive, queueHooks } from "./player.svelte";
 import { clampRate, lockRate, type Tempo } from "./tempo";
-import { clampSemis, pitchNode, pitchReady, setPitch, type Pitch } from "./pitch";
+import { clampSemis, LAT, pitchNode, pitchReady, type Pitch, type Shift } from "./pitch";
 import { vol, onVolume } from "./volume.svelte";
 import type { Patch } from "./patch";
 import { playInst, loadInst, INSTS, type Inst } from "./instruments";
@@ -924,6 +924,8 @@ class MidiPlayer implements Tempo, Pitch {
       }
       const ctx = (this.#ctx ??= new AudioContext());
       await ctx.resume();
+      // transposed from the start: its samples go through the shifter (see #audioIn)
+      this.#shifted = this.semis !== 0;
       this.#bus = this.#newBus(ctx);
       this.#start = ctx.currentTime + 0.05 + Math.max(0, opts.startIn ?? 0);
       this.#used = this.eff;
@@ -1014,7 +1016,9 @@ class MidiPlayer implements Tempo, Pitch {
   #pumpAudio(ctx: AudioContext, bus: GainNode, song: Song, ahead: number, r: number) {
     const segs = song.audio;
     if (!segs) return;
-    while (this.#aidx < segs.length && this.#start + segs[this.#aidx].t / r < ahead) {
+    // through the shifter a piece starts LAT earlier: it is looked at that much earlier too
+    const early = this.#shifted ? LAT : 0;
+    while (this.#aidx < segs.length && this.#start + segs[this.#aidx].t / r - early < ahead) {
       this.#startPiece(ctx, bus, segs[this.#aidx++], r);
     }
   }
@@ -1024,8 +1028,10 @@ class MidiPlayer implements Tempo, Pitch {
     if (streamed(x.url)) return this.#streamPiece(ctx, bus, x, r);
     const buf = DECODED.get(x.url);
     const now = ctx.currentTime;
-    let begin = this.#start + x.t / r;
-    const end = this.#start + (x.t + x.d) / r;
+    // through the shifter: started its delay earlier, heard on time with the notes
+    const early = this.#shifted ? LAT : 0;
+    let begin = this.#start + x.t / r - early;
+    const end = this.#start + (x.t + x.d) / r - early;
     if (!buf || end <= now + 0.01) return;
     const speed = x.rate * r;
     let off = x.off;
@@ -1050,8 +1056,9 @@ class MidiPlayer implements Tempo, Pitch {
   #streams = new Set<{ a: HTMLAudioElement; timers: ReturnType<typeof setTimeout>[]; node: MediaElementAudioSourceNode | null }>();
   #streamPiece(ctx: AudioContext, bus: GainNode, x: NonNullable<Song["audio"]>[number], r: number) {
     const now = ctx.currentTime;
-    let begin = this.#start + x.t / r;
-    const end = this.#start + (x.t + x.d) / r;
+    const early = this.#shifted ? LAT : 0;
+    let begin = this.#start + x.t / r - early;
+    const end = this.#start + (x.t + x.d) / r - early;
     if (end <= now + 0.01) return;
     const speed = x.rate * r;
     let off = x.off;
@@ -1117,16 +1124,21 @@ class MidiPlayer implements Tempo, Pitch {
     }
     this.#streams.clear();
   }
-  #audioBus: { bus: GainNode; g: GainNode; p: AudioWorkletNode | null; pending?: boolean } | null = null;
+  #audioBus: { bus: GainNode; g: GainNode; p: Shift | null; pending?: boolean } | null = null;
+  /** The project's samples go through the shifter (transposed during this play, even if back
+   *  at 0 since): they are started LAT earlier, so they stay with the synth's notes. */
+  #shifted = false;
   // the samples a little under the synth's notes, on the same output (faded with it)
   #audioIn(ctx: AudioContext, bus: GainNode) {
     if (this.#audioBus?.bus !== bus) {
       const g = ctx.createGain();
       g.gain.value = 0.7;
-      g.connect(bus);
       this.#audioBus = { bus, g, p: null };
       void pitchReady(ctx);
-      if (this.semis) void this.#pitchAudio(ctx, this.#audioBus);
+      // shifted: heard only through the shifter (a moment to make it, the pieces starting
+      // LAT early are not heard ahead meanwhile)
+      if (this.#shifted) void this.#pitchAudio(ctx, this.#audioBus);
+      else g.connect(bus);
     }
     return this.#audioBus.g;
   }
@@ -1699,21 +1711,38 @@ class MidiPlayer implements Tempo, Pitch {
   /** Transposed by semitones (drums stay as they are), -24 to +24. */
   setSemis(n: number) {
     this.semis = clampSemis(n);
-    // the project's samples: through the transposing worklet (its notes move themselves)
-    if (this.#ctx && this.#audioBus?.p) setPitch(this.#audioBus.p, this.#ctx, this.semis);
-    else if (this.#ctx && this.#audioBus && this.semis) void this.#pitchAudio(this.#ctx, this.#audioBus);
+    // the project's samples: through the shifter (its notes move themselves)
+    if (this.#audioBus?.p) return this.#audioBus.p.set(this.semis);
+    if (!this.semis || this.#shifted) return;
+    this.#shifted = true;
+    // playing: started again where it is, its samples now LAT early through the shifter
+    const ctx = this.#ctx;
+    const song = this.#song;
+    if (this.playing && ctx && song?.audio?.length && song.len) void this.seek(((ctx.currentTime - this.#start) * this.#used) / song.len);
+    else if (ctx && this.#audioBus) void this.#pitchAudio(ctx, this.#audioBus);
   }
-  async #pitchAudio(ctx: AudioContext, ab: { bus: GainNode; g: GainNode; p: AudioWorkletNode | null }) {
+  /** One shifter for the player, moved to each new bus (a seek makes one): a new one each
+   *  time would pile up, each holding its memory. */
+  #shiftOf: { ctx: AudioContext; p: Promise<Shift | null>; from: GainNode | null } | null = null;
+  async #pitchAudio(ctx: AudioContext, ab: { bus: GainNode; g: GainNode; p: Shift | null; pending?: boolean }) {
     if (ab.p || ab.pending) return;
     ab.pending = true;
-    const p = await pitchNode(ctx, this.semis);
+    if (this.#shiftOf?.ctx !== ctx) this.#shiftOf = { ctx, p: pitchNode(ctx, this.semis), from: null };
+    const sh = this.#shiftOf;
+    const p = await sh.p;
     ab.pending = false;
-    if (!p || this.#audioBus !== ab) return;
+    if (this.#audioBus !== ab) return;
     ab.g.disconnect();
-    ab.g.connect(p);
-    p.connect(ab.bus);
+    // none could load: heard as is
+    if (!p) return void ab.g.connect(ab.bus);
+    // the bus before (fading out) lets go of it
+    sh.from?.disconnect();
+    p.node.disconnect();
+    ab.g.connect(p.node);
+    p.node.connect(ab.bus);
+    p.set(this.semis);
+    sh.from = ab.g;
     ab.p = p;
-    setPitch(p, ctx, this.semis);
   }
 
   /** The sound changed: the next notes play with it. */

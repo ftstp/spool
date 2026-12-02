@@ -61,7 +61,10 @@
     "tip": "Transposer ce qui est lu, demi-ton par demi-ton, sans changer le tempo (molette dessus ; clic : tonalité d'origine)",
     "label": "Tonalité",
     "orig": "Origine",
-    "from": "{key} {n}"
+    "from": "{key} {n}",
+    "timbre": "Garder le timbre des voix",
+    "timbreHint": "Une voix transposée garde sa couleur, sans effet dessin animé",
+    "tipTimbre": "Transposer ce qui est lu, demi-ton par demi-ton, sans changer le tempo (molette dessus ; clic : tonalité d'origine ; clic droit : garder le timbre des voix)"
   },
   "fav": {
     "on": "Ajouter aux favoris",

@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.83 (2026-12-02)
+
+- Changing the key or the speed sounds much better: one clean pass for both, with clear low notes and sharp attacks, even a fifth up or down or at half speed. Right-click the key to keep a voice's timbre when you transpose it (no cartoon effect).
+
+<details><summary>En français</summary>
+
+- Changer la tonalité ou la vitesse sonne beaucoup mieux : un seul traitement pour les deux, des graves nets et des attaques franches, même à une quinte d'écart ou à mi-vitesse. Un clic droit sur la tonalité garde le timbre d'une voix transposée (plus d'effet dessin animé).
+
+</details>
+
 ## 0.1.82 (2026-12-02)
 
 - A calmer start: nothing shows up by itself in the first seconds, then messages come one at a time. A new version is offered as a small pill beside the status dot instead of a card. Messages are shorter, and an error stays until you close it.
