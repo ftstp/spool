@@ -86,9 +86,9 @@
   h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 12px 0 4px; }
   .classhead { display: flex; align-items: center; gap: 10px; }
   .classhead h3 { flex: 1; }
-  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 2px 6px; font: inherit; font-size: 12px; }
+  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 2px 6px; font: inherit; font-size: 12px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  li { display: grid; grid-template-columns: 24px auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 7px; cursor: grab; }
+  li { display: grid; grid-template-columns: 24px auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 6px; border-radius: var(--r); cursor: grab; }
   li:hover { background: var(--accent-bg); }
   li.on { background: color-mix(in srgb, var(--rec) 12%, transparent); }
   .pl { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }

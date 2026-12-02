@@ -116,7 +116,7 @@
 <style>
   .cm { display: flex; flex-direction: column; gap: 4px; }
   .new { display: flex; gap: 6px; align-items: center; }
-  .new input, .ed { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 3px 8px; font: inherit; font-size: 13px; }
+  .new input, .ed { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 3px 8px; font: inherit; font-size: 13px; }
   .new input:focus, .ed:focus { border-color: var(--accent); outline: 0; }
   .src { margin: 8px 0 2px; font-weight: 600; display: flex; gap: 6px; align-items: baseline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }

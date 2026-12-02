@@ -94,7 +94,7 @@
   .nm { min-width: 0; }
   .dir { min-width: 0; }
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tag { padding: 0 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tag { padding: 0 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
   .tag.missing, .miss { color: var(--bad, #c55); }
   .tag.missing { border-color: currentColor; }
   h3 { margin: 10px 0 2px; }

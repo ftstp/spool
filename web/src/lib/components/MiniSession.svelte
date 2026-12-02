@@ -1203,10 +1203,10 @@
 {/if}
 
 <style>
-  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 3px 6px; font: inherit; font-size: 12.5px; max-width: 280px; }
+  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 3px 6px; font: inherit; font-size: 12.5px; max-width: 280px; }
   /* the whole arrangement in the sheet (no scroller of its own): its timeline and chords stay
      in sight under the section's title while the sheet scrolls by, ready for a click */
-  .grid { --stick: calc(var(--sheet-top, 0px) + var(--fh-h, 0px)); display: grid; grid-template-columns: 210px minmax(0, 1fr); margin-top: 10px; overflow: clip; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+  .grid { --stick: calc(var(--sheet-top, 0px) + var(--fh-h, 0px)); display: grid; grid-template-columns: 210px minmax(0, 1fr); margin-top: 10px; overflow: clip; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); }
   .names { z-index: 2; background: var(--panel2); border-right: 1px solid var(--line); }
   .corner { height: 32px; border-bottom: 1px solid var(--line); position: sticky; top: var(--stick); background: var(--panel2); z-index: 3; }
   /* a track's sound: its role's colour; set by hand, a ring and the sound's name */

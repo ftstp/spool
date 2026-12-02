@@ -235,10 +235,9 @@
   .loop:hover { color: var(--ink); }
   .loop.on { color: var(--ink); background: var(--accent-bg); }
   .x { border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 0 4px; }
-  .srcs { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .srcs button { border: 0; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }
-  .srcs button + button { border-left: 1px solid var(--line); }
-  .srcs button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .srcs { display: inline-flex; flex: none; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .srcs button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+  .srcs button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .srcs button:disabled { opacity: .6; cursor: wait; }
   .x:hover { color: var(--ink); }
   .volv { display: inline-flex; flex-direction: column; gap: 3px; flex: none; }

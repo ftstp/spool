@@ -60,7 +60,7 @@
   .sortmenu { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 10px 56px; background: var(--panel2); border-top: 1px solid var(--line); }
   .line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .line:empty { display: none; }
-  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; padding: 2px 10px; cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
   .chip:hover:not(:disabled) { border-color: var(--accent); }
   .chip.on { background: var(--accent-bg); border-color: var(--accent); }
   .chip.plain { border-style: dashed; }

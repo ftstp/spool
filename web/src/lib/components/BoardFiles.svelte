@@ -54,7 +54,7 @@
 
 <style>
   .bf { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 20px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 7px; cursor: pointer; font-size: 12.5px; }
+  li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 20px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: var(--r); cursor: pointer; font-size: 12.5px; }
   li:hover { background: var(--panel2); }
   .pl { width: 24px; height: 24px; border-radius: 50%; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .pl:hover { color: var(--ink); background: var(--panel); }

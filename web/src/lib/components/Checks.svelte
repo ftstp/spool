@@ -138,7 +138,7 @@
   .check:hover .x, .x:focus-visible { opacity: 1; }
   .x:hover { color: var(--ink); }
   .add { display: flex; gap: 6px; margin-top: 8px; }
-  .add input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 7px; padding: 4px 8px; font: inherit; font-size: 13px; }
+  .add input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: var(--r); padding: 4px 8px; font: inherit; font-size: 13px; }
   .add input:focus { outline: 0; border-color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .box { transition: none; } }
 </style>

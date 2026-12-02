@@ -120,7 +120,7 @@
 <style>
   /* one row: the button, the source, the waveform and the time on one line, centred on the
      waveform; what the render is, under it */
-  .tp { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "pp top srcs mid time" ". . . sub sub"; align-items: center; column-gap: 12px; row-gap: 2px; padding: 6px 12px 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .tp { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "pp top srcs mid time" ". . . sub sub"; align-items: center; column-gap: 12px; row-gap: 2px; padding: 6px 12px 5px; border-radius: var(--radius); background: var(--panel); }
   .tp > .pp { grid-area: pp; }
   .tp > .top { grid-area: top; }
   .tp > .srcs { grid-area: srcs; }
@@ -133,10 +133,9 @@
   .pp:disabled { background: var(--line); color: var(--faint); cursor: default; }
   .top { width: 26px; height: 26px; margin-left: -6px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .top:hover { background: var(--panel2); color: var(--ink); }
-  .srcs { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .srcs button { border: 0; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }
-  .srcs button + button { border-left: 1px solid var(--line); }
-  .srcs button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .srcs { display: inline-flex; flex: none; padding: 2px; gap: 2px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .srcs button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 3px 9px; cursor: pointer; font: inherit; font-size: 12px; }
+    .srcs button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .mid { flex: 1; min-width: 0; }
   .prog { height: 40px; border-radius: 6px; background: var(--panel2); cursor: pointer; position: relative; overflow: hidden; }
   .prog i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--accent) 35%, transparent); border-right: 2px solid var(--rec); }

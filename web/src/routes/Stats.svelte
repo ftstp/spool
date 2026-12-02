@@ -45,9 +45,9 @@
 </div>
 
 <style>
-  .page { padding: 24px 28px 60px; }
+  .page { padding: 28px 32px 64px; }
   .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 16px; }
   .sub { margin: 0; }
-  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; align-items: start; }
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 32px 28px; align-items: start; }
   .libwrap { grid-column: 1 / -1; }
 </style>

@@ -25,7 +25,7 @@
 </button>
 
 <style>
-  .live { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; cursor: pointer; font: inherit; font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+  .live { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); cursor: pointer; font: inherit; font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s; }
   .live.sm { padding: 2px 7px; font-size: 11.5px; }
   .live.md { padding: 6px 12px; font-size: 13px; }
   .live svg rect { fill: currentColor; }

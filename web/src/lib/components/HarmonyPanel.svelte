@@ -181,12 +181,11 @@
   .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
   .harm { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 18px; margin-top: 8px; align-items: start; }
   .harm.solo { grid-template-columns: 1fr; }
-  .views { display: inline-flex; margin-top: 14px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-  .views button { border: 0; background: none; color: var(--muted); padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12px; }
-  .views button + button { border-left: 1px solid var(--line); }
-  .views button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .views { display: inline-flex; margin-top: 14px; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .views button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+  .views button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; }
-  .dc { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; text-align: left; border-top-width: 3px; }
+  .dc { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 8px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; text-align: left; border-top-width: 3px; }
   .dc[data-fn="T"] { border-top-color: #3fb38a; }
   .dc[data-fn="SD"] { border-top-color: #4f8fe0; }
   .dc[data-fn="D"] { border-top-color: #e0604f; }
@@ -213,13 +212,12 @@
   .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
   .top h3 { margin: 0; font-size: 15px; }
   .filters { display: flex; gap: 6px; align-items: center; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-  .seg button { border: 0; background: none; color: var(--muted); padding: 3px 8px; cursor: pointer; font: inherit; font-size: 12px; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
-  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 3px 6px; font: inherit; font-size: 12px; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 3px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
+  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 3px 6px; font: inherit; font-size: 12px; }
   ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 300px; overflow-y: auto; }
-  li { display: grid; grid-template-columns: 24px 70px 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 7px; cursor: pointer; font-size: 13px; }
+  li { display: grid; grid-template-columns: 24px 70px 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: var(--r); cursor: pointer; font-size: 13px; }
   li:hover { background: var(--panel2); }
   .pl { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--accent-bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
   .pl:hover { background: var(--accent); color: var(--on-accent); }

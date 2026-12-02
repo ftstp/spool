@@ -209,19 +209,19 @@
 <style>
   /* at the right end of the header, whatever is before it */
   .kb { position: relative; flex: none; margin-left: auto; }
-  .ib { position: relative; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .ib { position: relative; width: 34px; height: 34px; border: 0; border-radius: var(--r); background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
   .ib svg { width: 20px; height: 20px; }
   .ib:hover, .ib.on { background: var(--panel2); color: var(--ink); }
   .ib.off { opacity: .5; }
   .ib.off::after { content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 1.6px; background: currentColor; transform: rotate(-35deg); }
   .dot { position: absolute; top: 6px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--bg, var(--panel)); transition: transform .1s; }
   .dot.hit { transform: scale(1.4); background: var(--accent); }
-  .pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 1500; width: 360px; max-height: min(640px, 80vh); overflow: auto; padding: 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .28); display: flex; flex-direction: column; gap: 10px; }
+  .pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 1500; width: 360px; max-height: min(640px, 80vh); overflow: auto; padding: 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .28); display: flex; flex-direction: column; gap: 10px; }
   .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   h3 { margin: 0; font-size: 14px; }
   .sw { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; color: var(--muted); }
-  .tabs { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); width: fit-content; }
-  .tabs button { border: 0; background: none; padding: 3px 12px; border-radius: 7px; cursor: pointer; color: var(--muted); font: inherit; font-size: 12.5px; }
+  .tabs { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); width: fit-content; }
+  .tabs button { border: 0; background: none; padding: 3px 12px; border-radius: var(--r); cursor: pointer; color: var(--muted); font: inherit; font-size: 12.5px; }
   .tabs button.sel { background: var(--panel); color: var(--ink); font-weight: 600; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .row select { max-width: 200px; }
@@ -231,14 +231,14 @@
   .sounds.orch { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .sounds.orch button { padding: 4px 6px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .grp { margin: 2px 0 -6px; }
-  .sounds button { border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); padding: 6px 8px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .sounds button { border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--ink); padding: 6px 8px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
   .sounds button:hover { border-color: var(--faint); }
   .sounds button.sel { border-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
   .state { margin: 0; color: var(--ok); }
   .warn { color: var(--fix); margin: 0; }
   p { margin: 0; }
   .hist { display: flex; flex-direction: column; gap: 6px; }
-  .take { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+  .take { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 8px; }
   .take.kept { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
   .tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) 60px auto auto; align-items: center; gap: 8px; }
   .pp { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; }

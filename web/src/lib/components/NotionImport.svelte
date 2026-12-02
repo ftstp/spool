@@ -126,14 +126,14 @@
   .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
   .cols { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-  .col { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 10px; align-items: center; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 10px; align-items: center; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); }
   .cn { display: flex; flex-direction: column; min-width: 0; }
   .col select { font-size: 12.5px; padding: 3px 6px; }
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); margin: 4px 0 8px; }
-  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: 7px; cursor: pointer; color: var(--muted); }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); margin: 4px 0 8px; }
+  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: var(--r); cursor: pointer; color: var(--muted); }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
-  .rows { max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; margin-bottom: 10px; }
+  .rows { max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r); padding: 4px 8px; margin-bottom: 10px; }
   .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 2px 0; }
   .opt { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
   .acts { display: flex; justify-content: flex-end; gap: 8px; }

@@ -86,8 +86,8 @@
     display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); padding: 18px 20px; }
   h2 { margin: 0; font-size: 16px; }
   p { margin: 0; }
-  .list { overflow: auto; min-height: 120px; max-height: 340px; border: 1px solid var(--line); border-radius: 9px; padding: 4px; }
-  .row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--ink); text-align: left; }
+  .list { overflow: auto; min-height: 120px; max-height: 340px; border: 1px solid var(--line); border-radius: var(--r); padding: 4px; }
+  .row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: var(--r); cursor: pointer; color: var(--ink); text-align: left; }
   .row:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
   .row.on { background: var(--accent-bg); }
   .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }

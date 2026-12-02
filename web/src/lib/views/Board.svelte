@@ -67,18 +67,18 @@
 
 <style>
   .kanban { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(188px, 1fr); gap: 10px; padding: 14px 18px 18px; overflow-x: auto; }
-  .kcol { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); background: var(--panel2); border: 1px solid var(--line); transition: border-color .15s, background-color .15s; }
+  .kcol { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); background: color-mix(in srgb, var(--ink) 2.5%, transparent); border: 1px solid transparent; transition: border-color .15s, background-color .15s; }
   .kcol.drop { border-color: var(--accent); background: var(--accent-bg); }
   .khead { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 6px; font-weight: 600; }
   .klist { flex: 1; overflow-y: auto; padding: 4px 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .kcard { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); color: inherit; cursor: grab; transition: border-color .15s, opacity .15s; }
-  .kcard:hover { border-color: var(--faint); }
+  .kcard { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: var(--r); background: var(--panel); border: 1px solid transparent; color: inherit; cursor: grab; transition: border-color .15s, background-color .15s, opacity .15s; }
+  .kcard:hover { background: color-mix(in srgb, var(--ink) 4%, var(--panel)); }
   .kcard.dragging { opacity: .4; }
   .b { min-width: 0; flex: 1; }
   .a { position: relative; }
   .pb { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .15s; }
   .kcard:hover .pb, .pb:focus-within, .pb:has(:global(.play.on)) { opacity: 1; }
-  .t { font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t { font-weight: 500; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .m { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .f { display: flex; gap: 8px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; }
   .f .faint { margin-left: auto; }

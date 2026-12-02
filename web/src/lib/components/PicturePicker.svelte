@@ -115,10 +115,10 @@
     display: flex; flex-direction: column; gap: 10px; overflow: hidden; outline: none; }
   h2 { margin: 0; font-size: 16px; }
   h3 { margin: 4px 0 0; font-weight: 500; }
-  .drop { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px dashed var(--line); border-radius: 10px; transition: background-color .15s, border-color .15s; }
+  .drop { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r); transition: background-color .15s, border-color .15s; }
   .drop.over { border-color: var(--accent); background: var(--accent-bg); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-rows: 104px; gap: 8px; overflow-y: auto; min-height: 0; padding: 2px; align-content: start; }
-  .pic { height: 100%; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--panel2); }
+  .pic { height: 100%; padding: 0; border: 2px solid transparent; border-radius: var(--r); overflow: hidden; cursor: pointer; background: var(--panel2); }
   .pic:hover { border-color: var(--faint); }
   .pic.on { border-color: var(--accent); }
   .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }

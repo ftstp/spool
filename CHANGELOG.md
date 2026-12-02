@@ -5,6 +5,18 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.82 (2026-12-02)
+
+- A calmer start: nothing shows up by itself in the first seconds, then messages come one at a time. A new version is offered as a small pill beside the status dot instead of a card. Messages are shorter, and an error stays until you close it.
+- A new look: a new typeface, pages without boxes or outlines, quieter colours and charts, and a song or a release without a cover shows a small waveform of its own instead of a coloured letter.
+
+<details><summary>En français</summary>
+
+- Un démarrage plus calme : rien ne s'affiche de lui-même pendant les premières secondes, puis les messages arrivent un par un. Une nouvelle version est proposée par une petite pastille à côté du point de statut, plutôt que par un encadré. Les messages sont plus courts, et une erreur reste affichée jusqu'à ce que vous la fermiez.
+- Un nouveau visuel : une nouvelle police, des pages sans boîtes ni contours, des couleurs et des graphiques plus discrets, et un morceau ou une sortie sans pochette affiche sa propre petite forme d'onde au lieu d'une lettre colorée.
+
+</details>
+
 ## 0.1.81 (2026-12-02)
 
 - On the Your styles page, when a group of songs is not the style Spool thought, one click files them under the style you hear ("These are chillwave songs"); untick the songs that do not belong.

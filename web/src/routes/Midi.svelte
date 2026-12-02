@@ -267,17 +267,17 @@
   .from { margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: var(--accent-bg); color: var(--ink); }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .search { width: 240px; }
-  .bar input, .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; }
+  .bar input, .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 6px 10px; font: inherit; }
   .bpm input { width: 86px; }
   .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }
   .cats { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; }
-  .cats button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; color: var(--ink); text-align: left; padding: 6px 10px; border-radius: 8px; cursor: pointer; font: inherit; transition: background-color .15s; }
+  .cats button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; color: var(--ink); text-align: left; padding: 6px 10px; border-radius: var(--r); cursor: pointer; font: inherit; transition: background-color .15s; }
   .cats button:hover:not(:disabled) { background: var(--panel); }
   .cats button.on { background: var(--accent-bg); font-weight: 600; }
   .cats button:disabled { color: var(--faint); cursor: default; }
   .cats .n { color: var(--faint); font-variant-numeric: tabular-nums; font-weight: 400; }
   .cats .hint { margin: 12px 10px 0; line-height: 1.45; }
-  .list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  .list { display: flex; flex-direction: column; border: 1px solid transparent; border-radius: var(--radius); background: var(--panel); overflow: hidden; }
   .row { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto minmax(0, 220px) 52px 64px 60px auto; align-items: center; gap: 12px; padding: 6px 12px 6px 8px; border-top: 1px solid var(--line); }
   .row.on { background: var(--accent-bg); }
   .prog { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); pointer-events: none; }
@@ -300,13 +300,12 @@
   .row.sel:not(.on) { background: var(--panel2); }
   .name, .folder, .chords { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mine { margin-left: 8px; padding: 0 6px; border-radius: 6px; background: var(--accent-bg); color: var(--muted); }
-  .tag { border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+  .tag { color: var(--muted); white-space: nowrap; }
   .chords { color: var(--muted); font-variant-numeric: tabular-nums; }
   .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { border: 0; background: none; color: var(--muted); padding: 6px 10px; cursor: pointer; font: inherit; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 6px 10px; cursor: pointer; font: inherit; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .uses { border: 0; background: var(--accent-bg); color: var(--ink); border-radius: 6px; padding: 1px 7px; cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; }
   .uses.open, .uses:hover { background: var(--accent); color: var(--on-accent); }
   .songlink { display: grid; place-items: center; }

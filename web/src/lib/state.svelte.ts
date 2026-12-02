@@ -6,6 +6,9 @@ import * as telemetry from "./telemetry";
 import { i18n, t, type Lang } from "./i18n/index.svelte";
 import type { Config, Overview, Release, ScanState, SongItem, Stats, UndoState } from "./api";
 
+/** How long the start stays quiet. */
+const QUIET_MS = 8000;
+
 class AppState {
   songs = $state<SongItem[]>([]);
   /** EP, LP... (the next to come out first). */
@@ -32,6 +35,11 @@ class AppState {
   /** A short message at the bottom of the window (what was done, or why it was refused). */
   toast = $state<{ text: string; undo: boolean; error: boolean } | null>(null);
   #toastTimer = 0;
+  /** The first seconds after the start: nothing shows up by itself (messages, the update
+   *  pill, the sharing question, the busy bar). What comes meanwhile waits, then shows one
+   *  thing at a time. Errors are never held back. */
+  quiet = $state(true);
+  #held: { text: string; undo: boolean; error: boolean }[] = [];
   /** Work under way whose result changes the numbers on screen (a reload, a recount): the
    * sidebar shows a spinner meanwhile. */
   busy = $state(0);
@@ -87,6 +95,10 @@ class AppState {
   }
 
   async start() {
+    window.setTimeout(() => {
+      this.quiet = false;
+      if (!this.toast) this.#next();
+    }, QUIET_MS);
     this.scan = await api.scanState();
     await api.onChanged((s) => {
       const changed = !this.scan || s.version !== this.scan.version;
@@ -134,9 +146,29 @@ class AppState {
   }
 
   say(text: string, opts: { undo?: boolean; error?: boolean } = {}) {
-    this.toast = { text, undo: !!opts.undo, error: !!opts.error };
+    const m = { text, undo: !!opts.undo, error: !!opts.error };
+    if (this.quiet && !m.error) {
+      if (!this.#held.some((h) => h.text === text)) this.#held.push(m);
+      return;
+    }
+    this.#show(m);
+  }
+  /** A message shown: a plain one for 3 s, one with Undo a little longer (time to reach the
+   *  button), an error until it is closed (it must be read). */
+  #show(m: { text: string; undo: boolean; error: boolean }) {
+    this.toast = m;
     clearTimeout(this.#toastTimer);
-    this.#toastTimer = window.setTimeout(() => (this.toast = null), opts.error ? 6000 : 4500);
+    if (!m.error) this.#toastTimer = window.setTimeout(() => this.closeToast(), m.undo ? 5000 : 3000);
+  }
+  /** The message closed (its time is up, or its cross): the next one held back, if any. */
+  closeToast() {
+    clearTimeout(this.#toastTimer);
+    this.toast = null;
+    this.#next();
+  }
+  #next() {
+    const m = this.#held.shift();
+    if (m) this.#toastTimer = window.setTimeout(() => this.#show(m), 400);
   }
 
   /** A song's fields shown changed at once in the lists (a status, a date), before the base

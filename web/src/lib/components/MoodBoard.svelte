@@ -241,13 +241,13 @@
   .acts { display: flex; gap: 12px; }
   .link { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
   .fonts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .font { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; background: var(--panel2); }
+  .font { display: flex; flex-direction: column; padding: 8px 10px; border-radius: var(--r); background: var(--panel2); }
   .font .sample { font-size: 22px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
   .preset { border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 6px; cursor: grab; }
   .preset:hover { border-color: var(--accent); }
   .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .pic { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--panel2); display: grid; place-items: center; text-align: center; padding: 2px; }
+  .pic { position: relative; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--panel2); display: grid; place-items: center; text-align: center; padding: 2px; }
   .open { border: 0; padding: 0; width: 100%; height: 100%; cursor: zoom-in; background: none; }
   .open img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .rm, .rm2 { border: 0; cursor: pointer; display: grid; place-items: center; }
@@ -256,7 +256,7 @@
   .pic:hover .star, .star:focus-visible { opacity: 1; }
   .rm { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 6px; background: rgba(0, 0, 0, .6); color: #fff; opacity: 0; transition: opacity .15s; }
   .pic:hover .rm, .rm:focus-visible { opacity: 1; }
-  .note { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--panel2); }
+  .note { margin-top: 8px; padding: 8px 10px; border-radius: var(--r); background: var(--panel2); }
   .nh { display: flex; justify-content: space-between; align-items: center; }
   .rm2 { background: none; color: var(--faint); font-size: 16px; opacity: 0; }
   .note:hover .rm2, .rm2:focus-visible { opacity: 1; }
@@ -270,7 +270,7 @@
   .addc { width: 24px; height: 24px; border-radius: 6px; border: 1px dashed var(--faint); color: var(--muted); display: grid; place-items: center; cursor: pointer; position: relative; font-size: 14px; }
   .addc input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .light { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .82); display: grid; place-items: center; align-content: center; gap: 10px; cursor: zoom-out; padding: 30px; }
-  .light img { max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: 8px; }
+  .light img { max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: var(--r); }
   .cap { color: #ddd; text-align: center; }
   .loose { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0; }
   .lf { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 1px 8px; cursor: pointer; max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

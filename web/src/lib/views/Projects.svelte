@@ -88,7 +88,7 @@
   .pv { display: flex; flex-direction: column; min-height: 0; flex: 1; }
   .bar { display: flex; align-items: center; gap: 14px; padding: 8px 28px; border-bottom: 1px solid var(--line); }
   .bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-  .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 4px 8px; font: inherit; }
+  .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 4px 8px; font: inherit; }
   .grow { flex: 1; }
   .list { flex: 1; overflow: auto; min-height: 0; }
   .inner { position: relative; }
@@ -98,7 +98,7 @@
   .who { min-width: 0; }
   .n, .f { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .n { font-weight: 600; font-size: 13.5px; }
-  .tag { margin-left: 8px; font-weight: 400; font-size: 11px; padding: 0 6px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .tag { margin-left: 8px; font-weight: 400; font-size: 11px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
   .song { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .song:hover { color: var(--accent); }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }

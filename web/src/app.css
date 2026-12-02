@@ -3,12 +3,12 @@
    paper buttons at night. Dark first, light follows the OS, unless Settings > Spool >
    Appearance forces one (data-theme="light" | "dark" on <html>). */
 :root {
-  --bg: #141312; --panel: #1c1b19; --panel2: #171615; --ink: #f1ede6; --muted: #a39e95; --faint: #6e6a63; --line: #2c2a27;
+  --bg: #121110; --panel: #191816; --panel2: #151413; --ink: #f1ede6; --muted: #a39e95; --faint: #6b675f; --line: #282623;
   --accent: #f1ede6; --accent-bg: #2b2824; --on-accent: #161616; --rec: #ff3b2f;
   --ok: #5cc98a; --fix: #4fc9b0; --lost: #e6a446; --bad: #ec6b62;
-  --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font: "Geist Sans", "Segoe UI", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
   --s-none: #55534e; --s-draft: #c98500; --s-arrangement: #d55181; --s-mix: #3987e5; --s-master: #d95926; --s-done: #199e70; --s-pause: #7d93a1;
-  --side: 220px; --radius: 12px;
+  --side: 220px; --radius: 8px; --r: 6px;
   --fs-mark: #5fd0c5;
   color-scheme: dark;
 }
@@ -31,18 +31,19 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 13.5px/1.5 var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
-/* titles in the typewriter face of a track sheet */
-h1, h2 { font-family: var(--mono); font-weight: 600; letter-spacing: -0.01em; }
-h1 { letter-spacing: -0.02em; }
+/* titles: the sans, tight; the mono is kept for figures, tempos, keys and the brand */
+h1, h2 { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; }
-.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: var(--r); padding: 6px 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
 .btn:hover { border-color: var(--faint); }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { border-color: var(--accent); opacity: .88; }
 .btn.sm { padding: 3px 9px; font-size: 12.5px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+/* a surface: a quiet fill, no outline (the outline of every box was the busiest line on screen) */
+.card { background: var(--panel); border: 1px solid transparent; border-radius: var(--radius); padding: 14px 16px; }
+a.card:hover { background: color-mix(in srgb, var(--ink) 3%, var(--panel)); }
 /* a folding section's title bar: the whole width of its card, padding included, is clickable */
 .foldhead { margin: -14px -16px; padding: 14px 16px; cursor: pointer; border-radius: var(--radius); }
 .foldhead:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
@@ -50,9 +51,9 @@ a { color: var(--accent); text-decoration: none; }
 .small { font-size: 12px; }
 .faint { color: var(--faint); }
 .muted { color: var(--muted); }
-h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
-h2 { font-size: 14px; margin: 0 0 8px; }
-input[type=search], input[type=text], input[type=number], input[type=date], input[type=email], input[type=url], input[type=tel], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; outline: 0; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.025em; line-height: 1.2; }
+h2 { font-size: 13.5px; margin: 0 0 8px; letter-spacing: -0.005em; }
+input[type=search], input[type=text], input[type=number], input[type=date], input[type=email], input[type=url], input[type=tel], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 10px; outline: 0; }
 /* a date field: the calendar icon of the system, quieter, in the field's own colour */
 input[type=date] { color: inherit; font: inherit; min-height: 32px; box-sizing: border-box; }
 input[type=date]::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; border-radius: 4px; }

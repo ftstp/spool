@@ -29,6 +29,6 @@
   .row.link:hover { background: color-mix(in srgb, var(--line) 55%, transparent); }
   .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
   .track { height: 8px; display: block; }
-  .track i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; opacity: .85; }
+  .track i { display: block; height: 100%; background: color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 0 2px 2px 0; }
   .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
 </style>

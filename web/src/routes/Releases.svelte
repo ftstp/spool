@@ -208,10 +208,9 @@
   .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 18px; }
   .sub { margin: 4px 0 0; max-width: 720px; }
   h2 { font-size: 15px; margin: 0 0 4px; }
-  .types { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 10px; }
-  .types button { border: 0; background: none; color: var(--muted); padding: 5px 12px; cursor: pointer; font: inherit; font-size: 13px; }
-  .types button + button { border-left: 1px solid var(--line); }
-  .types button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .types { display: inline-flex; flex-wrap: wrap; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  margin-bottom: 10px; }
+  .types button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 5px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  .types button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .singles { margin-top: 22px; }
   .singles h2 { margin: 0 0 4px; }
   .slist { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -222,9 +221,9 @@
   .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
   .filters input { width: 240px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-  .rel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: inherit;
+  .rel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 12px; border-radius: var(--radius); background: var(--panel); border: 1px solid transparent; color: inherit;
     transition: border-color .15s, transform .15s; }
-  .rel:hover { border-color: var(--faint); transform: translateY(-1px); }
+  .rel:hover { background: color-mix(in srgb, var(--ink) 3%, var(--panel)); }
   .cv { width: 112px; position: relative; }
   /* the whole release: on the cover, shown on hover, and while it plays */
   .rplay { position: absolute; right: 6px; bottom: 6px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; cursor: pointer; padding: 0;
@@ -235,15 +234,15 @@
   @media (prefers-reduced-motion: reduce) { .rplay { transition: none; transform: none; } }
   .info { display: flex; flex-direction: column; gap: 3px; min-width: 0; justify-content: center; }
   .t { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .prog { height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 6px 0 2px; }
-  .prog b { display: block; height: 100%; background: var(--ok); border-radius: 5px; }
+  .prog { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; margin: 6px 0 2px; }
+  .prog b { display: block; height: 100%; background: var(--muted); border-radius: 2px; }
   .prog b.warn { background: var(--lost); }
   .empty { max-width: 560px; }
   .empty p { margin: 6px 0 14px; }
   .hints { margin-top: 30px; }
   .hints > p { margin: 0 0 10px; }
   .hl { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 8px; }
-  .hint { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--line); }
+  .hint { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: var(--r); border: 1px dashed var(--line); }
   .hi { display: flex; flex-direction: column; min-width: 0; }
   .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

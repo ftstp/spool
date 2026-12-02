@@ -176,12 +176,12 @@
   .nw { white-space: nowrap; }
   .icon { border: 0; background: none; color: var(--ink); cursor: pointer; padding: 2px; display: grid; place-items: center; }
   .btn.on { background: var(--accent-bg); }
-  .pick { margin: 4px 0 8px 22px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+  .pick { margin: 4px 0 8px 22px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
   .as { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .as select, .as input { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 7px; padding: 4px 8px; font: inherit; font-size: 13px; }
+  .as select, .as input { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: var(--r); padding: 4px 8px; font: inherit; font-size: 13px; }
   .as input { flex: 1; min-width: 160px; }
   .targets { display: flex; flex-wrap: wrap; gap: 6px; }
-  .target { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 7px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+  .target { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: var(--r); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
   .target:hover { border-color: var(--accent); }
   .tag { border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 0 5px; }
 </style>

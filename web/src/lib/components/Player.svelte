@@ -39,7 +39,7 @@
 </div>
 
 <style>
-  .player { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+  .player { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
   .pp { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; display: grid; place-items: center; }
   /* only the disc grows; the glyph stays sharp (see PlayBtn) */
   .pp { position: relative; isolation: isolate; background: none !important; }

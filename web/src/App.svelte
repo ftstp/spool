@@ -216,7 +216,7 @@
 {#if app.loaded && app.config && !app.config.setup_done}
   <Setup />
 {:else}
-{#if app.config?.setup_done && app.config.telemetry === ""}<TelemetryAsk />{/if}
+{#if app.config?.setup_done && app.config.telemetry === "" && !app.quiet}<TelemetryAsk />{/if}
 <div class="app" class:mini>
   <aside class="side">
     <div class="brand"><Logo size={30} /><span>spool</span></div>
@@ -265,7 +265,6 @@
     {/if}
     <!-- the songs open are the tabs of the Songs page: not listed here a second time -->
     <div class="grow"></div>
-    <UpdateBanner {mini} />
     <!-- the automatic analysis off (Settings) and projects changed: run it by hand (also in
          the status dot's right-click menu, at any time) -->
     {#if app.config && !app.config.auto_analysis && app.scan?.pending}
@@ -291,13 +290,14 @@
       <button class="nav foldb" onclick={fold} title={mini ? t("app.side.expand") : t("app.side.collapse")} aria-label={mini ? t("app.side.expand") : t("app.side.collapse")}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={mini ? "M13 6l6 6-6 6M5 6l6 6-6 6" : "M11 6l-6 6 6 6M19 6l-6 6 6 6"} /></svg><span>{t("app.side.fold")}</span>
       </button>
+      <UpdateBanner {mini} />
       <ActivityStatus />
     </div>
   </aside>
   <div class="col">
     <!-- the app at work (a regrouping, a move, a page computed): a thin bar at the top, after
          a moment so a quick action does not flash it -->
-    <div class="busybar" class:on={app.busy > 0} aria-hidden="true"><i></i></div>
+    <div class="busybar" class:on={app.busy > 0 && !app.quiet} aria-hidden="true"><i></i></div>
     <header class="top">
       <div class="hist">
         <button class="ib" disabled={!canBack} onclick={() => history.back()} title={t("app.top.backTitle")} aria-label={t("app.top.back")}>
@@ -349,12 +349,13 @@
   <div class="toast" class:err={app.toast.error} role="status">
     <span>{app.toast.text}</span>
     {#if app.toast.undo && app.undo.left}<button onclick={() => app.undoLast()}>{t("app.top.undo")} <kbd>Ctrl Z</kbd></button>{/if}
+    {#if app.toast.error}<button class="tx" onclick={() => app.closeToast()} aria-label={t("common.close")} title={t("common.close")}>✕</button>{/if}
   </div>
 {/if}
 
 <style>
   .busybar { position: relative; height: 2px; margin-bottom: -2px; overflow: hidden; z-index: 30; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .busybar.on { opacity: 1; transition-delay: .3s; }
+  .busybar.on { opacity: 1; transition-delay: 1s; }
   /* animated only while shown: an invisible infinite animation still repaints every frame
      (about 10 % of a core at rest); moved by transform, which never lays the page out */
   .busybar i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: var(--accent); border-radius: 2px; transform: translateX(-100%); }
@@ -362,21 +363,21 @@
   @keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(333%); } }
   @media (prefers-reduced-motion: reduce) { .busybar i, .busybar.on i { animation: none; transform: none; width: 100%; opacity: .6; } }
   .app { display: grid; grid-template-columns: var(--side) 1fr; height: 100vh; }
-  .side { background: var(--panel2); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 14px 10px; gap: 2px; min-height: 0; }
+  .side { background: var(--bg); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 14px 10px; gap: 2px; min-height: 0; }
   .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; font-weight: 700; font-size: 14.5px; }
   .brand span { font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
   .newb { display: inline-flex; align-items: center; gap: 8px; }
   .recdot { width: 8px; height: 8px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 2px color-mix(in srgb, var(--rec) 25%, transparent); }
   /* the page you are on: a red tape mark at its edge */
   .nav.on { position: relative; }
-  .nav.on::before { content: ""; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--rec); }
+  .nav.on::before { content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 2px; border-radius: 0 2px 2px 0; background: var(--rec); }
   .mini .nav.on::before { left: -8px; }
-  .nav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--muted); }
-  .nav:hover { background: color-mix(in srgb, var(--line) 55%, transparent); color: var(--ink); }
-  .nav.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
-  .nav svg { width: 17px; height: 17px; flex: none; }
-  .count { margin-left: auto; font-size: 11px; padding: 0 7px; border-radius: 99px; background: color-mix(in srgb, var(--lost) 20%, transparent); color: var(--lost); font-weight: 600; }
-  .count.fx { background: color-mix(in srgb, var(--fix) 18%, transparent); color: var(--fix); }
+  .nav { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r); color: var(--muted); }
+  .nav:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink); }
+  .nav.on { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font-weight: 500; }
+  .nav svg { width: 16px; height: 16px; flex: none; stroke-width: 1.75; }
+  .count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .count.fx { color: var(--fix); }
   .grow { flex: 1; }
   .side { overflow-y: auto; }
   /* nothing in the sidebar is squeezed (the analysis block was, under Réglages, on a short
@@ -385,7 +386,7 @@
   /* the releases list is the one part that gives way: it scrolls */
   .side > .rels { flex: 0 1 auto; min-height: 70px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
   .mini-rel.drop { outline: 2px dashed var(--accent); outline-offset: -2px; background: var(--accent-bg); }
-  .cap { font-size: 11px; color: var(--faint); padding: 14px 10px 4px; font-weight: 600; }
+  .cap { font-size: 11px; color: var(--faint); padding: 14px 10px 4px; font-weight: 500; }
   .cap a { color: inherit; }
   button.nav.analyse { border: 0; background: none; font: inherit; cursor: pointer; text-align: left; width: 100%; position: relative; }
   button.nav.analyse:disabled { opacity: .5; cursor: default; }
@@ -401,16 +402,16 @@
   .fold svg { opacity: .7; transition: transform .15s; }
   .fold.folded svg { transform: rotate(-90deg); }
   @media (prefers-reduced-motion: reduce) { .fold svg { transition: none; } }
-  .mini-rel { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: 8px; color: var(--ink); min-width: 0; }
-  .mini-rel:hover { background: color-mix(in srgb, var(--line) 55%, transparent); }
-  .mini-rel.on { background: var(--accent-bg); }
+  .mini-rel { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: var(--r); color: var(--ink); min-width: 0; }
+  .mini-rel:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .mini-rel.on { background: color-mix(in srgb, var(--ink) 7%, transparent); }
   .mr { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .mr b { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mr b { font-size: 12.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mr > span { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mr .one { font-size: 12.5px; color: var(--muted); }
   .small-row { padding: 3px 10px; }
-  .mp { display: block; height: 3px; border-radius: 3px; background: var(--line); margin-top: 3px; overflow: hidden; }
-  .mp i { display: block; height: 100%; background: var(--ok); }
+  .mp { display: block; height: 2px; border-radius: 1px; background: var(--line); margin-top: 4px; overflow: hidden; }
+  .mp i { display: block; height: 100%; background: var(--muted); }
   .mp i.warn { background: var(--lost); }
   .app { transition: grid-template-columns .2s ease; }
   .app.mini { grid-template-columns: 60px 1fr; }
@@ -427,29 +428,29 @@
   .mini .foot { flex-direction: column-reverse; gap: 2px; }
   .foldb { border: 0; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; color: var(--faint); }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .top { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 14px; border-bottom: 1px solid var(--line); }
+  .top { height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 14px; border-bottom: 1px solid var(--line); }
   .top .pill { margin-left: auto; }
   .hist { display: flex; gap: 2px; flex: none; }
-  .ib { width: 30px; height: 30px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .ib { width: 30px; height: 30px; border: 0; border-radius: var(--r); background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .ib svg { width: 17px; height: 17px; }
-  .ib:hover:not(:disabled) { color: var(--ink); background: color-mix(in srgb, var(--line) 55%, transparent); }
+  .ib:hover:not(:disabled) { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
   .ib:disabled { opacity: .35; cursor: default; }
   .newb { flex: none; white-space: nowrap; color: var(--on-accent); }
-  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); font-size: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); font-size: 12px; }
   .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lost); }
   /* the scrollbar's room is kept even when nothing scrolls: a page whose height sits right at
      the window's would otherwise gain and lose it in a loop, its width (and its layout) with it */
   main { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
   .loading { padding: 40px; }
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: min(640px, calc(100vw - 40px));
-    padding: 9px 10px 9px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font-size: 13px; animation: up .2s ease-out; z-index: 50; }
+    padding: 8px 10px 8px 14px; border-radius: var(--radius); background: var(--ink); color: var(--bg); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); font-size: 13px; animation: up .2s ease-out; z-index: 50; }
   .toast.err { background: var(--bad); color: #fff; }
-  .toast button { border: 0; border-radius: 7px; padding: 4px 10px; background: color-mix(in srgb, var(--bg) 14%, transparent); color: inherit; cursor: pointer; font-weight: 600; white-space: nowrap; }
+  .toast button { border: 0; border-radius: var(--r); padding: 4px 10px; background: color-mix(in srgb, var(--bg) 14%, transparent); color: inherit; cursor: pointer; font-weight: 600; white-space: nowrap; }
   .toast kbd { font: inherit; font-size: 10.5px; opacity: .65; margin-left: 4px; }
   @keyframes up { from { opacity: 0; transform: translate(-50%, 8px); } }
   /* the audio analysis' details, beside the sidebar's status */
   .audiopop { position: fixed; left: calc(var(--side) + 10px); bottom: 14px; z-index: 70; width: 340px; max-width: calc(100vw - var(--side) - 24px);
-    padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+    padding: 14px 16px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .28); }
   .audiopop { max-height: calc(100vh - 40px); overflow-y: auto; width: 380px; }
   .audiopop .poptitle { display: block; margin-bottom: 4px; }
   .audiopop .popsec { margin-bottom: 10px; }
@@ -458,7 +459,7 @@
   .audiopop .x:hover { color: var(--ink); background: var(--panel2); }
   /* a release in progress played whole: over its cover, on hover, and while it plays */
   .mcv { position: relative; flex: none; display: grid; }
-  .mplay { position: absolute; inset: 0; border: 0; border-radius: 6px; background: rgba(0, 0, 0, .5); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; opacity: 0; transition: opacity .15s; }
+  .mplay { position: absolute; inset: 0; border: 0; border-radius: 4px; background: rgba(0, 0, 0, .5); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; opacity: 0; transition: opacity .15s; }
   .mini-rel:hover .mplay, .mplay:focus-visible, .mplay.on { opacity: 1; }
   .mplay.on { background: color-mix(in srgb, var(--accent) 80%, transparent); color: var(--on-accent); }
 </style>

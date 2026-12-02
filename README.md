@@ -242,7 +242,8 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
 - Light or dark theme, English or French.
 - A quiet status: one dot at the bottom of the sidebar instead of a running progress.
   Green when everything is up to date, orange while Spool works or work waits, red when
-  something needs you; hover it for what is going on, click it for the details.
+  something needs you; hover it for what is going on, click it for the details. A new
+  version shows as a small pill beside it, and nothing pops up in the first seconds.
 - Your projects never leave your computer. Error reports and usage statistics are sent
   only if you turn on sharing (asked once, changed any time in Settings).
 

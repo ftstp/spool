@@ -281,14 +281,13 @@
   .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .top h1 { margin: 0; }
   .grow { flex: 1; min-width: 0; }
-  .search { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; width: 220px; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { border: 0; background: none; color: var(--muted); padding: 4px 12px; cursor: pointer; font: inherit; font-size: 12.5px; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .search { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 5px 10px; font: inherit; font-size: 13px; width: 220px; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 4px 12px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .kinds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 3px 11px; cursor: pointer; font: inherit; font-size: 12.5px; }
-  .chip.on { border-color: var(--accent); color: var(--ink); background: var(--accent-bg); }
+  .chip { border: 1px solid transparent; background: none; color: var(--muted); border-radius: 4px; padding: 3px 11px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .chip.on { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
   .lede { margin: 8px 0 14px; }
   .song { border-top: 1px solid var(--line); padding: 12px 0; }
   .shead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -299,7 +298,7 @@
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
   .tile { position: relative; margin: 0; width: 132px; }
-  .tile .img { display: block; width: 132px; height: 132px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel2); cursor: zoom-in; }
+  .tile .img { display: block; width: 132px; height: 132px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel2); cursor: zoom-in; }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tile.cover .img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .tile figcaption { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -312,7 +311,7 @@
   .tile .ck { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; opacity: 0; transition: opacity .15s; }
   .tile:hover .ck, .tile.sel .ck, .ck:focus-visible { opacity: 1; }
   .tile.sel .img { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-  .selbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel); }
+  .selbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--accent); border-radius: var(--r); background: var(--panel); }
   .file .ell { flex: 1; min-width: 0; }
   .sz { white-space: nowrap; flex: none; }
   .more { margin-top: 4px; }

@@ -39,7 +39,7 @@
 </dialog>
 
 <style>
-  .ask { width: min(480px, calc(100vw - 32px)); padding: 24px 26px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink);
+  .ask { width: min(480px, calc(100vw - 32px)); padding: 24px 26px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink);
     box-shadow: 0 30px 80px rgba(0, 0, 0, .35); outline: none; }
   .ask::backdrop { background: rgba(0, 0, 0, .45); }
   h2 { margin: 14px 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }

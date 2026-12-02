@@ -155,13 +155,13 @@
   /* the button sits on a negative margin: its own max-width would cut it by its padding */
   .fld > .val { max-width: none; }
   .pop { display: none; position: absolute; top: calc(100% + 6px); left: -8px; z-index: 60; width: max-content; max-width: 320px; flex-direction: column; gap: 6px;
-    padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+    padding: 10px 12px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); font-size: 13px; font-weight: 400; letter-spacing: 0; }
   /* a bridge over the gap, so the pointer can reach the bubble */
   .pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
   .fld:hover .pop, .fld:focus-within .pop { display: flex; }
   .fld.flip .pop { left: auto; right: -8px; }
   .pop .alts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pop .chip { border: 1px solid var(--line); background: var(--panel2); border-radius: 999px; padding: 2px 10px; cursor: pointer; color: var(--ink); font-size: 12.5px; transition: border-color .15s, background-color .15s; }
+  .pop .chip { border: 1px solid var(--line); background: var(--panel2); border-radius: 4px; padding: 2px 10px; cursor: pointer; color: var(--ink); font-size: 12.5px; transition: border-color .15s, background-color .15s; }
   .pop .chip:hover { border-color: var(--ink); }
   .pop .link { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left; }
   .pop .warn { color: var(--lost); }
@@ -169,7 +169,7 @@
   .ed { border: 1px solid var(--accent); background: var(--panel); border-radius: 6px; padding: 1px 6px; margin: 0 -7px; outline: 0; min-width: 90px; }
   .wrap { position: relative; display: inline-block; }
   .opts { position: absolute; top: calc(100% + 4px); left: -7px; z-index: 60; min-width: 180px; max-width: 320px; max-height: 280px; overflow: auto; display: flex; flex-direction: column;
-    padding: 4px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+    padding: 4px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
   .opts button { border: 0; background: none; text-align: left; padding: 5px 8px; border-radius: 6px; cursor: pointer; color: var(--ink); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .opts button:hover, .opts button.hi { background: var(--accent-bg); }
   .big { font-size: 26px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; }

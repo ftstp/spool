@@ -71,7 +71,7 @@
 <style>
   .diff { margin-top: 8px; }
   .pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
-  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 3px 6px; font: inherit; max-width: 46%; }
+  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 3px 6px; font: inherit; max-width: 46%; }
   ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; color: var(--muted); }
   b { color: var(--ink); font-weight: 600; }
   .add { color: var(--ok); }

@@ -115,15 +115,15 @@
   .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 6px; }
   .x:hover { background: var(--panel); color: var(--ink); }
   .tools { display: flex; flex-direction: column; gap: 6px; position: sticky; top: -14px; background: var(--bg); padding: 4px 0 6px; z-index: 2; }
-  .seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); }
-  .seg button { border: 0; background: none; padding: 3px 8px; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 12px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 3px 8px; border-radius: var(--r); cursor: pointer; color: var(--muted); font-size: 12px; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
   .row { display: flex; gap: 6px; }
   .row input { flex: 1; min-width: 0; }
   .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
   .wide .items { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .fh { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 12.5px; }
-  .it { border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: 0; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
+  .it { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel2); padding: 0; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
   .it:hover { border-color: var(--accent); }
   .it img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--panel2); }
   .k { aspect-ratio: 1; display: grid; place-items: center; font-size: 11px; color: var(--muted); }

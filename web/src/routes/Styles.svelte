@@ -254,11 +254,11 @@
   .naming { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .naming input { width: 16em; }
   .offers { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .chip-btn { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 1px 9px; font: inherit; color: var(--ink); cursor: pointer; }
+  .chip-btn { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 1px 9px; font: inherit; color: var(--ink); cursor: pointer; }
   .chip-btn:hover { background: var(--panel); }
   .also { display: flex; gap: 6px; align-items: center; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 12.5px; }
   .alias-head { margin: 14px 0 6px; }
   .aliases { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .aliases li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }

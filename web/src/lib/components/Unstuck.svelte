@@ -187,12 +187,11 @@
 
 <style>
   .lede { margin: 6px 0 8px; }
-  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-  .tabs button { border: 0; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
-  .tabs button + button { border-left: 1px solid var(--line); }
-  .tabs button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .tabs { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .tabs button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .tabs button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 7px; cursor: pointer; }
+  li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: var(--r); cursor: pointer; }
   li:hover { background: var(--panel2); }
   li.none { display: block; cursor: default; }
   .pl { border: 0; background: var(--accent-bg); color: var(--ink); border-radius: 6px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: 12px; }

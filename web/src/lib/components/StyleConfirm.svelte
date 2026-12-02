@@ -88,7 +88,7 @@
   .play { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; font-size: 10px; padding: 0; flex: none; }
   .play:hover { background: var(--panel); }
   .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .chip-btn { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 1px 9px; font: inherit; color: var(--ink); cursor: pointer; }
+  .chip-btn { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 1px 9px; font: inherit; color: var(--ink); cursor: pointer; }
   .chip-btn:hover:not(:disabled) { background: var(--panel); }
   .link { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 4px; font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .link:hover:not(:disabled) { color: var(--ink); }

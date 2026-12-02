@@ -186,7 +186,7 @@
   .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 4px 8px; border-radius: 6px; }
   .x:hover { background: var(--panel); color: var(--ink); }
   .fmt { font-size: 11px; padding: 0 6px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; vertical-align: middle; }
-  .pill { padding: 0 7px; border-radius: 99px; font-size: 11.5px; }
+  .pill { padding: 0 7px; border-radius: 4px; font-size: 11.5px; }
   .pill.s1 { color: var(--fix); background: color-mix(in srgb, var(--fix) 14%, transparent); }
   .pill.s2 { color: var(--lost); background: color-mix(in srgb, var(--lost) 14%, transparent); }
   .pill.s3 { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }

@@ -423,10 +423,10 @@
   .path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .answer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .answer .n { margin-left: auto; color: var(--muted); }
-  .guess { border: 1px solid var(--accent); background: var(--accent-bg); color: var(--ink); border-radius: 8px; padding: 7px 14px; cursor: pointer; font: inherit; font-weight: 600; white-space: nowrap; transition: background-color .15s; }
+  .guess { border: 1px solid var(--accent); background: var(--accent-bg); color: var(--ink); border-radius: var(--r); padding: 7px 14px; cursor: pointer; font: inherit; font-weight: 600; white-space: nowrap; transition: background-color .15s; }
   .guess:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
   .fams { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; padding: 4px 12px; cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
   .chip:hover:not(:disabled) { border-color: var(--accent); }
   .chip.on { background: var(--accent-bg); border-color: var(--accent); }
   .chip.plain { border-style: dashed; }
@@ -455,7 +455,7 @@
   .del:hover { color: var(--bad); }
   .danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
   .danger:hover:not(:disabled) { background: var(--bad); color: #fff; }
-  .confirm { border: 1px solid color-mix(in srgb, var(--bad) 55%, var(--line)); background: color-mix(in srgb, var(--bad) 8%, var(--bg)); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .confirm { border: 1px solid color-mix(in srgb, var(--bad) 55%, var(--line)); background: color-mix(in srgb, var(--bad) 8%, var(--bg)); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
   .confirm p { margin: 0; }
   .warn { color: var(--bad); font-weight: 600; }
   .names { margin: 0; padding-left: 18px; }

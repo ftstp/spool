@@ -353,18 +353,18 @@
   @container (max-width: 1440px) { .body { grid-template-columns: minmax(0, 1fr); } }
   .back { color: var(--muted); }
   .hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; margin: 12px 0 22px; align-items: start; }
-  .cv { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; overflow: hidden; }
+  .cv { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); overflow: hidden; }
   .cv .edit { position: absolute; inset: auto 0 0 0; padding: 8px 0; font-size: 12px; font-weight: 600; color: #fff; text-align: center; background: rgba(0, 0, 0, .55); opacity: 0; transition: opacity .15s; }
   .cv:hover .edit, .cv:focus-visible .edit { opacity: 1; }
   .meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .kindrow, .daterow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .kind { font-size: 12px; padding: 2px 6px; }
-  .title { font-size: 28px; font-weight: 700; border: 1px solid transparent; background: none; padding: 2px 6px; margin-left: -7px; border-radius: 8px; color: var(--ink); }
-  .artist { font-size: 15px; border: 1px solid transparent; background: none; padding: 2px 6px; margin-left: -7px; border-radius: 8px; color: var(--muted); }
+  .title { font-size: 28px; font-weight: 700; border: 1px solid transparent; background: none; padding: 2px 6px; margin-left: -7px; border-radius: var(--r); color: var(--ink); }
+  .artist { font-size: 15px; border: 1px solid transparent; background: none; padding: 2px 6px; margin-left: -7px; border-radius: var(--r); color: var(--muted); }
   .title:hover, .artist:hover, .title:focus, .artist:focus { border-color: var(--line); background: var(--panel); }
   .ftrow { color: var(--muted); }
   .dl { display: inline-flex; align-items: center; gap: 8px; }
-  .cd { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--accent-bg); }
+  .cd { font-size: 12px; padding: 2px 9px; border-radius: 4px; background: var(--accent-bg); }
   .cd.soon { background: color-mix(in srgb, var(--lost) 22%, transparent); }
   .prog { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; max-width: 420px; margin-top: 6px; }
   .prog b { display: block; height: 100%; background: var(--ok); }
@@ -372,7 +372,7 @@
   .meta p { margin: 2px 0 0; }
   .acts { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
   .btn.on { border-color: var(--accent); background: var(--accent-bg); }
-  .arr { margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); max-width: 640px; }
+  .arr { margin-top: 10px; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); max-width: 640px; }
   .arr p { margin: 0 0 6px; }
   .tgt { display: block; font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; margin: 2px 0 6px; }
   .mv { margin: 0 0 6px; padding-left: 18px; max-height: 140px; overflow: auto; }
@@ -403,8 +403,8 @@
   .x:hover { color: var(--ink); background: var(--line); }
   .add { position: relative; margin-top: 10px; max-width: 520px; }
   .add input { width: 100%; }
-  .res { position: absolute; top: 40px; left: 0; right: 0; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
-  .res button { display: grid; grid-template-columns: 26px auto minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; border: 0; background: none; padding: 5px 8px; border-radius: 7px; cursor: pointer; text-align: left; color: var(--ink); }
+  .res { position: absolute; top: 40px; left: 0; right: 0; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 4px; box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+  .res button { display: grid; grid-template-columns: 26px auto minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; border: 0; background: none; padding: 5px 8px; border-radius: var(--r); cursor: pointer; text-align: left; color: var(--ink); }
   .res button:hover { background: var(--accent-bg); }
   .res span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

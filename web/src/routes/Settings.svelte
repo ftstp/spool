@@ -484,7 +484,7 @@
 
   /* the parts, following the scroll */
   .toc { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
-  .toc button { border: 0; background: none; text-align: left; padding: 6px 10px; border-radius: 7px; color: var(--muted); cursor: pointer; font: inherit; font-size: 13px; position: relative; }
+  .toc button { border: 0; background: none; text-align: left; padding: 6px 10px; border-radius: var(--r); color: var(--muted); cursor: pointer; font: inherit; font-size: 13px; position: relative; }
   .toc button:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 45%, transparent); }
   .toc button.on { color: var(--ink); font-weight: 600; }
   .toc button.on::before { content: ""; position: absolute; left: -2px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--rec); }
@@ -506,8 +506,8 @@
   .it p { margin: 0; max-width: 64ch; }
   .it .state { margin-top: 6px; color: var(--ink); }
   .item.live .state { color: var(--rec); }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); }
-  .seg button { border: 0; background: none; padding: 4px 11px; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 12.5px; transition: background-color .15s, color .15s; }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 4px 11px; border-radius: var(--r); cursor: pointer; color: var(--muted); font-size: 12.5px; transition: background-color .15s, color .15s; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
   .publisher { margin: 8px 0 8px; color: var(--ink); }
   .opt { font-weight: 400; font-size: 11px; color: var(--faint); margin-left: 4px; }
@@ -529,13 +529,13 @@
   .dl .row { justify-content: space-between; align-items: center; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; }
   .row input { flex: 1; min-width: 200px; }
-  textarea { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; color: inherit; resize: vertical; }
+  textarea { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; font: inherit; color: inherit; resize: vertical; }
   .it .warn { color: var(--lost); margin-top: 8px; }
   .btn:disabled { opacity: .5; cursor: default; }
   .btn.danger { border-color: color-mix(in srgb, var(--bad) 60%, var(--line)); color: var(--bad); }
   .btn.danger:hover { background: color-mix(in srgb, var(--bad) 12%, transparent); }
 
-  .details { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--panel2); }
+  .details { margin-top: 10px; padding: 12px 14px; border-radius: var(--r); background: var(--panel2); }
   .disk { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
   .disk .tot { font-weight: 600; margin-top: 2px; }
   /* starting over, set apart */

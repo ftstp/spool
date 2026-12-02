@@ -77,11 +77,11 @@
   header p { margin: 0; }
   h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
   .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .nums div { display: flex; flex-direction: column; padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+  .nums div { display: flex; flex-direction: column; padding: 12px 14px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); }
   .nums b { font-family: var(--mono); font-size: 22px; font-weight: 600; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .rec { display: flex; flex-direction: column; }
-  .r { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 8px; color: var(--ink); }
+  .r { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 6px; border-radius: var(--r); color: var(--ink); }
   .r:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
   .pic { position: relative; }
   .pb { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .15s; }

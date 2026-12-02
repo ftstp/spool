@@ -276,7 +276,7 @@
   .dice:hover svg { transform: rotate(90deg); }
   .link { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-align: left; }
   .adv summary { cursor: pointer; }
-  .dest { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); }
+  .dest { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
   .dest code { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--muted); word-break: break-all; line-height: 1.45; }
   .dest code b { color: var(--ink); }
   .row2 { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -286,11 +286,11 @@
   .ph { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .pn { display: flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; min-width: 140px; }
   .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 160px; }
-  .why { padding: 1px 8px; border-radius: 99px; background: var(--accent-bg); color: var(--ink); white-space: nowrap; }
+  .why { padding: 1px 8px; border-radius: 4px; background: var(--accent-bg); color: var(--ink); white-space: nowrap; }
   .why.kept { background: color-mix(in srgb, var(--ok) 22%, transparent); }
   .ctl { display: flex; gap: 4px; align-items: center; margin-left: auto; }
   .ctl select { max-width: 260px; }
-  .ib { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .ib { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .ib svg { width: 15px; height: 15px; }
   .ib:hover:not(:disabled) { color: var(--ink); border-color: var(--faint); }
   .ib.on { color: var(--ok); border-color: var(--ok); }

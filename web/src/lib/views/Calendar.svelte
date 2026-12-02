@@ -189,10 +189,9 @@
   .main { display: flex; flex-direction: column; min-height: 0; padding: 12px 18px 16px 22px; overflow: auto; }
   .tools { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   .mt { margin: 0 6px; font-size: 17px; text-transform: capitalize; min-width: 150px; text-align: center; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: 10px; }
-  .seg button { border: 0; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  margin-left: 10px; }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .wk { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .dow { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11.5px; color: var(--faint); padding: 0 2px 4px; }
   .cal { flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(112px, auto); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -203,7 +202,7 @@
   .day.drop, .undated.drop { background: var(--accent-bg); }
   .dn { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
   .dn .faint { font-size: 10.5px; font-variant-numeric: tabular-nums; }
-  .wk-b { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 1px 6px 1px 4px; border-radius: 99px; color: var(--muted); background: color-mix(in srgb, var(--line) 45%, transparent); min-width: 0; cursor: grab; }
+  .wk-b { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 1px 6px 1px 4px; border-radius: 4px; color: var(--muted); background: color-mix(in srgb, var(--line) 45%, transparent); min-width: 0; cursor: grab; }
   .wk-b:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 80%, transparent); }
   .wk-b i { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--s-none); }
   .wk-b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -218,7 +217,7 @@
   .side { border-left: 1px solid var(--line); padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
   h3 { font-size: 13px; margin: 6px 0 4px; }
   .side p { margin: 0 0 6px; }
-  .undated { display: flex; flex-direction: column; gap: 4px; flex: 1; border-radius: 8px; padding: 2px; transition: background-color .15s; }
+  .undated { display: flex; flex-direction: column; gap: 4px; flex: 1; border-radius: var(--r); padding: 2px; transition: background-color .15s; }
   .side .ev { padding: 5px 8px; font-size: 12.5px; }
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   @container (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); max-height: 260px; } }

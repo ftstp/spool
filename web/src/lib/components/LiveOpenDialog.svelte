@@ -40,12 +40,12 @@
 </dialog>
 
 <style>
-  .lo { width: min(520px, calc(100vw - 32px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+  .lo { width: min(520px, calc(100vw - 32px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
   .lo::backdrop { background: rgba(0, 0, 0, .45); }
   h2 { margin: 0 0 4px; font-size: 16px; overflow-wrap: anywhere; }
   p { margin: 0 0 10px; }
   ul { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+  label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; }
   label:hover { background: var(--panel2); }
   label input { margin-top: 3px; }
   label > span { display: flex; flex-direction: column; gap: 2px; }

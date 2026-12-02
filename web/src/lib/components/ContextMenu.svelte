@@ -85,13 +85,13 @@
 
 <style>
   .catch { position: fixed; inset: 0; z-index: 300; }
-  .menu { position: fixed; z-index: 301; min-width: 220px; max-width: 320px; padding: 5px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line);
+  .menu { position: fixed; z-index: 301; min-width: 220px; max-width: 320px; padding: 5px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line);
     box-shadow: 0 16px 40px rgba(0, 0, 0, .4); outline: 0; font-size: 13px; animation: pop .1s ease-out; }
   .menu.sub { position: absolute; left: calc(100% + 4px); top: -6px; }
   .menu.sub.left { left: auto; right: calc(100% + 4px); }
   .wrap { position: relative; }
   .mt { padding: 5px 9px 6px; font-size: 11.5px; color: var(--faint); font-weight: 600; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mi { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 9px 6px 4px; border: 0; background: none; border-radius: 7px; color: var(--ink); cursor: pointer; text-align: left; font: inherit; }
+  .mi { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 9px 6px 4px; border: 0; background: none; border-radius: var(--r); color: var(--ink); cursor: pointer; text-align: left; font: inherit; }
   .mi.hi, .mi:hover:not(:disabled) { background: var(--accent-bg); }
   .mi:disabled { color: var(--faint); cursor: default; }
   .mi.danger { color: var(--bad); }

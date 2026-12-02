@@ -59,7 +59,7 @@
   .row { display: flex; align-items: flex-start; gap: 4px; flex-wrap: wrap; }
   .row.nested { gap: 3px; }
   .arrow { align-self: flex-start; margin-top: 14px; color: var(--faint); font-size: 14px; }
-  .dev { --c: var(--muted); display: flex; flex-direction: column; gap: 2px; min-width: 92px; max-width: 220px; padding: 6px 9px 7px; border-radius: 7px;
+  .dev { --c: var(--muted); display: flex; flex-direction: column; gap: 2px; min-width: 92px; max-width: 220px; padding: 6px 9px 7px; border-radius: var(--r);
     background: var(--panel2); border: 1px solid var(--line); border-top: 3px solid var(--c); font-size: 12px; }
   .dev b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .k { font-size: 10.5px; color: var(--faint); }

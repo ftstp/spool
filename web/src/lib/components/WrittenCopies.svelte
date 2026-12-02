@@ -72,10 +72,10 @@
   .bar2 { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
   .bar2 p { margin: 0; flex: 1; max-width: 820px; }
   .bar2 input { width: 240px; }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 10px; }
-  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 12px; }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); margin-bottom: 10px; }
+  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: var(--r); cursor: pointer; color: var(--muted); font-size: 12px; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
-  .table { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  .table { border: 1px solid transparent; border-radius: var(--radius); overflow: hidden; background: var(--panel); }
   .tr { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(0, 1fr) 170px 150px auto; gap: 12px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); }
   .tr:last-child { border-bottom: 0; }
   .tr:hover:not(.th) { background: color-mix(in srgb, var(--line) 35%, transparent); }

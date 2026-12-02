@@ -125,7 +125,7 @@
 
 <style>
   ul { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel2); }
+  li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r); background: var(--panel); }
   li svg { color: var(--muted); flex: none; }
   .grow { flex: 1; min-width: 0; }
   .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -136,7 +136,7 @@
   .type { display: flex; gap: 8px; margin-top: 8px; }
   .type input { flex: 1; }
   .err { color: var(--bad); margin: 8px 0 0; }
-  .ask { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--s-draft); border-radius: 9px; background: var(--panel2); }
+  .ask { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--s-draft); border-radius: var(--r); background: var(--panel2); }
   .ask p { margin: 6px 0 10px; }
   .btn:disabled { opacity: .6; cursor: default; }
 </style>

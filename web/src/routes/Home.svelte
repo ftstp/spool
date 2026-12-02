@@ -44,7 +44,7 @@
   // "Reprendre": whole rows only, three by default; how many is the user's (its menu, or
   // the button beside its title), up to the 24 songs the base gives
   let cardsW = $state(0);
-  const cols = $derived(Math.max(1, Math.floor((cardsW + 12) / (230 + 12))));
+  const cols = $derived(Math.max(1, Math.floor((cardsW + 20) / (230 + 20))));
   const ROWS = "spool.home.resumeRows";
   let rows = $state((() => { try { return Math.max(1, Math.min(6, Number(localStorage.getItem(ROWS)) || 3)); } catch { return 3; } })());
   const maxRows = $derived(Math.max(1, Math.floor((o?.recent.length ?? 0) / cols)));
@@ -332,25 +332,25 @@
           use:dragSource={reorg ? itemOf(b) : null}>
         {#if reorg}<button class="rm" title={t("home.layout.remove")} aria-label={`${t("home.layout.remove")}: ${labelOf(b)}`} onclick={() => removeItem(b)}>×</button>{/if}
         {#if b === "done"}
-            <a class="tile card" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(["done"]); }}>
+            <a class="tile" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(["done"]); }}>
               <div class="tt"><span class="small muted">{t("home.tile.done", { year })}</span><b>{p ? doneYear : "…"}</b></div>
               <div class="viz">{#if p}<Columns cols={doneCols} height={34} mini unit={(n) => t("home.tile.doneUnit", { n })} />{:else}<i class="ph cols"></i>{/if}</div>
               <div class="small faint foot">{p ? (doneYear || doneLast ? t("home.tile.doneFoot", { n: doneLast, year: year - 1 }) : t("home.tile.doneNone")) : " "}</div>
             </a>
         {:else if b === "close"}
-            <a class="tile card" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(["mix", "master"]); }}>
+            <a class="tile" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(["mix", "master"]); }}>
               <div class="tt"><span class="small muted">{t("home.tile.close")}</span><b>{closeSongs.length}</b></div>
               <div class="viz"><StackBar parts={stageParts(countBy(closeSongs)).filter((x) => x.n)} height={8} unit={nSongs} /></div>
               <div class="small faint foot">{t("home.tile.closeFoot", { mix: o.stages["mix"] ?? 0, master: o.stages["master"] ?? 0 })}{#if closeNoAudio} · <span class="warn">{t("home.tile.noAudio", { n: closeNoAudio })}</span>{/if}</div>
             </a>
         {:else if b === "asleep"}
-            <a class="tile card" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(ASLEEP_STAGES, "asleep"); }}>
+            <a class="tile" href="#/songs" onclick={(e) => { e.preventDefault(); goSongs(ASLEEP_STAGES, "asleep"); }}>
               <div class="tt"><span class="small muted">{t("home.tile.asleep")}</span><b>{asleep.length}</b></div>
               <div class="viz"><StackBar parts={stageParts(countBy(asleep)).filter((x) => x.n)} height={8} unit={nSongs} /></div>
               <div class="small faint foot">{t("home.tile.asleepFoot")}</div>
             </a>
         {:else if b === "activity"}
-            <div class="tile card">
+            <div class="tile">
               <div class="tt"><span class="small muted">{t("home.tile.activity")}</span><b>{#if h}{activeWeeks}<span class="of">/4</span>{:else}…{/if}</b></div>
               <div class="viz">{#if h}<Columns cols={weekCols} height={34} mini unit={(n) => t("home.tile.savedSongs", { n })} />{:else}<i class="ph cols"></i>{/if}</div>
               <div class="small faint foot">{h ? t("home.tile.activityFoot", { n: activeAll, total: h.weeks.length }) : " "}</div>
@@ -361,7 +361,7 @@
             <div class="cards" use:widthOf={(x) => (cardsW = x)}>{#each o.recent.slice(0, nRecent) as s (s.id)}<SongCard song={s} queue={{ songs: o.recent.slice(0, nRecent), name: t("home.resume") }} />{/each}</div>
           </section>
         {:else if b === "favs"}
-          <section class="card favs">
+          <section class="sec favs">
             <h2>{t("common.fav.title")} <span class="faint">{favs.list.length || ""}</span></h2>
             {#if !favs.list.length}<p class="small muted">{t("common.fav.none")}</p>{/if}
             {#each FAV_KINDS.filter((k) => favsOf(k).length) as k (k)}
@@ -378,7 +378,7 @@
             {/each}
           </section>
         {:else if b === "almost"}
-          <section class="card">
+          <section class="sec">
             <h2>{t("home.almost")}</h2>
             {#each o.close.slice(0, 6) as s (s.id)}
               <div class="row">
@@ -389,7 +389,7 @@
             {/each}
           </section>
         {:else if b === "validate"}
-          <section class="card">
+          <section class="sec">
             <div class="head"><h2>{t("home.validate")} <span class="faint">{o.queue.length}</span></h2>
               {#if o.queue.length > 1}<button class="btn sm" title={t("home.acceptAllTitle", { n: o.queue.length })}
                 onclick={() => app.act(api.acceptAll(o.queue.map((q) => q.id)))}>{t("home.acceptAll", { n: o.queue.length })}</button>{/if}</div>
@@ -432,24 +432,30 @@
 {/if}
 
 <style>
-  .page { padding: 24px 28px 60px; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 18px; }
+  .page { padding: 28px 32px 64px; max-width: 1360px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 28px; }
   .sub { margin: 0; }
   /* the place a chart takes while its figures come (a bar, or the weeks' columns) */
   .ph { display: block; border-radius: 4px; background: var(--panel2); }
   .ph.bar { height: 8px; }
   .ph.cols { height: 34px; }
   .blocks.wait .tt b { color: var(--faint); }
-  .tile { display: flex; flex-direction: column; gap: 9px; color: inherit; transition: border-color .15s; }
-  a.tile:hover { border-color: var(--faint); }
+  /* the figures: no boxes, a rule above each, the number large */
+  .tile { display: flex; flex-direction: column; gap: 10px; color: inherit; padding: 12px 0 2px; border-top: 1px solid var(--line); transition: border-color .15s; }
+  a.tile:hover { border-top-color: var(--ink); }
+  a.tile:hover .tt b { color: var(--ink); }
   .tt { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .tt b { font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .tt { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .tt b { font-family: var(--mono); font-size: 30px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
   .warn { color: var(--fix); }
   .of { font-size: 14px; color: var(--faint); font-weight: 500; }
   /* the blocks in the user's order: two or three a row, "Pick up" across the whole width */
   /* one list, wrapped: the figures small (about four a row), the blocks two or three a row,
      "Pick up" across the whole width */
-  .blocks { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .blocks { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; align-items: stretch; }
+  /* a block: a title over a rule, its rows below; no box around it */
+  .sec { padding-top: 12px; border-top: 1px solid var(--line); min-width: 0; }
+  .sec h2, .wide h2 { font-size: 13px; }
   .blocks .wide { min-width: 0; }
   /* a section fills its cell: the cards of a row end on the same line */
   .blocks .cell > section, .sw, .sw > :global(section) { height: 100%; box-sizing: border-box; }
@@ -463,8 +469,9 @@
   .hr { display: flex; align-items: baseline; gap: 14px; }
   .rowsbtn { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: var(--faint); }
   .rowsbtn:hover { color: var(--ink); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; }
+  .wide .head { padding-top: 12px; border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
   .row:last-child { border-bottom: 0; }
   .rp { flex: none; width: 26px; display: grid; place-items: center; }
   .row .grow { flex: 1; min-width: 0; }
@@ -474,7 +481,7 @@
   .queue.all { max-height: 420px; overflow-y: auto; margin-right: -6px; padding-right: 6px; }
   .more { margin-top: 8px; }
   .yn { display: flex; gap: 4px; flex: none; }
-  .yn button { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+  .yn button { width: 26px; height: 26px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
   .yn button:hover { color: var(--bad); border-color: var(--bad); }
   .yn .ok:hover { color: var(--ok); border-color: var(--ok); }
   /* rearranging: every section outlined and grabbed whole (nothing inside it reacts) */
@@ -497,5 +504,5 @@
   .fr { align-items: center; gap: 6px; }
   .fl { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: var(--ink); font: inherit; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fl:hover b { color: var(--accent); }
-  .rpl { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 50%; width: 22px; height: 22px; font-size: 9px; cursor: pointer; flex: none; }
+  .rpl { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 50%; width: 22px; height: 22px; font-size: 9px; cursor: pointer; flex: none; }
 </style>

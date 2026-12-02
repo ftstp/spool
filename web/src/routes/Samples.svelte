@@ -397,26 +397,26 @@
   .from { margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: var(--accent-bg); color: var(--ink); }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .search { width: 240px; }
-  .bar input, .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; }
+  .bar input, .bar select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 6px 10px; font: inherit; }
   .bpm input { width: 86px; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { border: 0; background: var(--panel); color: var(--muted); padding: 6px 12px; cursor: pointer; font: inherit; transition: background-color .15s, color .15s; }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 4px 11px; cursor: pointer; font: inherit; transition: background-color .15s, color .15s; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }
   .cats { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; }
-  .cats button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; color: var(--ink); text-align: left; padding: 6px 10px; border-radius: 8px; cursor: pointer; font: inherit; transition: background-color .15s; }
+  .cats button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; color: var(--ink); text-align: left; padding: 6px 10px; border-radius: var(--r); cursor: pointer; font: inherit; transition: background-color .15s; }
   .cats button:hover:not(:disabled) { background: var(--panel); }
   .cats button.on { background: var(--accent-bg); font-weight: 600; }
   .cats button:disabled { color: var(--faint); cursor: default; }
   .cats .sub { padding-left: 24px; font-size: 13px; }
-  .split { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin: 2px 0 6px 14px; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); }
-  .cats .split button { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; border-radius: 7px; font-size: 11.5px; line-height: 1.25; color: var(--muted); font-weight: 400; }
+  .split { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin: 2px 0 6px 14px; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
+  .cats .split button { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; border-radius: var(--r); font-size: 11.5px; line-height: 1.25; color: var(--muted); font-weight: 400; }
   .cats .split button:hover:not(:disabled) { background: var(--panel); color: var(--ink); }
   .cats .split button.on { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
   .split .sn { font-size: 10.5px; color: var(--faint); font-variant-numeric: tabular-nums; font-weight: 400; }
   .cats .n { color: var(--faint); font-variant-numeric: tabular-nums; font-weight: 400; }
   .cats .hint { margin: 12px 10px 0; line-height: 1.45; }
-  .list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  .list { display: flex; flex-direction: column; border: 1px solid transparent; border-radius: var(--radius); background: var(--panel); overflow: hidden; }
   .use { border: 0; background: var(--accent-bg); color: var(--ink); border-radius: 6px; padding: 0 6px; cursor: pointer; font: inherit; white-space: nowrap; }
   .use.open, .use:hover { background: var(--accent); color: var(--on-accent); }
   .uses { padding: 4px 12px 8px 124px; color: var(--muted); }
@@ -432,12 +432,12 @@
   .nm { display: flex; flex-direction: column; min-width: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; padding: 0; font: inherit; }
   .name, .folder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tags { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
-  .tag { border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s; }
-  .tag:hover { border-color: var(--accent); }
+  .tag { border: 1px solid transparent; border-radius: 4px; padding: 0 6px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s; }
+  .tag:hover { border-color: var(--faint); }
   /* sorted by ear or by its folder, not by name: dashed; by the user: filled */
-  .tag.heard { border-style: dashed; }
-  .tag.mine { background: var(--accent-bg); }
-  .tag.add { border-style: dashed; color: var(--faint); }
+  .tag.heard { border: 1px dashed var(--line); background: none; }
+  .tag.mine { background: color-mix(in srgb, var(--ink) 11%, transparent); }
+  .tag.add { border: 1px dashed var(--line); background: none; color: var(--faint); }
   .quickbtn { color: var(--accent) !important; }
   .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
   /* a note heard, not read in the name */

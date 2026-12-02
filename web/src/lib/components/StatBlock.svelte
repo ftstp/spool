@@ -175,14 +175,16 @@
   .link:hover { text-decoration-color: var(--ink); }
   .modes { margin: 0 0 8px; }
   .sb > .link { margin-top: 6px; color: var(--muted); }
+  /* a block: a title over a rule, no box (as on Home) */
+  .sb.card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0 0; }
   .sb h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .sb h2 .faint { font-weight: 400; font-size: 12px; }
   .artists { display: flex; flex-direction: column; gap: 4px; }
   .arow { display: grid; grid-template-columns: minmax(0, 38%) 2.4em 1fr; align-items: center; gap: 8px; color: var(--ink); padding: 3px 4px; border-radius: 6px; }
-  .arow:hover { background: color-mix(in srgb, var(--line) 55%, transparent); }
+  .arow:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .an { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
   .nn { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
-  .live { margin-left: 6px; font-size: 10px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .live { margin-left: 6px; font-size: 10px; color: var(--faint); }
   .more { display: inline-block; margin-top: 12px; }
   .days { display: flex; flex-direction: column; gap: 7px; }
   .drow { display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: 10px; }

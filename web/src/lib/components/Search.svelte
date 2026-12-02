@@ -254,23 +254,23 @@
 
 <style>
   .wrap { flex: 1; max-width: 620px; position: relative; }
-  .search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+  .search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 12px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); }
   .search:focus-within { border-color: var(--accent); }
   .search svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
   .search input { flex: 1; border: 0; background: none; padding: 0; outline: 0; height: 100%; }
   .search kbd { font: inherit; font-size: 10.5px; color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
-  .res { position: absolute; top: 42px; left: 0; right: 0; z-index: 70; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden; }
+  .res { position: absolute; top: 42px; left: 0; right: 0; z-index: 70; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden; }
   .lines { padding: 6px; overflow: auto; overscroll-behavior: contain; scroll-padding-block: 28px 4px; }
   .keys { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--faint); }
   .keys kbd { font: inherit; font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 2px; color: var(--muted); }
   .sec { font-size: 11px; color: var(--faint); padding: 8px 8px 4px; text-transform: none; font-weight: 600; }
-  .it { display: grid; grid-template-columns: 26px minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; background: none; border-radius: 8px; cursor: pointer; text-align: left; color: var(--ink); }
+  .it { display: grid; grid-template-columns: 26px minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; background: none; border-radius: var(--r); cursor: pointer; text-align: left; color: var(--ink); }
   .it.hi { background: var(--accent-bg); }
   /* a song's play button over its initial: seen on the line chosen, or while it plays */
   .pb { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .12s; }
   .it.hi .pb, .it.on .pb, .pb:focus-within { opacity: 1; }
-  .mk { position: relative; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--panel2); }
-  .mk.art { color: #fff; font-weight: 650; background: linear-gradient(135deg, hsl(var(--h) 30% 50%), hsl(calc(var(--h) + 40) 26% 34%)); }
+  .mk { position: relative; width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--panel2); }
+  .mk.art { color: color-mix(in srgb, hsl(var(--h) 40% 66%) 75%, var(--ink)); font-weight: 500; background: color-mix(in srgb, hsl(var(--h) 32% 50%) 20%, var(--panel2)); }
   .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .m { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .none { padding: 10px; }

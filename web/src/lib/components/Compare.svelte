@@ -119,14 +119,13 @@
 </div>
 
 <style>
-  .cmp { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .cmp { margin-top: 10px; padding: 10px 12px; border-radius: var(--r); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .ab { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .ab button { border: 0; background: none; color: var(--muted); font-weight: 700; padding: 3px 12px; cursor: pointer; font: inherit; font-weight: 700; }
-  .ab button + button { border-left: 1px solid var(--line); }
-  .ab button.on { background: var(--accent); color: var(--on-accent); }
+  .ab { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .ab button { border: 0; border-radius: 4px; background: none; color: var(--muted); font-weight: 700; padding: 3px 12px; cursor: pointer; font: inherit; font-weight: 700; }
+  .ab button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); }
   .ab button:disabled { color: var(--faint); cursor: default; }
-  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 3px 6px; font: inherit; font-size: 12.5px; max-width: 260px; }
+  select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r); padding: 3px 6px; font: inherit; font-size: 12.5px; max-width: 260px; }
   .link { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; }
   .match { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); margin-left: auto; }
   .ld { display: grid; grid-template-columns: 16px 1fr; gap: 2px 8px; color: var(--muted); font-variant-numeric: tabular-nums; }

@@ -442,10 +442,9 @@
   .playall { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
   .playall.on { border-color: var(--rec); color: var(--rec); }
   .grow { flex: 1; }
-  .modes { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-  .modes button { border: 0; background: none; color: var(--muted); padding: 2px 9px; cursor: pointer; font: inherit; font-size: 12px; }
-  .modes button + button { border-left: 1px solid var(--line); }
-  .modes button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .modes { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  }
+  .modes button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 2px 9px; cursor: pointer; font: inherit; font-size: 12px; }
+  .modes button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .modes button:disabled { opacity: .4; cursor: default; }
   .sheet { display: grid; gap: 3px; }
   .sec { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: baseline; }

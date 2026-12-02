@@ -161,18 +161,17 @@
   .rule { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .rule > div:first-child { flex: 1 1 280px; min-width: 0; }
   .rule p { margin: 2px 0 0; max-width: 60ch; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
-  .seg button { border: 0; background: none; color: var(--muted); padding: 5px 12px; cursor: pointer; font: inherit; font-size: 12.5px; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: var(--r);  flex: none; }
+  .seg button { border: 0; border-radius: 4px; background: none; color: var(--muted); padding: 5px 12px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .seg button.on { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 500; }
   .multi { display: grid; gap: 2px; max-height: 360px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 8px; }
-  .fold { display: flex; align-items: flex-start; gap: 10px; padding: 5px 6px; border-radius: 7px; cursor: pointer; }
+  .fold { display: flex; align-items: flex-start; gap: 10px; padding: 5px 6px; border-radius: var(--r); cursor: pointer; }
   .fold:hover { background: var(--accent-bg); }
   .fold input { margin-top: 3px; }
   .grow { flex: 1; min-width: 0; }
   .titles { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tag { border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 0 5px; flex: none; }
-  .preview { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--panel2); }
+  .preview { margin-top: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--panel2); }
   .preview p { margin: 0 0 8px; }
   .changes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: 12.5px; max-height: 280px; overflow-y: auto; }
   .changes li { display: grid; grid-template-columns: 140px minmax(0, 1fr) 16px minmax(0, 1fr); gap: 8px; align-items: baseline; }

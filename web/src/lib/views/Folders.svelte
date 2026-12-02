@@ -236,8 +236,8 @@
   .ic { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 4px; border-radius: 5px; display: grid; place-items: center; }
   .ic:hover { color: var(--ink); background: var(--line); }
   li a.grab { cursor: grab; }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); }
-  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 12.5px; }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 3px 10px; border-radius: var(--r); cursor: pointer; color: var(--muted); font-size: 12.5px; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
   .gh { font-size: 16px; margin: 18px 0 10px; text-transform: capitalize; }
   .albums { display: flex; gap: 14px; align-items: flex-start; }
@@ -245,8 +245,8 @@
   /* a card off screen is neither laid out nor painted (its guessed size holds its place) */
   .album { padding: 12px; content-visibility: auto; }
   .head { display: flex; gap: 12px; margin-bottom: 8px; }
-  .cov { width: 74px; height: 74px; flex: none; border-radius: 9px; overflow: hidden; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 650;
-    background: linear-gradient(135deg, hsl(var(--h) 40% 46%), hsl(calc(var(--h) + 60) 40% 30%)); }
+  .cov { width: 74px; height: 74px; flex: none; border-radius: var(--r); overflow: hidden; display: grid; place-items: center; color: color-mix(in srgb, hsl(var(--h) 40% 66%) 75%, var(--ink)); font-size: 26px; font-weight: 500;
+    background: color-mix(in srgb, hsl(var(--h) 32% 50%) 20%, var(--panel2)); }
   .cov.n2, .cov.n3, .cov.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
   .cov.n2 { grid-template-rows: 1fr; }
   .txt { min-width: 0; flex: 1; }

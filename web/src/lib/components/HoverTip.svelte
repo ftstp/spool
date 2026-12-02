@@ -215,7 +215,7 @@
 <style>
   .htip {
     position: fixed; z-index: 3500; max-width: min(320px, calc(100vw - 16px)); pointer-events: none;
-    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line);
+    padding: 7px 11px; border-radius: var(--r); border: 1px solid var(--line);
     background: var(--panel); color: var(--ink); font-size: 12px; line-height: 1.45; white-space: pre-line; text-wrap: pretty;
     box-shadow: 0 10px 28px rgba(0, 0, 0, .32), 0 1px 3px rgba(0, 0, 0, .18);
     animation: tipin .12s ease-out;

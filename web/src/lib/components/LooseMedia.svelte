@@ -102,7 +102,7 @@
 
 <style>
   .kinds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 3px 11px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 4px; padding: 3px 11px; cursor: pointer; font: inherit; font-size: 12.5px; }
   .chip.on { border-color: var(--accent); color: var(--ink); background: var(--accent-bg); }
   .lede { margin: 8px 0 14px; }
   .grp { border-top: 1px solid var(--line); padding: 10px 0; }
@@ -111,7 +111,7 @@
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .tiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin-bottom: 4px; }
   .tile { position: relative; margin: 0; width: 120px; }
-  .tile .img { display: block; width: 120px; height: 120px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel2); cursor: zoom-in; }
+  .tile .img { display: block; width: 120px; height: 120px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel2); cursor: zoom-in; }
   .tile.sel .img { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tile .ck { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; opacity: 0; transition: opacity .15s; }

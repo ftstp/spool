@@ -201,8 +201,8 @@
   .page { padding: 20px 28px 60px; }
   .back { color: var(--muted); }
   .top { display: flex; gap: 20px; align-items: center; margin: 12px 0 20px; }
-  .ph { position: relative; width: 112px; height: 112px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff; font: inherit; font-weight: 650; font-size: 34px;
-    border: 0; padding: 0; cursor: pointer; background: linear-gradient(135deg, hsl(var(--h) 30% 50%), hsl(calc(var(--h) + 40) 26% 34%)); }
+  .ph { position: relative; width: 112px; height: 112px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: color-mix(in srgb, hsl(var(--h) 40% 66%) 75%, var(--ink)); font: inherit; font-weight: 500; font-size: 34px;
+    border: 0; padding: 0; cursor: pointer; background: color-mix(in srgb, hsl(var(--h) 32% 50%) 20%, var(--panel2)); }
   .ph img { width: 100%; height: 100%; object-fit: cover; }
   .ph .ini, .ph img { grid-area: 1 / 1; }
   .ph .edit { position: absolute; inset: auto 0 0 0; padding: 6px 0 9px; font-size: 11.5px; font-weight: 600; background: rgba(0, 0, 0, .55); opacity: 0; transition: opacity .15s; }
@@ -210,7 +210,7 @@
   .who h1 { margin: 0 0 2px; }
   .who p { margin: 2px 0; }
   .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chip { background: var(--panel); color: inherit; font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; }
+  .chip { background: var(--panel); color: inherit; font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
   button.chip { cursor: pointer; }
   button.chip:hover { border-color: var(--accent); }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }

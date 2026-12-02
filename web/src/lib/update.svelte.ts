@@ -21,9 +21,6 @@ class Updates {
   error = $state("");
   #timer = 0;
 
-  /** The version already announced by a message (said once, not at every check). */
-  #told = "";
-
   start() {
     api.appVersion().then((v) => (this.current = v)).catch(() => {});
     // soon after start (one small request, nothing the scan feels): opening Spool and going
@@ -48,10 +45,8 @@ class Updates {
     try {
       this.info = await api.updateCheck();
       this.error = "";
+      // found on its own: only the pill at the foot of the sidebar shows it, no message
       if (loud) app.say(this.info ? t("app.update.available", { version: this.info.version }) : t("app.update.upToDate"));
-      // found on its own: said once, so it is not only a card at the foot of the sidebar
-      else if (this.info && this.info.version !== this.#told && !this.later) app.say(t("app.update.available", { version: this.info.version }));
-      if (this.info) this.#told = this.info.version;
     } catch (e) {
       // offline, server down: silent unless asked
       this.error = String(e);

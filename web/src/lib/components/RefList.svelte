@@ -171,7 +171,7 @@
   .pl { padding: 2px 7px; }
   .x { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 15px; }
   .x:hover { color: var(--bad); }
-  .cmp { margin: 4px 0 10px; padding: 10px; border-radius: 8px; background: var(--panel2); }
+  .cmp { margin: 4px 0 10px; padding: 10px; border-radius: var(--r); background: var(--panel2); }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 3px 8px 3px 0; }
   th { font-weight: 600; color: var(--muted); }

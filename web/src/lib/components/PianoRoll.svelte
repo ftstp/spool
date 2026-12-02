@@ -39,7 +39,7 @@
 </div>
 
 <style>
-  .pr { display: grid; grid-template-columns: 26px minmax(0, 1fr); margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); max-height: 220px; overflow-y: auto; }
+  .pr { display: grid; grid-template-columns: 26px minmax(0, 1fr); margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); max-height: 220px; overflow-y: auto; }
   .keys { position: relative; border-right: 1px solid var(--line); background: var(--panel2); }
   .c { position: absolute; left: 2px; font-size: 8.5px; line-height: 6px; color: var(--muted); }
   svg { width: 100%; display: block; }

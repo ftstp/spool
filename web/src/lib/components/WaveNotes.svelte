@@ -177,12 +177,12 @@
   .say { position: absolute; bottom: 2px; max-width: 260px; padding: 1px 7px; border-radius: 5px; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid color-mix(in srgb, var(--rec) 50%, var(--line)); color: var(--ink); font-size: 11.5px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 4; animation: sayin .18s ease-out; }
   .say b { color: var(--rec); font-weight: 600; font-variant-numeric: tabular-nums; }
   @keyframes sayin { from { opacity: 0; transform: translateY(3px); } }
-  .pop { position: absolute; top: calc(100% + 8px); transform: translateX(-14px); z-index: 40; width: 300px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 28px rgba(0, 0, 0, .32); display: flex; flex-direction: column; gap: 6px; }
+  .pop { position: absolute; top: calc(100% + 8px); transform: translateX(-14px); z-index: 40; width: 300px; padding: 8px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 28px rgba(0, 0, 0, .32); display: flex; flex-direction: column; gap: 6px; }
   .pop.right { transform: translateX(calc(-100% + 14px)); }
   .pop.up { top: auto; bottom: calc(100% + 8px); }
   .row { display: flex; gap: 6px; align-items: center; }
   .time { flex: none; font-size: 12px; font-weight: 600; color: var(--rec); font-variant-numeric: tabular-nums; }
-  .row input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 13px; outline: 0; }
+  .row input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: var(--r); padding: 5px 8px; font: inherit; font-size: 13px; outline: 0; }
   .row input:focus { border-color: var(--accent); }
   .acts { display: flex; gap: 8px; align-items: center; }
   .acts label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }

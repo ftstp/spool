@@ -96,7 +96,7 @@
 </button>
 
 <style>
-  .dotb { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; padding: 0; cursor: pointer; }
+  .dotb { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--r); background: none; padding: 0; cursor: pointer; }
   .dotb:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
   .dotb:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; display: block; transition: background-color .6s ease; }

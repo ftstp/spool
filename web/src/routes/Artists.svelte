@@ -145,8 +145,8 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   .artist { position: relative; display: flex; gap: 12px; align-items: center; color: inherit; transition: border-color .15s; }
   .artist:hover { border-color: var(--faint); }
-  .ph { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff; font-weight: 650; font-size: 20px;
-    background: linear-gradient(135deg, hsl(var(--h) 30% 50%), hsl(calc(var(--h) + 40) 26% 34%)); }
+  .ph { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: color-mix(in srgb, hsl(var(--h) 40% 66%) 75%, var(--ink)); font-weight: 500; font-size: 20px;
+    background: color-mix(in srgb, hsl(var(--h) 32% 50%) 20%, var(--panel2)); }
   .ph img { width: 100%; height: 100%; object-fit: cover; }
   .txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .nm { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -155,10 +155,10 @@
   .who { flex: none; align-self: flex-start; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); padding: 1px 7px; font: inherit; font-size: 11px; cursor: pointer; }
   .who:hover { color: var(--ink); border-color: var(--faint); }
   /* the names to sort */
-  .sort { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); margin-bottom: 8px; }
+  .sort { margin-bottom: 8px; }
   .sh h2 { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
   .sh p { margin: 0 0 10px; }
-  .count { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
+  .count { font-size: 12px; font-weight: 500; font-family: var(--mono); color: var(--muted); }
   .sort ul { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
   .sort li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
   .gn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

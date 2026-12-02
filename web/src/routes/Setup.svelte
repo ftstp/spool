@@ -264,14 +264,14 @@
 
 <style>
   .setup { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; padding: 24px; overflow: auto; z-index: 100; }
-  .box { width: min(760px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px 30px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+  .box { width: min(760px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 30px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 600; font-size: 19px; letter-spacing: -0.03em; }
   .crumbs { list-style: none; display: flex; gap: 6px; margin: 0 0 0 auto; padding: 0; flex-wrap: wrap; justify-content: flex-end; }
-  .crumbs li { padding: 2px 9px; border-radius: 99px; color: var(--faint); border: 1px solid var(--line); }
+  .crumbs li { padding: 2px 9px; border-radius: 4px; color: var(--faint); border: 1px solid var(--line); }
   .crumbs li.on { color: var(--ink); border-color: var(--accent); background: var(--accent-bg); }
   .crumbs li.done { color: var(--muted); }
-  .lang { display: inline-flex; padding: 2px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); flex: none; }
+  .lang { display: inline-flex; padding: 2px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel2); flex: none; }
   .lang.alone { margin-left: auto; }
   .lang button { border: 0; background: none; padding: 2px 9px; border-radius: 6px; cursor: pointer; color: var(--muted); font: inherit; font-size: 12px; }
   .lang button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
@@ -280,20 +280,20 @@
   .facts { margin: 0 0 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
   .nav { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
   .btn:disabled { opacity: .5; cursor: default; }
-  .warn { color: var(--lost); background: color-mix(in srgb, var(--lost) 10%, transparent); padding: 9px 12px; border-radius: 9px; }
+  .warn { color: var(--lost); background: color-mix(in srgb, var(--lost) 10%, transparent); padding: 9px 12px; border-radius: var(--r); }
   .err { color: var(--bad); }
   .found { margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-  .tiles div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; background: var(--panel2); }
+  .tiles div { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; background: var(--panel2); }
   .tiles b { font-size: 24px; font-variant-numeric: tabular-nums; }
   .tiles span { color: var(--muted); font-size: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; max-height: 220px; overflow: auto; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; user-select: none; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; user-select: none; }
   .chip.on { border-color: var(--accent); background: var(--accent-bg); }
   .chip input { margin: 0; accent-color: var(--accent); }
   .chip .faint { font-size: 11px; font-variant-numeric: tabular-nums; }
   .lbl { display: block; margin-bottom: 4px; }
-  textarea { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; color: inherit; resize: vertical; }
+  textarea { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; font: inherit; color: inherit; resize: vertical; }
   .drive { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 16px; }
   .drive label { flex-basis: 100%; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 300px; }

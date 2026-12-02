@@ -5,7 +5,7 @@
   import * as api from "../lib/api";
   import type { SongDetail } from "../lib/api";
   import { app } from "../lib/state.svelte";
-  import { STAGES, ago, bpm, dur, hue, stageLabel } from "../lib/format";
+  import { STAGES, ago, bpm, dur, stageLabel } from "../lib/format";
   import { t, fmtDate, compare } from "../lib/i18n/index.svelte";
   import Field from "../lib/components/Field.svelte";
   import StyleConfirm from "../lib/components/StyleConfirm.svelte";
@@ -44,6 +44,7 @@
   import RefList from "../lib/components/RefList.svelte";
   import PlayIcon from "../lib/components/PlayIcon.svelte";
   import FoldHead from "../lib/components/FoldHead.svelte";
+  import Art from "../lib/components/Art.svelte";
   import SheetTransport from "../lib/components/SheetTransport.svelte";
   import { sheetTransport } from "../lib/sheetTransport.svelte";
   import { tick } from "svelte";
@@ -242,8 +243,6 @@
   // (offered apart, never taken by the app)
   const ownRenders = $derived(d ? d.temoins.filter((c) => c.where !== "MP3") : []);
   const byName = $derived(d ? d.temoins.filter((c) => c.where === "MP3") : []);
-  // the sheet's picture shown at most 512 px: its thumbnail (the original only for a GIF)
-  const cover = $derived(s?.cover ? (/\.gif$/i.test(s.cover) ? api.mediaUrl(s.cover) : api.thumbUrl(s.cover, 512)) : "");
   // the song's comments (pinned on its waveforms, its post-its): one list shared by the sheet
   const comments = $derived(commentsOf(id));
   // where the song lives: its folder, and the releases it is part of (it moves from one to
@@ -497,9 +496,7 @@
       </div>
     {/if}
     <header class="hero">
-      <div class="art" style="--h:{hue(s.title ?? '')}">
-        {#if cover}<img src={cover} alt="" decoding="async" onerror={(e) => { const i = e.currentTarget as HTMLImageElement; if (s?.cover && !i.dataset.full) { i.dataset.full = "1"; i.src = api.mediaUrl(s.cover); } }} />{:else}{(s.title || "?").slice(0, 1).toUpperCase()}{/if}
-      </div>
+      <Art title={s.title} cover={s.cover} size={88} />
       <div class="id">
         {#if !embedded}<a class="back small" href="#/songs">{t("song.back")}</a>{/if}
         <Field big value={s.title} placeholder={t("song.ph.title")} save={(v) => edit({ title: v })} />
@@ -803,17 +800,14 @@
   .place .rel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .relchip { padding: 1px 8px; border-radius: 6px; background: var(--accent-bg); color: var(--ink); text-decoration: none; }
   .relchip:hover { text-decoration: underline; }
-  .place select { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 7px; padding: 2px 6px; font: inherit; max-width: 220px; }
+  .place select { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: var(--r); padding: 2px 6px; font: inherit; max-width: 220px; }
   .place select.hasSugg { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); color: var(--ink); }
   /* files held over the sheet: the whole sheet takes them */
   .dropzone { position: absolute; inset: 8px; z-index: 40; border: 2px dashed var(--ink); border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 82%, transparent);
     display: grid; place-items: center; pointer-events: none; }
   .dropzone div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 600; text-align: center; max-width: 46ch; position: sticky; top: 40%; }
   .hero { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 20px; align-items: start; margin-bottom: 12px; }
-  @container (max-width: 760px) { .hero { grid-template-columns: auto minmax(0, 1fr); } .hero .acts { grid-column: 1 / -1; } .art { width: 72px; height: 72px; font-size: 28px; } }
-  .art { width: 96px; height: 96px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; font-size: 40px; font-weight: 650; color: #fff;
-    background: linear-gradient(135deg, hsl(var(--h) 30% 50%), hsl(calc(var(--h) + 40) 26% 34%)); }
-  .art img { width: 100%; height: 100%; object-fit: cover; }
+  @container (max-width: 760px) { .hero { grid-template-columns: auto minmax(0, 1fr); } .hero .acts { grid-column: 1 / -1; } }
   .id { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .back { color: var(--muted); width: fit-content; }
   .back:hover { color: var(--ink); }
@@ -847,18 +841,18 @@
   .secbar::-webkit-scrollbar { display: none; }
   .secbar { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
   .sec { flex: none; white-space: nowrap; }
-  .sec { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel);
+  .sec { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: var(--r); border: 1px solid transparent; background: none;
     color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; transition: border-color .15s, color .15s, background-color .15s; }
-  .sec:hover { color: var(--ink); border-color: var(--faint); }
+  .sec:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
   /* arranging: the buttons are dragged along the bar */
   .secbar.arranging .sec:not(.done) { cursor: grab; border-style: dashed; touch-action: none; }
   .secbar.arranging .sec.drag { cursor: grabbing; border-color: var(--accent); border-style: solid; }
   .sec.done { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .sec.on { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+  .sec.on { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); font-weight: 500; }
   .sec .sum { font-size: 11px; font-weight: 500; color: var(--faint); max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sec.on .sum { color: color-mix(in srgb, var(--bg) 70%, var(--ink)); }
+  .sec.on .sum { color: var(--muted); }
   .sec .sum.warn { color: var(--lost); }
-  .sec.on .sum.warn { color: color-mix(in srgb, var(--lost) 60%, var(--bg)); }
+  .sec.on .sum.warn { color: var(--lost); }
 
   /* the open sections: the big ones across the sheet, the others side by side */
   /* balanced at every width: rows of 2 px, each card spanning as many as its height (see
@@ -879,7 +873,7 @@
   .panels > :global(.card) { min-width: 0; margin: 0; }
   @media (prefers-reduced-motion: reduce) { .st, .sec { transition: none; } }
   .acts { display: flex; gap: 8px; }
-  .chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
   .chip:hover { border-color: var(--accent); }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .line { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0; }
@@ -888,7 +882,7 @@
   /* a render's whole name, on two lines if it must: its buttons keep their place */
   .wrapnm { overflow-wrap: anywhere; line-height: 1.35; }
   .line > :global(button), .line > .tag { flex: none; }
-  .tag { padding: 0 7px; border-radius: 99px; background: var(--accent-bg); color: var(--accent); font-size: 11px; font-weight: 600; }
+  .tag { padding: 0 7px; border-radius: 4px; background: var(--accent-bg); color: var(--accent); font-size: 11px; font-weight: 600; }
   .more { margin-top: 8px; }
   .more summary { cursor: pointer; padding: 3px 0; }
   .near { margin-top: 8px; }
@@ -903,16 +897,16 @@
   .file { padding: 4px 0; border-bottom: 1px solid var(--line); }
   .file:last-of-type { border-bottom: 0; }
   .allhere { color: var(--ok); margin-top: 2px; }
-  .samef { display: flex; gap: 12px; align-items: center; padding: 8px 12px; margin-bottom: 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); }
+  .samef { display: flex; gap: 12px; align-items: center; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel2); }
   .samef .grow { flex: 1; min-width: 0; }
   .sfl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 3px; }
   .sfl a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-  .newest { margin-left: 6px; padding: 0 6px; border-radius: 99px; background: var(--accent-bg); color: var(--ink); font-size: 11px; }
-  .copies { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; margin-bottom: 12px; border-radius: 9px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fix) 10%, transparent); }
+  .newest { margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--accent-bg); color: var(--ink); font-size: 11px; }
+  .copies { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--r); border: 1px solid var(--line); background: color-mix(in srgb, var(--fix) 10%, transparent); }
   .copies a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
   .sev { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ok); }
   .sev.s1 { background: var(--fix); } .sev.s2 { background: var(--lost); } .sev.s3 { background: var(--bad); }
-  .icon { width: 26px; height: 26px; flex: none; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .icon { width: 26px; height: 26px; flex: none; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .icon:hover { color: var(--accent); border-color: var(--accent); }
   .issues { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 0 0 6px 18px; }
   .iss { padding: 1px 8px; border-radius: 6px; background: color-mix(in srgb, var(--lost) 12%, transparent); border: 0; font: inherit; font-size: 12px; color: var(--ink); }
@@ -929,7 +923,7 @@
   .check.na .grow > div:first-child { text-decoration: line-through; }
   .box { width: 18px; height: 18px; flex: none; border-radius: 5px; border: 1.5px solid var(--faint); background: none; cursor: pointer; display: grid; place-items: center; color: #111; padding: 0; transition: background-color .15s, border-color .15s; }
   .box.on { background: var(--ok); border-color: var(--ok); }
-  textarea { width: 100%; resize: vertical; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: inherit; font: inherit; outline: 0; }
+  textarea { width: 100%; resize: vertical; background: var(--panel2); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; color: inherit; font: inherit; outline: 0; }
   textarea:focus { border-color: var(--accent); }
   .log { margin-top: 8px; }
   h3 { margin: 10px 0 4px; font-weight: 600; }
@@ -941,7 +935,7 @@
   .dev.v2 { border-color: var(--lost); color: var(--lost); }
   .dev.v3 { border-color: var(--bad); color: var(--bad); }
   .dev.ign { opacity: .55; text-decoration: line-through; }
-  .archived { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; margin-bottom: 12px; border-radius: 9px;
+  .archived { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--r);
     background: color-mix(in srgb, var(--lost) 14%, transparent); }
   .btn.more { padding: 6px 9px; display: inline-grid; place-items: center; }
   .heard { margin: 8px 0 0; }

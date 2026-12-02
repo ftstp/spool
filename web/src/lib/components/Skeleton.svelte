@@ -29,11 +29,11 @@
 
 <style>
   .sk { padding: 20px 24px; display: grid; gap: 14px; }
-  .b { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--panel) 0%, var(--panel2) 40%, var(--panel) 80%); background-size: 200% 100%; animation: shine 1.4s ease-in-out infinite; }
+  .b { display: block; border-radius: var(--r); background: linear-gradient(90deg, var(--panel) 0%, var(--panel2) 40%, var(--panel) 80%); background-size: 200% 100%; animation: shine 1.4s ease-in-out infinite; }
   @keyframes shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
   .head { display: flex; gap: 18px; align-items: center; }
-  .art { width: 140px; height: 140px; border-radius: 12px; flex: none; }
+  .art { width: 140px; height: 140px; border-radius: var(--radius); flex: none; }
   .lines { flex: 1; display: grid; gap: 10px; }
   .h1 { height: 30px; width: 60%; }
   .h1.short { width: 220px; }
@@ -43,7 +43,7 @@
   .card.tall { height: 160px; }
   .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .row { display: flex; align-items: center; gap: 12px; height: 34px; }
-  .dot { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+  .dot { width: 34px; height: 34px; border-radius: var(--r); flex: none; }
   .tiny { width: 60px; margin-left: auto; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

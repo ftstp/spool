@@ -73,11 +73,11 @@
     display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); padding: 18px 20px; }
   h2 { margin: 0; font-size: 16px; }
   p { margin: 0; }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); width: fit-content; flex-wrap: wrap; }
-  .seg button { border: 0; background: none; padding: 4px 10px; border-radius: 7px; cursor: pointer; color: var(--muted); }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); width: fit-content; flex-wrap: wrap; }
+  .seg button { border: 0; background: none; padding: 4px 10px; border-radius: var(--r); cursor: pointer; color: var(--muted); }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
-  .list { overflow: auto; max-height: 400px; border: 1px solid var(--line); border-radius: 9px; padding: 4px; }
-  .row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+  .list { overflow: auto; max-height: 400px; border: 1px solid var(--line); border-radius: var(--r); padding: 4px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: var(--r); cursor: pointer; }
   .row:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
   .row input { margin-top: 3px; }
   .mv { display: flex; flex-direction: column; min-width: 0; font-size: 12.5px; }

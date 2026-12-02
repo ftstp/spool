@@ -5,7 +5,7 @@
   import { show, hide } from "./Tip.svelte";
 
   type Col = { label: string; n: number; title?: string };
-  let { cols, height = 90, ticks = 6, unit = "", color = "var(--accent)", mini = false }:
+  let { cols, height = 90, ticks = 6, unit = "", color = "color-mix(in srgb, var(--ink) 55%, transparent)", mini = false }:
     { cols: Col[]; height?: number; ticks?: number; unit?: string | ((n: number) => string); color?: string; mini?: boolean } = $props();
   const top = $derived(Math.max(1, ...cols.map((c) => c.n)));
   const every = $derived(Math.max(1, Math.ceil(cols.length / Math.max(1, ticks))));

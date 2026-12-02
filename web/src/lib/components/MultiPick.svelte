@@ -65,11 +65,11 @@
 
 <style>
   .mp { position: relative; width: 100%; }
-  .btn-pick { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 7px; padding: 4px 8px; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+  .btn-pick { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: var(--r); padding: 4px 8px; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
   .btn-pick span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn-pick.set { color: var(--ink); border-color: var(--accent); background: var(--accent-bg); }
   .btn-pick svg { flex: none; }
-  .list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; min-width: 200px; z-index: 50; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 12px 28px rgba(0, 0, 0, .28); display: flex; flex-direction: column; gap: 4px; }
+  .list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; min-width: 200px; z-index: 50; padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: 0 12px 28px rgba(0, 0, 0, .28); display: flex; flex-direction: column; gap: 4px; }
   .q { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 6px; padding: 4px 7px; font: inherit; font-size: 12.5px; outline: 0; }
   .q:focus { border-color: var(--accent); }
   .clear { align-self: flex-start; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 2px; font: inherit; }

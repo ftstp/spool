@@ -276,7 +276,7 @@
   .sw { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); cursor: pointer; }
   .sect > :not(.sh) { margin-top: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 12.5px; }
+  .chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 12.5px; }
   .chip.on { background: var(--accent-bg); border-color: var(--accent); }
   .chip input { display: none; }
   .hues { display: flex; align-items: center; gap: 5px; margin: 3px 0; }
@@ -292,8 +292,8 @@
   .btn:disabled { opacity: .4; cursor: default; }
   .row input { width: 60px; margin: 0 4px; }
   .g { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
-  .seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); }
-  .seg button { border: 0; background: none; padding: 4px 11px; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 12.5px; }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 4px 11px; border-radius: var(--r); cursor: pointer; color: var(--muted); font-size: 12.5px; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; }
   .songq { width: 100%; margin-top: 10px; }
   .opt { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); padding: 5px 6px; border-radius: 6px; cursor: pointer; }

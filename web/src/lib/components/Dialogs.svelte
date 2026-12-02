@@ -176,7 +176,7 @@
 
 <style>
   .tabs { display: flex; gap: 4px; margin: 2px 0 4px; }
-  .tabs button { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 7px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .tabs button { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: var(--r); padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
   .tabs button.on { background: var(--accent-bg); color: var(--ink); border-color: var(--accent); }
   .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 80; }
   .dlg { position: fixed; z-index: 81; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); padding: 18px 20px; }
@@ -184,10 +184,10 @@
   h2 { margin: 0; font-size: 15px; }
   p { margin: 0; }
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .list { overflow: auto; max-height: 320px; border: 1px solid var(--line); border-radius: 9px; padding: 4px; }
-  .row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--ink); text-align: left; }
+  .list { overflow: auto; max-height: 320px; border: 1px solid var(--line); border-radius: var(--r); padding: 4px; }
+  .row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: var(--r); cursor: pointer; color: var(--ink); text-align: left; }
   .row:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
   .acts { display: flex; justify-content: flex-end; gap: 8px; }
   .pv { display: flex; gap: 10px; align-items: center; min-width: 0; }
-  .pv img { width: 56px; height: 56px; object-fit: cover; border-radius: 7px; flex: none; }
+  .pv img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r); flex: none; }
 </style>
