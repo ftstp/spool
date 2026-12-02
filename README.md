@@ -43,7 +43,7 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
   artists: every change is undone with Ctrl+Z, and no file moves.
 - Optional arranging of your folders on disk (off by default), each move checked and
   undoable.
-- Song tabs you can reorder, resizable panes, Undo and Redo everywhere.
+- Song tabs you can reorder (or turn off), resizable panes, Undo and Redo everywhere.
 
 ### Listen without opening Live
 
@@ -113,8 +113,11 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
 
 - The render stays at the top with its waveform and comments while you scroll.
 - Sections you open with a click or the keys 1 to 0: arrangement, chords, render,
-  projects, resources, checklist, mood board (with the notes) and more, laid out so the
-  columns stay even whatever is open.
+  comments, projects, resources, checklist, mood board (with the notes) and more, in the
+  order you choose (right-click a section button or drag it), laid out so the columns stay
+  even whatever is open.
+- A Comments section lists every comment pinned on a render or a project, in time order,
+  to play from that moment, tick, edit or remove.
 - Finishing checks: your own, saved as presets for every song or some; the cover, title,
   artist and lyrics tick themselves.
 - Notes as separate items. Right-click the waveform to pin one to a moment: it shows as it
@@ -223,7 +226,12 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
 - No style question at the start. A "Your styles" page asks, once each: whether a word of
   your folders that comes back over several songs is a style of yours ("jazz fanfare"), and,
   where what Spool hears disagrees with your folders, whether it is your name for it
-  ("Downtempo is my lofi"). You can also add your own style words.
+  ("Downtempo is my lofi"), or whether those songs are simply in the style it hears ("These
+  are chillwave songs", with a box to leave out the ones that are not). You can also add
+  your own style words.
+- The same page shows where your styles come from (chosen by you, found in your folder and
+  file names, or deduced by Spool) and the other names Spool reads as one of your styles
+  (drum & bass, neurofunk... for dnb): one click makes a name a style of its own.
 - It runs on your computer with LAION's CLAP model
   ([`larger_clap_general`](https://huggingface.co/laion/larger_clap_general), Apache-2.0),
   downloaded once in the background after the first setup. It slows down while Live is open
@@ -232,6 +240,9 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
 ### Everywhere
 
 - Light or dark theme, English or French.
+- A quiet status: one dot at the bottom of the sidebar instead of a running progress.
+  Green when everything is up to date, orange while Spool works or work waits, red when
+  something needs you; hover it for what is going on, click it for the details.
 - Your projects never leave your computer. Error reports and usage statistics are sent
   only if you turn on sharing (asked once, changed any time in Settings).
 
