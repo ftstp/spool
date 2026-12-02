@@ -65,6 +65,15 @@
   }
   const keep = (g: ReviewGroup) => act(api.styleKeep(g.heard, g.mine), t("styles.kept", { heard: g.heard, mine: g.mine }));
   const dismiss = (g: ReviewGroup) => act(api.styleDismiss(g.mine, g.heard));
+  // "these songs are in fact what Spool hears": the songs of the group, but those unticked
+  let excluded = $state<Record<number, boolean>>({});
+  const picked = (g: ReviewGroup) => g.ids.filter((id) => !excluded[id]);
+  // written as the user writes their styles (lower case), the name Spool hears
+  const styleOf = (g: ReviewGroup) => g.heard.toLowerCase();
+  function reclass(g: ReviewGroup) {
+    const ids = picked(g);
+    act(api.styleReclass(ids, g.mine, styleOf(g)), t("styles.reclassed", { n: ids.length, num: fmtNum(ids.length), style: styleOf(g) }));
+  }
   function yes(c: StyleCandidate) {
     const name = nameOf(c).trim() || c.word;
     const said = key(name) === key(c.word) ? t("styles.wordAdded", { w: c.word }) : t("styles.wordNamed", { w: c.word, name });
@@ -82,6 +91,9 @@
   const dropWord = (w: string) => r && act(api.setStyleVocab(r.words.filter((x) => x !== w), r.links, r.names.filter((x) => x[0] !== w)));
   const dropLink = (h: string) => r && act(api.setStyleVocab(r.words, r.links.filter((x) => x[0] !== h), r.names));
   // the heard style's name as the model writes it ("brass band" is stored in lower case)
+  // another name of a style separated from it ("jump up is not dnb"), or joined again
+  const alias = (name: string, on: boolean, style: string) =>
+    act(api.styleAlias(name, on), on ? t("styles.aliasJoined", { name, style }) : t("styles.aliasSplit", { name, style }));
   const title = (s: string) => s.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 </script>
 
@@ -92,6 +104,14 @@
   {#if error}<p class="bad">{error}</p>
   {:else if !r}<Skeleton kind="page" />
   {:else}
+    <!-- where the style shown for each song comes from: most are Spool's suggestions -->
+    {@const src = r.sources}
+    <p class="sources small muted">
+      <b>{t("styles.src.head")}</b>
+      {#each [["chosen", src.chosen], ["names", src.names], ["other", src.other], ["none", src.none]] as [k, n] (k)}
+        {#if Number(n) > 0}<span title={t(`styles.src.${k}Tip`)}><b class="num">{fmtNum(Number(n))}</b> {t(`styles.src.${k}`, { n: Number(n) })}</span>{/if}
+      {/each}
+    </p>
     {#if r.questions.length || answered}
       <section class="card">
         <h2>{t("styles.q.head")}</h2>
@@ -161,13 +181,14 @@
         {#each r.groups as g (g.mine + "|" + g.heard)}
           <div class="group">
             <p><b>{t("styles.groupHead", { n: fmtNum(g.n), mine: g.mine, heard: g.heard })}</b> <span class="small faint">{g.genre}</span></p>
-            <div class="songs small">
-              {#each g.songs as s (s.id)}<a href="#/song/{s.id}">{s.title || t("song.sound.untitled")}</a> <span class="faint">{Math.round(s.act * 100)} %</span>{/each}
+            <div class="songs picks small">
+              {#each g.songs as s (s.id)}<label class:out={excluded[s.id]} title={t("styles.pickTip")}><input type="checkbox" checked={!excluded[s.id]} onchange={(e) => (excluded[s.id] = !e.currentTarget.checked)} /><a href="#/song/{s.id}">{s.title || t("song.sound.untitled")}</a> <span class="faint">{Math.round(s.act * 100)} %</span></label>{/each}
               {#if g.n > g.songs.length}<span class="faint">{t("styles.more", { n: g.n - g.songs.length })}</span>{/if}
             </div>
             <div class="row">
-              <button class="btn primary" disabled={busy} onclick={() => keep(g)} title={t("styles.keepTip", { heard: g.heard, mine: g.mine })}>{t("styles.keep", { heard: g.heard, mine: g.mine })}</button>
-              <button class="btn" disabled={busy} onclick={() => dismiss(g)} title={t("styles.dismissTip")}>{t("styles.dismiss")}</button>
+              <button class="btn primary" disabled={busy || !picked(g).length} onclick={() => reclass(g)} title={t("styles.reclassTip", { heard: styleOf(g), mine: g.mine })}>{t("styles.reclass", { heard: styleOf(g), n: picked(g).length })}</button>
+              <button class="btn" disabled={busy} onclick={() => keep(g)} title={t("styles.keepTip", { heard: g.heard, mine: g.mine })}>{t("styles.keep", { heard: g.heard, mine: g.mine })}</button>
+              <button class="link" disabled={busy} onclick={() => dismiss(g)} title={t("styles.dismissTip")}>{t("styles.dismiss", { mine: g.mine })}</button>
             </div>
           </div>
         {/each}
@@ -181,6 +202,19 @@
         {#each r.words as w (w)}<span class="chip">{w}{#if nameFor(w)}<span class="faint"> → </span>{nameFor(w)}{/if}<button aria-label={t("styles.remove", { w })} title={t("styles.remove", { w })} disabled={busy} onclick={() => dropWord(w)}>×</button></span>{/each}
         <form onsubmit={addWord}><input bind:value={word} placeholder={t("styles.addPh")} aria-label={t("styles.add")} /><button class="btn sm" disabled={busy || !word.trim()}>{t("styles.add")}</button></form>
       </div>
+      {#if r.aliases.length}
+        <!-- the other names Spool reads as a style of the library: shown, never asked -->
+        <p class="small muted alias-head">{t("styles.aliasHint")}</p>
+        <ul class="aliases small">
+          {#each r.aliases as a (a.style)}
+            <li><b>{a.style}</b><span class="faint">{t("styles.aliasAlso")}</span>
+              {#each a.names as n (n.name)}
+                <span class="chip" class:off={!n.on}>{n.name}{#if n.on}<button aria-label={t("styles.aliasOff", { name: n.name, style: a.style })} title={t("styles.aliasOff", { name: n.name, style: a.style })} disabled={busy} onclick={() => alias(n.name, false, a.style)}>×</button>{:else}<button aria-label={t("styles.aliasOn", { name: n.name, style: a.style })} title={t("styles.aliasOn", { name: n.name, style: a.style })} disabled={busy} onclick={() => alias(n.name, true, a.style)}>↺</button>{/if}</span>
+              {/each}
+            </li>
+          {/each}
+        </ul>
+      {/if}
     </section>
 
     {#if r.links.length}
@@ -206,6 +240,15 @@
   .group p { margin: 0; }
   .songs { display: flex; flex-wrap: wrap; gap: 2px 6px; color: var(--muted); }
   .songs a { color: var(--ink); }
+  .sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 4px; }
+  .sources .num { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .picks { gap: 4px 12px; }
+  .picks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .picks label.out a, .picks label.out .faint { opacity: .45; text-decoration: line-through; }
+  .picks input { margin: 0; }
+  .picks .faint + a::before { content: none; }
+  .link { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 4px; font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .link:hover:not(:disabled) { color: var(--ink); }
   .songs .faint + a::before, .songs .sep + a::before { content: "·"; color: var(--faint); margin-right: 6px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .naming { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -216,6 +259,10 @@
   .also { display: flex; gap: 6px; align-items: center; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; }
+  .alias-head { margin: 14px 0 6px; }
+  .aliases { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .aliases li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .chip.off { color: var(--faint); text-decoration: line-through; }
   .chip button { border: 0; background: none; color: var(--faint); cursor: pointer; font: inherit; padding: 0 4px; border-radius: 50%; }
   .chip button:hover { color: var(--ink); background: var(--panel); }
   form { display: inline-flex; gap: 6px; }

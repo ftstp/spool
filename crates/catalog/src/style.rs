@@ -242,7 +242,52 @@ static WORDS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[a-z][a-z0-9]{2,}"
 
 pub fn canon(style: &str) -> String {
     let s = key(style);
-    ALIASES.iter().find(|a| key(a.0) == s).map(|a| a.1.to_string()).unwrap_or(s)
+    match ALIASES.iter().find(|a| key(a.0) == s) {
+        // a name the user separated from its style is a style of its own
+        Some(a) if squash(&s) != a.1 && ALIAS_OFF.read().unwrap().contains(&squash(&s)) => s,
+        Some(a) => a.1.to_string(),
+        None => s,
+    }
+}
+
+/// Other ways to write a style the user separated from it ("jump up is not dnb"), as `squash`ed.
+static ALIAS_OFF: std::sync::RwLock<Vec<String>> = std::sync::RwLock::new(Vec::new());
+/// A name without its spaces: "jump up" and "jumpup" are one way to write it.
+fn squash(k: &str) -> String {
+    k.replace(' ', "")
+}
+
+/// The names the user separated from their style (see `aliases`): set from their settings
+/// each time the vocabulary is read.
+pub fn set_aliases_off(names: &[String]) {
+    let v: Vec<String> = names.iter().map(|n| squash(&key(n))).collect();
+    if *ALIAS_OFF.read().unwrap() != v {
+        *ALIAS_OFF.write().unwrap() = v;
+    }
+}
+
+/// Every style that has other names ("dnb": drum & bass, d&b, jump up...), each name once
+/// (spelling variants left out) with whether it still counts for the style.
+pub fn aliases() -> Vec<(String, Vec<(String, bool)>)> {
+    let off = ALIAS_OFF.read().unwrap();
+    let mut out: Vec<(String, Vec<(String, bool)>)> = Vec::new();
+    for (name, style) in ALIASES {
+        let k = key(name);
+        if squash(&k) == squash(style) {
+            continue;
+        }
+        let i = match out.iter().position(|(s, _)| s == style) {
+            Some(i) => i,
+            None => {
+                out.push((style.to_string(), Vec::new()));
+                out.len() - 1
+            }
+        };
+        if !out[i].1.iter().any(|(n, _)| squash(n) == squash(&k)) {
+            out[i].1.push((k.clone(), !off.contains(&squash(&k))));
+        }
+    }
+    out
 }
 
 /// The parts of a file or folder name: "6. DNB D# - Lost (Jungle)" is "DNB D#", "Lost",
@@ -831,6 +876,20 @@ mod tests {
         assert_eq!(styles_in("ORC - Reborn", false, &re, &v)[0].0, "orchestral");
         assert_eq!(named_style("a/ORC - Reborn", &v).as_deref(), Some("orchestral"));
         assert!(known_styles().contains(&"deep house".to_string()) && !known_styles().contains(&"drum n bass".to_string()));
+    }
+
+    #[test]
+    fn another_name_of_a_style_can_be_separated_from_it() {
+        let dnb = aliases().into_iter().find(|(s, _)| s == "dnb").unwrap().1;
+        assert!(dnb.iter().any(|(n, on)| n == "jump up" && *on));
+        assert!(!dnb.iter().any(|(n, _)| n == "jumpup" || n == "dnb"), "{dnb:?}");
+        assert!(!aliases().iter().any(|(s, _)| s == "hiphop"), "hip hop is only a spelling");
+        assert_eq!(canon("Neurofunk"), "dnb");
+        set_aliases_off(&["neuro funk".into()]);
+        assert_eq!(canon("Neurofunk"), "neurofunk");
+        assert_eq!(canon("drum & bass"), "dnb");
+        set_aliases_off(&[]);
+        assert_eq!(canon("Neurofunk"), "dnb");
     }
 
     #[test]

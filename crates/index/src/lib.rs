@@ -960,6 +960,9 @@ pub fn refresh_styles(tx: &rusqlite::Transaction) -> rusqlite::Result<()> {
 /// for the styles Spool hears ("style_links": [[Spool's, theirs]]).
 pub fn style_vocab(con: &rusqlite::Connection) -> catalog::StyleVocab {
     let get = |k: &str| con.query_row("select v from settings where k=?", [k], |r| r.get::<_, String>(0)).ok();
+    // the other names of a style the user separated from it ("jump up is not dnb")
+    let off: Vec<String> = get("style_alias_off").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default();
+    catalog::set_aliases_off(&off);
     catalog::StyleVocab {
         words: get("style_words").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default(),
         links: get("style_links").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default(),

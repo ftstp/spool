@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.81",
+    "date": "2026-12-02",
+    "notes": {
+      "en": [
+        "On the Your styles page, when a group of songs is not the style Spool thought, one click files them under the style you hear (\"These are chillwave songs\"); untick the songs that do not belong.",
+        "The top of the page shows where your styles come from: chosen by you, found in your folder and file names, or deduced by Spool.",
+        "Spool lists the other names it reads as one of your styles (drum & bass, neurofunk... for dnb). Click × to make a name a style of its own, ↺ to join it again."
+      ],
+      "fr": [
+        "Sur la page Tes styles, quand un groupe de morceaux n'est pas le style que Spool pensait, un clic les range dans le style que vous entendez (« Ce sont des morceaux chillwave ») ; décochez ceux qui n'en font pas partie.",
+        "Le haut de la page montre d'où viennent vos styles : choisis par vous, trouvés dans les noms de vos dossiers et fichiers, ou déduits par Spool.",
+        "Spool liste les autres noms qu'il lit comme un de vos styles (drum & bass, neurofunk... pour dnb). Cliquez sur × pour faire d'un nom un style à part, sur ↺ pour le rattacher."
+      ]
+    }
+  },
+  {
     "version": "0.1.80",
     "date": "2026-12-02",
     "notes": {

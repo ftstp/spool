@@ -9,13 +9,23 @@
   "agree": "Nothing to refine: where Spool clearly hears a style, it agrees with your folders.",
   "groupHead": "{n} songs in \"{mine}\": Spool hears \"{heard}\"",
   "more": "and {n} more",
-  "keep": "\"{heard}\" is my \"{mine}\"",
+  "keep": "\"{heard}\" is my name for \"{mine}\"",
   "keepTip": "Every render Spool hears as \"{heard}\" will count for \"{mine}\".",
   "kept": "\"{heard}\" now counts for \"{mine}\"",
-  "dismiss": "Ignore",
+  "dismiss": "No, it is \"{mine}\"",
   "dismissTip": "Stop offering it. Nothing changes in your styles.",
-  "words": "Your own styles",
-  "wordsHint": "Styles Spool does not know (\"neo soul\", \"jazz fanfare\"...). It finds them in folder and file names, like its own.",
+  "reclass": {
+    "one": "This song is \"{heard}\"",
+    "other": "These songs are \"{heard}\""
+  },
+  "reclassTip": "Their style becomes \"{heard}\" instead of \"{mine}\", as if you chose it by hand. Untick those that really are \"{mine}\". Your folders do not change.",
+  "reclassed": {
+    "one": "1 song moved to \"{style}\"",
+    "other": "{num} songs moved to \"{style}\""
+  },
+  "pickTip": "Untick it if it really is your style",
+  "words": "Your style words",
+  "wordsHint": "Words Spool did not know (\"neo soul\", \"jazz fanfare\"...). It now looks for them in your folders and files, like the common styles it already knows (dnb, house, hiphop...).",
   "add": "Add",
   "addPh": "A style",
   "wordAdded": "Style \"{w}\" added",
@@ -63,5 +73,34 @@
     "pause": "That's all for now. Spool has a few more questions if you like.",
     "more": "A few more questions",
     "none": "No more questions for now: Spool will come back when new songs arrive."
-  }
+  },
+  "src": {
+    "head": "Where your styles come from:",
+    "chosen": {
+      "one": "chosen by you",
+      "other": "chosen by you"
+    },
+    "chosenTip": "Written in the song's sheet, or by answering here.",
+    "names": {
+      "one": "found in your folder and file names",
+      "other": "found in your folder and file names"
+    },
+    "namesTip": "A common style or one of your words in the folder or file name. The song's sheet says which.",
+    "other": {
+      "one": "worked out from the project, the tempo and the listening",
+      "other": "worked out from the project, the tempo and the listening"
+    },
+    "otherTip": "Track and sample names, the tempo, songs alike and what Spool hears. The song's sheet says why.",
+    "none": {
+      "one": "with no style",
+      "other": "with no style"
+    },
+    "noneTip": "No clue clear enough yet."
+  },
+  "aliasHint": "Spool also reads these names as one of your styles. Click × to separate a name that is not that style for you: it becomes a style of its own.",
+  "aliasAlso": "also reads:",
+  "aliasOff": "\"{name}\" is not \"{style}\"",
+  "aliasOn": "Count \"{name}\" as \"{style}\"",
+  "aliasSplit": "\"{name}\" is now a style of its own",
+  "aliasJoined": "\"{name}\" counts as \"{style}\" again"
 }

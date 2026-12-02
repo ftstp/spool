@@ -1046,6 +1046,18 @@ async fn style_skipped(app: State<'_, Arc<App>>) -> Res<Vec<i64>> {
 }
 
 #[tauri::command]
+async fn style_alias(app: State<'_, Arc<App>>, name: String, on: bool) -> Res<app_core::style_review::StyleReview> {
+    let app = Arc::clone(&app);
+    run(move || app.style_alias(&name, on)).await
+}
+
+#[tauri::command]
+async fn style_reclass(app: State<'_, Arc<App>>, ids: Vec<i64>, mine: String, style: String) -> Res<app_core::style_review::StyleReview> {
+    let app = Arc::clone(&app);
+    run(move || app.style_reclass(ids, &mine, &style)).await
+}
+
+#[tauri::command]
 async fn style_dismiss(app: State<'_, Arc<App>>, mine: String, heard: String) -> Res<app_core::style_review::StyleReview> {
     let app = Arc::clone(&app);
     run(move || app.style_dismiss(&mine, &heard)).await
@@ -1631,6 +1643,8 @@ fn main() {
             sample_questions,
             favorites,
             style_review,
+            style_reclass,
+            style_alias,
             style_keep,
             style_answer,
             style_skipped,

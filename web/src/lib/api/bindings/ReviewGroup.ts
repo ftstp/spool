@@ -12,4 +12,12 @@ mine: string,
 /**
  * The style heard ("Brass Band") and its genre ("Brass & Military").
  */
-heard: string, genre: string, n: number, songs: Array<ReviewSong>, };
+heard: string, genre: string, n: number, 
+/**
+ * The strongest heard, at most six.
+ */
+songs: Array<ReviewSong>, 
+/**
+ * Every song of the group (to reclass them all).
+ */
+ids: number[], };

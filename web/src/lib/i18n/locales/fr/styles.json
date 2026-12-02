@@ -9,13 +9,23 @@
   "agree": "Rien à affiner : là où Spool entend clairement un style, il est d'accord avec tes dossiers.",
   "groupHead": "{n} morceaux en « {mine} » : Spool y entend « {heard} »",
   "more": "et {n} autres",
-  "keep": "« {heard} », c'est mon « {mine} »",
+  "keep": "« {heard} », c'est mon nom pour « {mine} »",
   "keepTip": "Chaque témoin où Spool entend « {heard} » comptera pour « {mine} ».",
   "kept": "« {heard} » compte maintenant pour « {mine} »",
-  "dismiss": "Ignorer",
+  "dismiss": "Non, c'est bien du « {mine} »",
   "dismissTip": "Ne plus le proposer. Rien ne change dans tes styles.",
-  "words": "Tes styles à toi",
-  "wordsHint": "Des styles que Spool ne connaît pas (« neo soul », « jazz fanfare »...). Il les repère dans les noms de dossiers et de fichiers, comme les siens.",
+  "reclass": {
+    "one": "Ce morceau est du « {heard} »",
+    "other": "Ce sont des morceaux « {heard} »"
+  },
+  "reclassTip": "Leur style devient « {heard} » au lieu de « {mine} », comme si tu l'avais choisi à la main. Décoche ceux qui sont vraiment du « {mine} ». Tes dossiers ne changent pas.",
+  "reclassed": {
+    "one": "1 morceau passé en « {style} »",
+    "other": "{num} morceaux passés en « {style} »"
+  },
+  "pickTip": "Décoche-le s'il est vraiment de ton style",
+  "words": "Tes mots de styles",
+  "wordsHint": "Des mots que Spool ne connaissait pas (« neo soul », « jazz fanfare »...). Il les cherche maintenant dans tes dossiers et tes fichiers, comme les styles courants qu'il reconnaît déjà (dnb, house, hiphop...).",
   "add": "Ajouter",
   "addPh": "Un style",
   "wordAdded": "Style « {w} » ajouté",
@@ -63,5 +73,34 @@
     "pause": "C'est tout pour l'instant. Spool a encore quelques questions si tu veux.",
     "more": "Encore quelques questions",
     "none": "Plus de question pour l'instant : Spool reviendra vers toi quand de nouveaux morceaux arriveront."
-  }
+  },
+  "src": {
+    "head": "D'où viennent tes styles :",
+    "chosen": {
+      "one": "choisi par toi",
+      "other": "choisis par toi"
+    },
+    "chosenTip": "Écrits dans la fiche du morceau, ou en répondant ici.",
+    "names": {
+      "one": "trouvé dans tes noms de dossiers et de fichiers",
+      "other": "trouvés dans tes noms de dossiers et de fichiers"
+    },
+    "namesTip": "Un style courant ou un de tes mots dans le nom du dossier ou du fichier. La fiche du morceau dit lequel.",
+    "other": {
+      "one": "déduit du projet, du tempo et de l'écoute",
+      "other": "déduits du projet, du tempo et de l'écoute"
+    },
+    "otherTip": "Les noms des pistes et des samples, le tempo, les morceaux qui se ressemblent et ce que Spool entend. La fiche du morceau dit pourquoi.",
+    "none": {
+      "one": "sans style",
+      "other": "sans style"
+    },
+    "noneTip": "Aucun indice assez clair pour l'instant."
+  },
+  "aliasHint": "Spool lit aussi ces noms comme un de tes styles. Clique sur × pour séparer un nom qui n'est pas ce style pour toi : il deviendra un style à part.",
+  "aliasAlso": "se lit aussi :",
+  "aliasOff": "« {name} » n'est pas du « {style} »",
+  "aliasOn": "Compter « {name} » comme du « {style} »",
+  "aliasSplit": "« {name} » est maintenant un style à part",
+  "aliasJoined": "« {name} » compte de nouveau comme du « {style} »"
 }

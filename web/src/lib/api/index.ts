@@ -446,7 +446,7 @@ export type { Favorite };
 export const uiPref = <T>(key: string) => (inTauri ? invoke<T | null>("ui_pref", { key }) : Promise.resolve(null));
 export const setUiPref = (key: string, value: unknown) => (inTauri ? invoke<void>("set_ui_pref", { key, value }) : Promise.resolve());
 /** The favourites, the newest first. */
-const noReview: StyleReview = { questions: [], candidates: [], groups: [], words: [], links: [], names: [], known: [], heard: 0, renders: 0 };
+const noReview: StyleReview = { questions: [], candidates: [], groups: [], words: [], links: [], names: [], known: [], heard: 0, renders: 0, sources: { chosen: 0, names: 0, other: 0, none: 0 }, aliases: [] };
 export const styleReview = () => (inTauri ? invoke<StyleReview>("style_review") : Promise.resolve(noReview));
 /** The answer to "Spool thinks this is X. Right?": the song's style, or null (mixed, don't know: not asked again). */
 export const styleAnswer = (id: number, style: string | null) => (inTauri ? invoke<StyleAnswer>("style_answer", { id, style }) : readOnly());
@@ -457,6 +457,11 @@ export const styleKeep = (heard: string, mine: string) => (inTauri ? invoke<Styl
 export const styleWordYes = (word: string, name: string, heard: string | null) =>
   inTauri ? invoke<StyleReview>("style_word_yes", { word, name, heard }) : readOnly();
 export const styleWordNo = (word: string) => (inTauri ? invoke<StyleReview>("style_word_no", { word }) : readOnly());
+/** "These songs are in fact `style`": filed under `mine`, their style becomes `style` (undoable). */
+export const styleReclass = (ids: number[], mine: string, style: string) =>
+  inTauri ? invoke<StyleReview>("style_reclass", { ids, mine, style }) : readOnly();
+/** `name`, another way to write a style, counts for it again (`on`) or becomes a style of its own. */
+export const styleAlias = (name: string, on: boolean) => (inTauri ? invoke<StyleReview>("style_alias", { name, on }) : readOnly());
 export const styleDismiss = (mine: string, heard: string) => (inTauri ? invoke<StyleReview>("style_dismiss", { mine, heard }) : readOnly());
 export const setStyleVocab = (words: string[], links: [string, string][], names: [string, string][]) =>
   inTauri ? invoke<StyleReview>("set_style_vocab", { words, links, names }) : readOnly();

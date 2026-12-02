@@ -42,7 +42,11 @@ pub struct ReviewGroup {
     pub genre: String,
     #[ts(type = "number")]
     pub n: i64,
+    /// The strongest heard, at most six.
     pub songs: Vec<ReviewSong>,
+    /// Every song of the group (to reclass them all).
+    #[ts(type = "number[]")]
+    pub ids: Vec<i64>,
 }
 
 /// A word of the user's folder names that may be a style Spool does not know: it names
@@ -129,6 +133,74 @@ pub struct StyleReview {
     pub heard: i64,
     #[ts(type = "number")]
     pub renders: i64,
+    /// Where the style shown for each song comes from.
+    pub sources: StyleSources,
+    /// The other names Spool reads as one of the styles of the library ("dnb": drum & bass, d&b...).
+    pub aliases: Vec<StyleAlias>,
+}
+
+/// A style of the library and the other names Spool reads as it.
+#[derive(Debug, Clone, Default, Serialize, TS)]
+#[ts(export)]
+pub struct StyleAlias {
+    pub style: String,
+    pub names: Vec<AliasName>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export)]
+pub struct AliasName {
+    pub name: String,
+    /// It still counts for the style (the user did not separate it).
+    pub on: bool,
+}
+
+/// Where the style shown for each song comes from (songs not archived).
+#[derive(Debug, Clone, Default, Serialize, TS)]
+#[ts(export)]
+pub struct StyleSources {
+    /// Chosen by the user (in the song's sheet, or by answering).
+    #[ts(type = "number")]
+    pub chosen: i64,
+    /// Suggested from its folder or file names.
+    #[ts(type = "number")]
+    pub names: i64,
+    /// Suggested from the rest: the project, its tempo, songs alike, what Spool hears.
+    #[ts(type = "number")]
+    pub other: i64,
+    /// No style at all.
+    #[ts(type = "number")]
+    pub none: i64,
+}
+
+/// What each song's style comes from (see `StyleSources`): its best suggestion counts as
+/// named when one of its reasons is a folder or a file name (in either language).
+fn sources(con: &store::rusqlite::Connection, rows: &[(i64, Option<String>, Option<String>, Option<String>)]) -> StyleSources {
+    let mut named: HashMap<i64, bool> = HashMap::new();
+    if let Ok(mut s) = con.prepare("select song_id, reasons from suggestions where kind='style' and state='open'") {
+        if let Ok(it) = s.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))) {
+            for (id, reasons) in it.flatten() {
+                let v: Vec<serde_json::Value> = serde_json::from_str(&reasons).unwrap_or_default();
+                let by_name = v.first().and_then(|o| o.get("why")?.as_array().cloned()).unwrap_or_default().iter().filter_map(|w| w.as_str()).any(|w| {
+                    matches!(i18n::key_of(w).as_deref(), Some("style.folder") | Some("style.file"))
+                });
+                named.insert(id, by_name);
+            }
+        }
+    }
+    let mut out = StyleSources::default();
+    for (id, _, style, _) in rows {
+        if style.as_deref().is_some_and(|x| !x.trim().is_empty()) {
+            out.chosen += 1;
+        } else {
+            match named.get(id) {
+                Some(true) => out.names += 1,
+                Some(false) => out.other += 1,
+                None => out.none += 1,
+            }
+        }
+    }
+    out
 }
 
 impl App {
@@ -153,6 +225,24 @@ impl App {
             .flatten()
             .collect();
         let candidates = candidates(&r, &vocab, &heard, &rows);
+        let sources = sources(con, &rows);
+        // the styles of the library (written or suggested), for their other names
+        let mut present: std::collections::HashSet<String> = rows
+            .iter()
+            .filter_map(|(_, _, st, _)| st.as_deref())
+            .flat_map(|x| x.split(','))
+            .map(catalog::canon)
+            .collect();
+        if let Ok(mut s) = con.prepare("select value from suggestions where kind='style' and state='open'") {
+            if let Ok(it) = s.query_map([], |x| x.get::<_, String>(0)) {
+                present.extend(it.flatten().map(|v| catalog::canon(&v)));
+            }
+        }
+        let aliases: Vec<StyleAlias> = catalog::aliases()
+            .into_iter()
+            .filter(|(st, names)| present.contains(st) || names.iter().any(|(n, on)| !on && present.contains(n)))
+            .map(|(style, names)| StyleAlias { style, names: names.into_iter().map(|(name, on)| AliasName { name, on }).collect() })
+            .collect();
         let mut groups: Vec<ReviewGroup> = Vec::new();
         let mut index: HashMap<(String, String), usize> = HashMap::new();
         for (id, title, style, dir) in rows {
@@ -180,11 +270,12 @@ impl App {
             }
             let key = (canon.clone(), name.to_lowercase());
             let i = *index.entry(key).or_insert_with(|| {
-                groups.push(ReviewGroup { mine: mine.clone(), heard: name.to_string(), genre: genre.to_string(), n: 0, songs: Vec::new() });
+                groups.push(ReviewGroup { mine: mine.clone(), heard: name.to_string(), genre: genre.to_string(), n: 0, songs: Vec::new(), ids: Vec::new() });
                 groups.len() - 1
             });
             let g = &mut groups[i];
             g.n += 1;
+            g.ids.push(id);
             g.songs.push(ReviewSong { id, title, act: *act });
         }
         groups.retain(|g| g.n >= 2);
@@ -205,7 +296,7 @@ impl App {
                 }
             }
         };
-        Ok(StyleReview { questions, candidates, groups, words: vocab.words, links: vocab.links, names: vocab.names, known: catalog::known_styles(), heard: heard.len() as i64, renders })
+        Ok(StyleReview { questions, candidates, groups, words: vocab.words, links: vocab.links, names: vocab.names, known: catalog::known_styles(), heard: heard.len() as i64, renders, sources, aliases })
     }
 
     /// "What Spool calls `heard` is my `mine`": every render it hears so counts for `mine`.
@@ -286,6 +377,61 @@ impl App {
         self.style_review()
     }
 
+    /// "These songs are in fact `style`": filed under `mine`, they become `style` as if chosen by
+    /// hand (undoable): in a style written, the part that was `mine` is replaced; with none
+    /// written (the folders named it), `style` is written. The folders are not touched.
+    pub fn style_reclass(&self, ids: Vec<i64>, mine: &str, style: &str) -> Result<StyleReview> {
+        let style = style.trim().to_string();
+        if style.is_empty() || ids.is_empty() {
+            return Err("style".into());
+        }
+        let (m, c) = (catalog::canon(mine), catalog::canon(&style));
+        for sid in ids {
+            let written: Option<String> = self
+                .reader
+                .lock()
+                .unwrap()
+                .con
+                .query_row("select style from songs where id = ?", [sid], |r| r.get(0))
+                .ok()
+                .flatten();
+            let new = reclassed(written.as_deref(), &m, &c, &style);
+            let mut body = serde_json::Map::new();
+            body.insert("style".into(), serde_json::Value::String(new));
+            self.song_edit(sid, body)?;
+        }
+        {
+            let st = self.store.lock().unwrap();
+            let tx = st.con.unchecked_transaction().map_err(err)?;
+            index::refresh_styles(&tx).map_err(err)?;
+            tx.commit().map_err(err)?;
+        }
+        self.state.lock().unwrap().version += 1;
+        self.notify();
+        self.style_review()
+    }
+
+    /// `name` counts for its style again (`on`), or is separated from it: a style of its own.
+    pub fn style_alias(&self, name: &str, on: bool) -> Result<StyleReview> {
+        {
+            let st = self.store.lock().unwrap();
+            let mut off: Vec<String> = st.get("style_alias_off").unwrap_or_default();
+            let squash = |x: &str| x.to_lowercase().replace(' ', "");
+            off.retain(|x| squash(x) != squash(name));
+            if !on {
+                off.push(name.trim().to_lowercase());
+            }
+            st.set("style_alias_off", &off).map_err(err)?;
+            let tx = st.con.unchecked_transaction().map_err(err)?;
+            index::refresh_styles(&tx).map_err(err)?;
+            tx.commit().map_err(err)?;
+        }
+        *QUESTIONS.lock().unwrap() = None;
+        self.state.lock().unwrap().version += 1;
+        self.notify();
+        self.style_review()
+    }
+
     /// The user's own style words (and their names for the styles Spool hears), as given.
     pub fn set_style_vocab(&self, words: Vec<String>, links: Vec<(String, String)>, names: Option<Vec<(String, String)>>) -> Result<StyleReview> {
         {
@@ -363,6 +509,25 @@ impl App {
         self.notify();
         self.style_review()
     }
+}
+
+/// A song's style once reclassed (see `style_reclass`): the part that was `mine` (canonical)
+/// becomes `style`, the others kept, each once; none written: `style`.
+fn reclassed(written: Option<&str>, mine: &str, canon: &str, style: &str) -> String {
+    let parts: Vec<&str> = written.unwrap_or("").split(',').map(str::trim).filter(|x| !x.is_empty()).collect();
+    let mut out: Vec<String> = Vec::new();
+    let mut put = |x: &str| {
+        if !out.iter().any(|o| catalog::canon(o) == catalog::canon(x)) {
+            out.push(x.to_string());
+        }
+    };
+    if !parts.iter().any(|x| catalog::canon(x) == mine) {
+        put(style);
+    }
+    for x in parts {
+        put(if catalog::canon(x) == mine || catalog::canon(x) == canon { style } else { x });
+    }
+    out.join(", ")
 }
 
 /// The questions of the last version of the base (they take a second on a large library).
@@ -624,4 +789,21 @@ fn candidates(
     out.sort_by(|a, b| b.n.cmp(&a.n).then_with(|| a.word.cmp(&b.word)));
     out.truncate(12);
     out
+}
+
+#[cfg(test)]
+mod reclass_tests {
+    use super::reclassed;
+
+    #[test]
+    fn the_part_that_was_mine_becomes_the_style() {
+        let c = |x: &str| catalog::canon(x);
+        assert_eq!(reclassed(None, &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave");
+        assert_eq!(reclassed(Some(""), &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave");
+        assert_eq!(reclassed(Some("hiphop"), &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave");
+        assert_eq!(reclassed(Some("Hip Hop, lofi"), &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave, lofi");
+        assert_eq!(reclassed(Some("hiphop, Chillwave"), &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave");
+        // the folders named it, another style was written: the new one first
+        assert_eq!(reclassed(Some("lofi"), &c("hiphop"), &c("chillwave"), "chillwave"), "chillwave, lofi");
+    }
 }

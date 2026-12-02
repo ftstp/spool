@@ -25,7 +25,7 @@ pub use names::{
     FolderName, Rules, artist_for, ascii_low, clean_component, is_name_style_word, is_project_dir, is_version_dir, parse_folder_name, strip_project_suffix,
     pretty_stem, similarity, split_processed, status_hint,
 };
-pub use style::{HEARD_MIN, heard_genres, heard_style, is_style_name, known_styles, named_style, StyleVocab, StyleData, StyleOption, StyleSong, canon, deduce, deduce_with_examples};
+pub use style::{HEARD_MIN, heard_genres, heard_style, is_style_name, known_styles, named_style, aliases, set_aliases_off, StyleVocab, StyleData, StyleOption, StyleSong, canon, deduce, deduce_with_examples};
 pub use suggest::{
     Audio, Candidate, MP3_DIR, Newest, Reason, STAGES, best_stage, signature, stage_evidence, temoin_candidates, temoin_candidates_owned, own_dirs,
 };
