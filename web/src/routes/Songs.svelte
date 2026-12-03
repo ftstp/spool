@@ -282,7 +282,7 @@
     {/if}
   </header>
   <!-- the list always keeps its narrow column: beside it the song open, else an overview -->
-  <div class="split" class:open={tabs.active !== null || f.view === "list"} style:--lw="{f.view === "list" ? listW : viewW}px">
+  <div class="split" class:open={tabs.active !== null || f.view === "list"} class:sheet={tabs.active !== null} class:over={tabs.active === null && f.view === "list"} style:--lw="{f.view === "list" ? listW : viewW}px">
   <div class="viewcol">
   {#if f.view === "projects"}<Projects />
   {:else if f.view === "board"}<Board {list} />
@@ -367,7 +367,7 @@
 </div>
 
 <style>
-  .songs { display: flex; flex-direction: column; height: 100%; }
+  .songs { display: flex; flex-direction: column; height: 100%; container-type: inline-size; }
   /* the same margins as every other page's title (24px above, 28px aside) */
   .bar { position: relative; padding: 24px 28px 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
   .bar.slim { padding: 10px 20px 8px; }
@@ -416,7 +416,16 @@
   .range input[type="number"] { width: 72px; }
   .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
   /* the list (or the view) at the width set with the bar between them */
-  .split.open { grid-template-columns: minmax(0, var(--lw)) auto minmax(0, 1fr); }
+  /* never more than 42% of the page: in a narrow window the open song keeps the room */
+  .split.open { grid-template-columns: minmax(0, min(var(--lw), 42%)) auto minmax(0, 1fr); }
+  /* a narrow window: one at a time, the song open over the whole width (closing it brings the
+     list back), or the list alone without the overview beside it */
+  @container (max-width: 980px) {
+    .split.open { grid-template-columns: minmax(0, 1fr); }
+    .split.sheet > :global(:not(.pane)) { display: none; }
+    .split.over > :global(:not(.viewcol)) { display: none; }
+    .split.sheet > .pane { border-left: 0; }
+  }
   .viewcol { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; }
   .pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--bg); }
   .solo { display: flex; justify-content: flex-end; padding: 4px 8px 0; flex: none; }

@@ -277,7 +277,7 @@
 {/if}
 
 <style>
-  .page { padding: 24px 28px 40px; max-width: 1400px; }
+  .page { padding: 24px 28px 40px; }
   .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .top h1 { margin: 0; }
   .grow { flex: 1; min-width: 0; }
@@ -296,9 +296,10 @@
   .art { width: 36px; height: 36px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center; overflow: hidden; font-weight: 700; flex: none; }
   .art img { width: 100%; height: 100%; object-fit: cover; }
   .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-  .tile { position: relative; margin: 0; width: 132px; }
-  .tile .img { display: block; width: 132px; height: 132px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel2); cursor: zoom-in; }
+  /* as many a row as fit, stretched to the full width (no strip left empty on the right) */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; align-items: start; }
+  .tile { position: relative; margin: 0; min-width: 0; }
+  .tile .img { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel2); cursor: zoom-in; }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tile.cover .img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .tile figcaption { font-size: 11px; color: var(--muted); margin-top: 3px; }

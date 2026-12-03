@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.84 (2026-12-03)
+
+- Spool fits the window at any size: the home page, media and pictures fill a wide screen, and in a narrow window the song open takes the whole width (closing it brings the list back), the samples list stays readable and the top bar no longer gets cut.
+
+<details><summary>En français</summary>
+
+- Spool s'adapte à toutes les tailles de fenêtre : l'accueil et les médias remplissent un grand écran, et dans une fenêtre étroite le morceau ouvert prend toute la largeur (le fermer ramène la liste), la liste des samples reste lisible et la barre du haut n'est plus coupée.
+
+</details>
+
 ## 0.1.83 (2026-12-02)
 
 - Changing the key or the speed sounds much better: one clean pass for both, with clear low notes and sharp attacks, even a fifth up or down or at half speed. Right-click the key to keep a voice's timbre when you transpose it (no cartoon effect).

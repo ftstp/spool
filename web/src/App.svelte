@@ -428,7 +428,7 @@
   .mini .foot { flex-direction: column-reverse; gap: 2px; }
   .foldb { border: 0; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; color: var(--faint); }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .top { height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 14px; border-bottom: 1px solid var(--line); }
+  .top { container-type: inline-size; height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 14px; border-bottom: 1px solid var(--line); }
   .top .pill { margin-left: auto; }
   .hist { display: flex; gap: 2px; flex: none; }
   .ib { width: 30px; height: 30px; border: 0; border-radius: var(--r); background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }

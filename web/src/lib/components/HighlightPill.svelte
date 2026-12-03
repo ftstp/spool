@@ -20,7 +20,7 @@
 
 {#if cur}
   <span class="hl" class:warn={cur.tone === "warn"} role="group" onpointerenter={() => (hold = true)} onpointerleave={() => (hold = false)}>
-    {#key cur.key + cur.text}<a class="tx" href={cur.href}><i></i><span>{cur.text}</span></a>{/key}
+    {#key cur.key + cur.text}<a class="tx" href={cur.href} title={cur.text}><i></i><span>{cur.text}</span></a>{/key}
     {#if list.length > 1}<button class="nx" title={t("app.hl.next", { i: (i % list.length) + 1, n: list.length })} aria-label={t("app.hl.nextLabel")} onclick={() => (i = (i + 1) % list.length)}>
       <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6" /></svg></button>{/if}
   </span>
@@ -37,6 +37,8 @@
   .warn .tx i, .tx i.w { background: var(--lost); }
   .nx { border: 0; background: none; color: var(--faint); padding: 4px 9px 4px 4px; cursor: pointer; display: grid; place-items: center; }
   .nx:hover { color: var(--ink); }
+  /* a narrow window: only its dot, the text in its tooltip */
+  @container (max-width: 860px) { .tx span { display: none; } .tx { padding-right: 0; } }
   @keyframes hlin { from { opacity: 0; transform: translateY(3px); } }
   @media (prefers-reduced-motion: reduce) { .tx { animation: none; } }
 </style>

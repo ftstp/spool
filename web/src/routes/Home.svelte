@@ -432,7 +432,7 @@
 {/if}
 
 <style>
-  .page { padding: 28px 32px 64px; max-width: 1360px; }
+  .page { padding: 28px 32px 64px; }
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 28px; }
   .sub { margin: 0; }
   /* the place a chart takes while its figures come (a bar, or the weeks' columns) */

@@ -421,7 +421,10 @@
   .use.open, .use:hover { background: var(--accent); color: var(--on-accent); }
   .uses { padding: 4px 12px 8px 124px; color: var(--muted); }
   .bar .btn.on { border-color: var(--accent); color: var(--ink); }
-  .row { display: grid; grid-template-columns: 56px 32px minmax(0, 1fr) auto 70px 64px 48px auto; align-items: center; gap: 12px; padding: 5px 12px; border-top: 1px solid var(--line); }
+  /* the same columns on every line (an "auto" column sized itself per line, so tempo, key and
+     length did not line up); the actions keep their place even while hidden */
+  .list { container-type: inline-size; }
+  .row { display: grid; grid-template-columns: 56px 32px minmax(0, 1.3fr) minmax(0, 1fr) 70px 64px 48px 104px; align-items: center; gap: 12px; padding: 5px 12px; border-top: 1px solid var(--line); }
   .row:first-child { border-top: 0; }
   .wv { border: 0; background: none; padding: 0; cursor: pointer; }
   .row:hover { background: var(--panel2); }
@@ -431,7 +434,7 @@
   .row.on .pp { border-color: var(--ink); }
   .nm { display: flex; flex-direction: column; min-width: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; padding: 0; font: inherit; }
   .name, .folder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tags { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .tags { display: flex; gap: 8px; align-items: center; white-space: nowrap; min-width: 0; overflow: hidden; }
   .tag { border: 1px solid transparent; border-radius: 4px; padding: 0 6px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s; }
   .tag:hover { border-color: var(--faint); }
   /* sorted by ear or by its folder, not by name: dashed; by the user: filled */
@@ -449,6 +452,13 @@
   .icon { border: 0; background: none; color: var(--muted); padding: 4px; border-radius: 6px; cursor: pointer; }
   .icon:hover { color: var(--ink); background: var(--panel); }
   .more { margin: 10px auto; }
+  /* a narrow list: no waveform picture, the actions only on the line hovered, over its end */
+  @container (max-width: 720px) {
+    .row { grid-template-columns: 32px minmax(0, 1.3fr) minmax(0, 1fr) 62px 56px 44px; gap: 10px; position: relative; }
+    .wv { display: none; }
+    .acts { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: var(--panel2); border-radius: var(--r); }
+    .uses { padding-left: 54px; }
+  }
   .list { transition: opacity .12s; }
   .list.stale { opacity: .5; }
   .more .spin { margin: 0 8px 0 0; }

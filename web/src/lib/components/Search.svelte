@@ -258,7 +258,7 @@
   .search:focus-within { border-color: var(--accent); }
   .search svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
   .search input { flex: 1; border: 0; background: none; padding: 0; outline: 0; height: 100%; }
-  .search kbd { font: inherit; font-size: 10.5px; color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .search kbd { white-space: nowrap; flex: none; font: inherit; font-size: 10.5px; color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
   .res { position: absolute; top: 42px; left: 0; right: 0; z-index: 70; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden; }
   .lines { padding: 6px; overflow: auto; overscroll-behavior: contain; scroll-padding-block: 28px 4px; }
   .keys { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--faint); }
