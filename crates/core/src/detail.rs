@@ -2,7 +2,7 @@
 //! views.song_detail.
 use crate::keys::{song_key, sure_estimate};
 use catalog::{
-    Audio, Board, Candidate, MP3_DIR, Rules, list_board_labeled, other_song_prefixes, song_dir_known,
+    Audio, Board, Candidate, MP3_DIR, Rules, list_board_labeled, other_song_prefixes, audio_song_dir,
 };
 use serde::Serialize;
 use serde_json::Value;
@@ -605,7 +605,7 @@ pub fn song_detail(con: &Connection, sid: i64) -> rusqlite::Result<Option<SongDe
         .filter(|a| a.as_ref().map_or(true, |a| !refs.contains(&a.rel)))
         .filter_map(|a| match a {
             Ok(a) if a.rel.starts_with(MP3_DIR) || song_dir.is_empty() || a.rel.starts_with(&prefix) => {
-                let d = song_dir_known(&a.rel, &rules, &known);
+                let d = audio_song_dir(&a.rel, a.size, &rules, &known);
                 Some(Ok((a, d)))
             }
             Ok(_) => None,

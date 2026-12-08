@@ -15,6 +15,13 @@ static LIMITER: LazyLock<Regex> = LazyLock::new(|| {
 });
 static MASTER_WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)master").unwrap());
 static MIX_WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\bmix|bounce|final|export|rendu|render").unwrap());
+/// A folder of stems or freezes: what it holds is listed, never picked as the reference render.
+static STEM_DIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(stems?|freeze|freezes|samples?)(\s|$)").unwrap());
+fn in_stem_dir(rel: &str) -> bool {
+    let mut parts: Vec<&str> = rel.split('/').collect();
+    parts.pop();
+    parts.iter().any(|p| STEM_DIR.is_match(p.trim()))
+}
 static STEM_WORD: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)stem|\btrack\s*\d|^\d{4}\s|\d+-audio|freeze|consolidat|sample|loop").unwrap());
 
@@ -122,7 +129,7 @@ fn candidate(a: &Audio, stem: &str, place: &str, newest_mtime: f64) -> Candidate
         } else {
             String::new()
         },
-        pickable: a.size >= 200_000 && !STEM_WORD.is_match(stem),
+        pickable: a.size >= 200_000 && !STEM_WORD.is_match(stem) && !in_stem_dir(&a.rel),
         fresh: newest_mtime != 0.0 && a.mtime >= newest_mtime - 2.0 * DAY,
     }
 }
@@ -172,7 +179,7 @@ pub fn temoin_candidates(
             } else {
                 String::new()
             },
-            pickable: a.size >= 200_000 && !STEM_WORD.is_match(stem),
+            pickable: a.size >= 200_000 && !STEM_WORD.is_match(stem) && !in_stem_dir(&a.rel),
             fresh: newest_mtime != 0.0 && a.mtime >= newest_mtime - 2.0 * DAY,
         })
         .collect();

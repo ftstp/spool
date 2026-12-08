@@ -22,8 +22,8 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
 
 ### Catalogue and organisation
 
-- Every project grouped into songs: versions, working copies, older saves and renders,
-  however your folders are laid out.
+- Every project grouped into songs: versions, working copies, older saves and renders
+  (even exports kept in a sub-folder of the song), however your folders are laid out.
 - Style, key and tempo filled in by themselves, from the project first and the audio to
   back it; hover a field to see where it comes from and pick another suggestion. A song
   shows two styles when the second is nearly as sure as the first ("disco, electro").

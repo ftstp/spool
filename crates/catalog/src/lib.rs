@@ -20,7 +20,7 @@ pub use board::{
     list_board, list_board_labeled, list_dir_board, other_song_prefixes,
 };
 pub use difflib::SequenceMatcher;
-pub use group::{Derived, FileIn, Grouping, OneSong, Placed, group, group_opts, group_with, song_dir_known, song_dir_of};
+pub use group::{Derived, FileIn, Grouping, OneSong, Placed, group, group_opts, group_with, song_dir_known, song_dir_of, audio_song_dir, looks_like_export};
 pub use names::{
     FolderName, Rules, artist_for, ascii_low, clean_component, is_name_style_word, is_project_dir, is_version_dir, parse_folder_name, strip_project_suffix,
     pretty_stem, similarity, split_processed, status_hint,

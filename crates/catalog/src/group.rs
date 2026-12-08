@@ -117,6 +117,49 @@ pub fn song_dir_known(rel: &str, rules: &Rules, known: &HashSet<String>) -> Stri
     }
 }
 
+/// The song an audio file belongs to. As `song_dir_known`, and also: an export kept in any
+/// sub-folder of a song folder ("MIX FOR MASTER & STEMS/LAST NOVEMBER", whatever its name)
+/// belongs to that song, when it looks like a whole export (its size: see `looks_like_export`)
+/// and the way down holds no Live project folder, no other song and no folder of stems,
+/// freezes or samples. Impulse responses, one-shots and other songs' files stay apart.
+pub fn audio_song_dir(rel: &str, size: i64, rules: &Rules, known: &HashSet<String>) -> String {
+    let d = song_dir_known(rel, rules, known);
+    if d.is_empty() || known.contains(&d) || !looks_like_export(rel, size) {
+        return d;
+    }
+    let mut up = d.as_str();
+    while let Some((parent, name)) = up.rsplit_once('/') {
+        // a folder on the way down that is a Live project, a stems / samples folder, or that
+        // holds songs of its own: the file is not this song's export
+        let prefix = format!("{up}/");
+        if crate::is_project_dir(name) || NOT_EXPORTS_DIR.is_match(name.trim()) || known.iter().any(|k| k.starts_with(&prefix)) {
+            return d;
+        }
+        if known.contains(parent) {
+            return parent.to_string();
+        }
+        up = parent;
+    }
+    d
+}
+
+/// Long enough to be a whole track: about 45 s of 16-bit stereo for an uncompressed file,
+/// about a minute for a compressed one. The base keeps sizes, not durations.
+pub fn looks_like_export(rel: &str, size: i64) -> bool {
+    let ext = rel.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default();
+    match ext.as_str() {
+        "wav" | "aif" | "aiff" => size >= 8_000_000,
+        "mp3" | "m4a" | "aac" | "ogg" | "flac" | "opus" => size >= 1_500_000,
+        _ => false,
+    }
+}
+
+/// Folders whose audio is no export of the song: stems and multitracks, freezes, samples,
+/// impulse responses, other artists' music kept as references (".REF 2024").
+static NOT_EXPORTS_DIR: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+    regex::Regex::new(r"(?i)^[^a-z0-9]*(stems?|multi|multis|multitracks?|multipistes?|pistes?|tracks?|freezes?|samples?|ir|irs|impulses?|refs?|r[eé]f[eé]rences?)(\s|\d|$)").unwrap()
+});
+
 /// The song folder a file (a .als, or an audio file) sits in.
 pub fn song_dir_of(rel: &str, rules: &Rules) -> String {
     place(rel, rules).song_dir
@@ -497,6 +540,33 @@ mod tests {
         assert_eq!(song_dir_known("Artist - Song/Song Project/Song.wav", &Rules::default(), &known), "Artist - Song");
         let known: HashSet<String> = ["Projets/ID 1 Project".to_string()].into();
         assert_eq!(song_dir_known("Projets/ID 1 Project/ID 1.wav", &Rules::default(), &known), "Projets/ID 1 Project");
+    }
+
+    #[test]
+    fn an_export_in_any_sub_folder_belongs_to_the_song_above() {
+        let known: HashSet<String> = ["Collab/Jive".to_string(), "Collab/Jive/Other song".to_string()].into();
+        let r = Rules::default();
+        let f = |rel: &str, size: i64| audio_song_dir(rel, size, &r, &known);
+        const WAV: i64 = 46_000_000;
+        // whatever the folder's name, at any depth below the song folder
+        assert_eq!(f("Collab/Jive/MIX FOR MASTER & STEMS/LAST NOVEMBER/Jive.wav", WAV), "Collab/Jive");
+        assert_eq!(f("Collab/Jive/kaf collab/take.mp3", 3_900_000), "Collab/Jive");
+        assert_eq!(f("Collab/Jive/Jive.wav", WAV), "Collab/Jive");
+        // too short to be an export: stays apart (impulse responses, one-shots)
+        assert_eq!(f("Collab/Jive/IRs2/Hall.wav", 1_600_000), "Collab/Jive/IRs2");
+        // stems, samples, impulse responses: stay apart whatever their length
+        assert_eq!(f("Collab/Jive/STEMS/Bass.wav", WAV), "Collab/Jive/STEMS");
+        assert_eq!(f("Collab/Jive/Multi/Gtr.wav", WAV), "Collab/Jive/Multi");
+        // other artists' music kept as a reference
+        assert_eq!(f("Collab/Jive/.REF 2024/Alibi.mp3", 5_000_000), "Collab/Jive/.REF 2024");
+        assert_eq!(f("Collab/Jive/IRs/01 Real Places/Nave.wav", WAV), "Collab/Jive/IRs/01 Real Places");
+        // inside another song's folder, or a folder holding one: that song's, not this one's
+        assert_eq!(f("Collab/Jive/Other song/mp3/x.mp3", 5_000_000), "Collab/Jive/Other song");
+        // no song above: as before, its own folder
+        assert_eq!(f("Elsewhere/Mixes/x.wav", WAV), "Elsewhere/Mixes");
+        // a Live project folder on the way: another song's place
+        let known: HashSet<String> = ["Soon".to_string()].into();
+        assert_eq!(audio_song_dir("Soon/Masters Project/later/Way/x.mp3", 5_000_000, &r, &known), "Soon/Masters Project/later/Way");
     }
 }
 

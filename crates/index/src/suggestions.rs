@@ -4,7 +4,7 @@
 use crate::setting;
 use catalog::{
     Audio, CheckInput, Newest, Rules, StyleData, StyleSong, auto_checks, best_stage, card_picture, Board, list_board_labeled,
-    other_song_prefixes, signature, song_dir_known, stage_evidence,
+    other_song_prefixes, signature, audio_song_dir, stage_evidence,
 };
 use rayon::prelude::*;
 use serde_json::{Value, json};
@@ -79,7 +79,7 @@ fn refresh(tx: &Transaction, roots: &store::Roots, only: Option<i64>) -> rusqlit
             if a.rel.starts_with("- MP3/") {
                 mp3.push((a, String::new()));
             } else {
-                let d = song_dir_known(&a.rel, &rules, &known);
+                let d = audio_song_dir(&a.rel, a.size, &rules, &known);
                 by_dir.entry(d.clone()).or_default().push((a, d));
             }
         }

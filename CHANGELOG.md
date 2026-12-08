@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.85 (2026-12-08)
+
+- A song's renders now include the exports kept in any of its sub-folders, whatever the folder is called, so you can pick one as the render or a reference. Stems, multitracks, freezes, samples and reference folders stay out.
+
+<details><summary>En français</summary>
+
+- Les rendus d'un morceau comprennent maintenant les exports rangés dans n'importe lequel de ses sous-dossiers, quel que soit leur nom, pour en choisir un comme rendu ou référence. Les dossiers de stems, de multipistes, de freeze, de samples et de références restent à part.
+
+</details>
+
 ## 0.1.84 (2026-12-03)
 
 - Spool fits the window at any size: the home page, media and pictures fill a wide screen, and in a narrow window the song open takes the whole width (closing it brings the list back), the samples list stays readable and the top bar no longer gets cut.
