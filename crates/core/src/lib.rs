@@ -291,6 +291,8 @@ pub struct Config {
     /// default: name | null }` (the default one shows on every song).
     #[ts(type = "{ presets?: Record<string, string[]>; default?: string | null }")]
     pub check_presets: serde_json::Value,
+    /// The releases show their production chain and package (Settings; off by default).
+    pub production_chain: bool,
     /// Usage statistics and errors (crates/core/src/telemetry.rs): "yes", "no", or "" while
     /// the user has not answered (nothing is sent until they say yes).
     #[ts(type = "\"\" | \"yes\" | \"no\"")]
@@ -3481,6 +3483,7 @@ impl App {
             lang: st.get("lang").unwrap_or_default(),
             auto_analysis: st.get("auto_analysis").unwrap_or(true),
             check_presets: st.get("check_presets").unwrap_or(serde_json::Value::Null),
+            production_chain: st.get("production_chain").unwrap_or(false),
             telemetry: telemetry::choice_of(st.get(telemetry::CHOICE_KEY)),
         }
     }
@@ -3488,7 +3491,7 @@ impl App {
     /// One setting of the setup / Settings pages. Sample folders: the sample index is built
     /// again at the next scan.
     pub fn set_config(&self, key: &str, value: serde_json::Value) -> Result<Config> {
-        if !["sample_dirs", "midi_dirs", "old_drive", "artists", "work_words", "setup_done", "physical", "lang", "auto_analysis", "check_presets", telemetry::CHOICE_KEY].contains(&key) {
+        if !["sample_dirs", "midi_dirs", "old_drive", "artists", "work_words", "setup_done", "physical", "lang", "auto_analysis", "check_presets", "production_chain", telemetry::CHOICE_KEY].contains(&key) {
             return Err(tr!("settings.unknownKey", key = key));
         }
         if key == telemetry::CHOICE_KEY {
@@ -4186,7 +4189,7 @@ mod responsive_bench {
             let _ = app.releases().unwrap();
             let rel = t.elapsed().as_secs_f64();
             let t = std::time::Instant::now();
-            let r = crate::releases::Release { id: String::new(), title: format!("bench {n}"), kind: "ep".into(), artist: String::new(), date: None, cover_song: None, cover: None, notes: String::new(), songs: vec![], folder: None, created: 0.0, board: vec![] };
+            let r = crate::releases::Release { id: String::new(), title: format!("bench {n}"), kind: "ep".into(), artist: String::new(), date: None, cover_song: None, cover: None, notes: String::new(), songs: vec![], folder: None, created: 0.0, board: vec![], ..Default::default() };
             let _ = app.release_save(r).unwrap();
             let save = t.elapsed().as_secs_f64();
             if save > 1.0 || read > 1.5 {

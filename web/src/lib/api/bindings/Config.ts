@@ -47,6 +47,10 @@ auto_analysis: boolean,
  */
 check_presets: { presets?: Record<string, string[]>; default?: string | null }, 
 /**
+ * The releases show their production chain and package (Settings; off by default).
+ */
+production_chain: boolean, 
+/**
  * Usage statistics and errors (crates/core/src/telemetry.rs): "yes", "no", or "" while
  * the user has not answered (nothing is sent until they say yes).
  */

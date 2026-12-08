@@ -73,3 +73,88 @@ export const minutes = (s: number) =>
 
 /** Titles in natural order ("2 - x" before "10 - y"). */
 export const natural = (a: string, b: string) => a.localeCompare(b, "fr", { numeric: true, sensitivity: "base" });
+
+// ---- the production chain of a release: in production, package, ready, delivered, out
+export const PHASES = ["prod", "pack", "ready", "delivered", "out"] as const;
+export type Phase = (typeof PHASES)[number];
+
+/** "FRAB12600001" from whatever was typed; "" when it is not a whole ISRC. */
+export const isrcNorm = (s: string) => s.replace(/[^a-z0-9]/gi, "").toUpperCase();
+export const isrcOk = (s: string) => /^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(isrcNorm(s));
+/** "FR-AB1-26-00001" (as typed when it is not a whole ISRC). */
+export function isrcShow(s: string) {
+  const n = isrcNorm(s);
+  return n.length === 12 ? `${n.slice(0, 2)}-${n.slice(2, 5)}-${n.slice(5, 7)}-${n.slice(7)}` : s;
+}
+
+/** What a distributor asks of each track, the first ones read from the song itself (the ISRC
+ *  is optional: the distributor gives it on delivery). */
+export const PACK_KEYS = ["master", "genre", "bpm", "key", "sacem", "instru"] as const;
+export type PackKey = (typeof PACK_KEYS)[number];
+
+export type TrackPackView = { song: SongItem; isrc: string; sacem: boolean; vocals: boolean; missing: PackKey[] };
+
+/**
+ * Each present track's package and what it lacks. `instru`: the songs with vocals for which an
+ * instrumental render was found (a song with no vocals is its own instrumental).
+ */
+export function pack(r: Release, songs: SongItem[], instru: Set<number> = new Set()): TrackPackView[] {
+  const items = new Map((r.pack ?? []).map((p) => [p.song, p]));
+  return tracks(r, songs)
+    .filter((s): s is SongItem => !!s)
+    .map((song) => {
+      const p = items.get(song.id);
+      const v = { song, isrc: p?.isrc ?? "", sacem: p?.sacem ?? false, vocals: p?.vocals ?? false };
+      const missing: PackKey[] = [];
+      if (!READY.includes(song.stage ?? "") && !/master/i.test(song.temoin_rel ?? "")) missing.push("master");
+      if (!song.style) missing.push("genre");
+      if (!song.tempo) missing.push("bpm");
+      if (!song.key) missing.push("key");
+      if (!v.sacem) missing.push("sacem");
+      if (v.vocals && !instru.has(song.id)) missing.push("instru");
+      return { ...v, missing };
+    });
+}
+
+/** What the release itself lacks for its package (its barcode is optional: often the distributor's). */
+export function packMissing(r: Release, s: ReturnType<typeof summary>): string[] {
+  const out: string[] = [];
+  if (!s.cover) out.push("cover");
+  if (!r.date) out.push("date");
+  if (!r.artist.trim()) out.push("artist");
+  if (!s.count) out.push("tracks");
+  return out;
+}
+
+/**
+ * Where the release is in the chain: out once its date is passed, delivered once marked so,
+ * ready when every track is finished and its package complete, package when every track is
+ * finished, in production before.
+ */
+export function phase(r: Release, songs: SongItem[], instru?: Set<number>): Phase {
+  const days = daysUntil(r.date);
+  if (days !== null && days <= 0) return "out";
+  if (r.delivered) return "delivered";
+  const s = summary(r, songs);
+  if (!s.count || s.ready < s.present.length || s.present.length < s.count) return "prod";
+  const p = pack(r, songs, instru);
+  return p.every((x) => x.missing.length === 0) && !packMissing(r, s).length ? "ready" : "pack";
+}
+
+/** The package as text, one track a line, to paste in a distributor's form or a mail. */
+export function packText(r: Release, p: TrackPackView[]): string {
+  const head = [r.artist, r.title, kindLabel(r.kind), r.date ?? "", r.upc ? `UPC ${r.upc}` : ""].filter(Boolean).join(" - ");
+  const lines = p.map((x, i) =>
+    [
+      `${i + 1}. ${x.song.title ?? ""}${x.song.ft ? ` (ft. ${x.song.ft})` : ""}`,
+      x.isrc ? `ISRC ${isrcShow(x.isrc)}` : "",
+      x.song.style ?? "",
+      x.song.tempo ? `${Math.round(x.song.tempo)} BPM` : "",
+      x.song.key ?? "",
+      x.vocals ? "" : t("releases.pack.instrumental"),
+    ]
+      .filter(Boolean)
+      .join(" | "),
+  );
+  return [head, ...lines].join("\n");
+}

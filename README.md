@@ -186,6 +186,10 @@ notes in [Releases](https://github.com/ftstp/spool/releases).
   on all its tracks at once.
 - Right-click a release or a track to rename, reorder, copy the tracklist or delete
   (undoable).
+- A production chain for each release (on in Settings): where it stands (Production,
+  Package, Ready, Delivered, Out) and a package per track for the distributor (genre, BPM,
+  key, master, ISRC, SACEM, vocals or instrumental), what is missing flagged, copied as text
+  in one click.
 
 ### Repair and upkeep
 

@@ -170,5 +170,70 @@
   "playAll": {
     "one": "Écouter la sortie ({n} titre)",
     "other": "Écouter toute la sortie ({n} titres)"
+  },
+  "phase": {
+    "prod": "Production",
+    "prodTip": "Des titres ne sont pas encore masterisés ou finis.",
+    "pack": "Paquet",
+    "packTip": "Tous les titres sont finis : reste à compléter le paquet pour le distributeur.",
+    "ready": "Prête",
+    "readyTip": "Le paquet est complet : prête à livrer.",
+    "delivered": "Livrée",
+    "deliveredTip": "Envoyée au distributeur.",
+    "out": "Sortie",
+    "outTip": "La date de sortie est passée."
+  },
+  "pack": {
+    "title": "Paquet de sortie",
+    "chain": "Chaîne de production",
+    "todo": {
+      "one": "{n} chose à compléter",
+      "other": "{n} choses à compléter"
+    },
+    "complete": "Paquet complet.",
+    "relMissing": "Pour la sortie : {list}.",
+    "rel": {
+      "cover": "une pochette",
+      "date": "une date de sortie",
+      "artist": "un artiste",
+      "tracks": "des titres"
+    },
+    "upc": "UPC",
+    "upcPh": "facultatif, souvent donné par le distributeur",
+    "isrcBad": "« {isrc} » n'est pas un ISRC complet (12 caractères, par exemple FR-AB1-26-00001). Il est gardé tel quel.",
+    "isrcCol": "ISRC",
+    "sacemCol": "SACEM",
+    "sacemAll": "Tout cocher ou tout décocher",
+    "vocals": "Voix",
+    "left": "Reste à faire",
+    "isrcPh": "FR-AB1-26-00001",
+    "isrcOf": "ISRC de {title}",
+    "sacemTip": "Déclaré à la SACEM",
+    "sacemOf": "{title} déclaré à la SACEM",
+    "vocalsTip": "Le titre a de la voix : une version instrumentale est alors demandée.",
+    "vocalsOf": "{title} a de la voix",
+    "miss": {
+      "master": "master",
+      "masterTip": "Pas encore masterisé : étape Master ou Terminé, ou un rendu avec « master » dans son nom.",
+      "genre": "genre",
+      "genreTip": "Donne un style au morceau.",
+      "bpm": "BPM",
+      "bpmTip": "Pas de tempo connu pour ce morceau.",
+      "key": "tonalité",
+      "keyTip": "Pas de tonalité connue pour ce morceau.",
+      "sacem": "SACEM",
+      "sacemTip": "Pas encore déclaré à la SACEM.",
+      "instru": "instru",
+      "instruTip": "Aucun rendu avec « instru » dans son nom pour ce titre chanté."
+    },
+    "trackOk": "complet",
+    "copy": "Copier le paquet",
+    "copyTip": "Copie la sortie et ses titres en texte, à coller dans un formulaire ou un mail.",
+    "copied": "Paquet copié.",
+    "deliver": "Marquer comme livrée",
+    "deliverTip": "Le paquet est parti chez le distributeur : la sortie passe à Livrée. Ctrl+Z annule.",
+    "deliveredOn": "Livrée le {date}",
+    "undeliverTip": "Cliquer pour retirer « livrée ».",
+    "instrumental": "instrumental"
   }
 }

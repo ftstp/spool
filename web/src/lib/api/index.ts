@@ -221,7 +221,7 @@ export const importPrototype = (path: string) => invoke<[string, number][]>("imp
 // the preview's settings; its artists' (names, aliases, guests) from public/dev-artists.json,
 // read once at start (see artists() below)
 let devArtistCfg: Partial<Config> = {};
-const devConfig = (): Config => ({ roots: [{ label: "", path: t("app.api.preview"), artist: "" }], sample_dirs: [], midi_dirs: [], old_drive: "", artists: [], artist_aliases: {}, artist_feats: {}, artist_ignored: [], work_words: [], setup_done: !location.search.includes("setup"), live_db: true, lang: "", telemetry: location.search.includes("ask") ? "" : "no", ...devArtistCfg } as Config);
+const devConfig = (): Config => ({ roots: [{ label: "", path: t("app.api.preview"), artist: "" }], sample_dirs: [], midi_dirs: [], old_drive: "", artists: [], artist_aliases: {}, artist_feats: {}, artist_ignored: [], work_words: [], production_chain: false, setup_done: !location.search.includes("setup"), live_db: true, lang: "", telemetry: location.search.includes("ask") ? "" : "no", ...devArtistCfg } as Config);
 export const config = () =>
   inTauri ? invoke<Config>("config") : devJson<{ config?: Partial<Config> }>("dev-artists.json", {}).then((d) => ((devArtistCfg = d.config ?? {}), devConfig()));
 /** The sidebar's "Analyse" (automatic analysis off): the projects read now, the sounds after. */

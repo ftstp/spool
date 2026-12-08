@@ -83,7 +83,13 @@
     "autoOn": "Activée",
     "autoOff": "Coupée : l'analyse se lance avec le bouton « Analyser » de la barre latérale.",
     "autoOnSaid": "Analyse automatique activée",
-    "autoOffSaid": "Analyse automatique coupée : le bouton « Analyser » est en bas de la barre latérale"
+    "autoOffSaid": "Analyse automatique coupée : le bouton « Analyser » est en bas de la barre latérale",
+    "chain": "Chaîne de production des sorties",
+    "chainHint": "Sur chaque sortie : où elle en est (Production, Paquet, Prête, Livrée, Sortie) et le paquet pour le distributeur (ISRC, SACEM, genre, BPM, tonalité, master, instru).",
+    "chainOn": "Affichée sur les sorties.",
+    "chainOff": "Masquée.",
+    "chainOnSaid": "Chaîne de production affichée",
+    "chainOffSaid": "Chaîne de production masquée"
   },
   "spool": {
     "sub": "La version installée et ses mises à jour.",

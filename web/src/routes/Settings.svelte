@@ -264,6 +264,18 @@
             </label>
           </div>
 
+          <div class="item" class:live={cfg.production_chain}>
+            <div class="it">
+              <h3>{t("settings.data.chain")}</h3>
+              <p class="small muted">{t("settings.data.chainHint")}</p>
+              <p class="small state">{cfg.production_chain ? t("settings.data.chainOn") : t("settings.data.chainOff")}</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" role="switch" aria-label={t("settings.data.chain")} checked={cfg.production_chain} onchange={(e) => set("production_chain", e.currentTarget.checked, e.currentTarget.checked ? t("settings.data.chainOnSaid") : t("settings.data.chainOffSaid"))} />
+              <i></i>
+            </label>
+          </div>
+
           <div class="item" class:stack={app.scan?.running}>
             <div class="it">
               <h3>{t("settings.data.scan")}</h3>

@@ -48,10 +48,46 @@ pub struct Stored {
     /// is copied or moved.
     #[serde(default)]
     pub board: Vec<String>,
+    /// The release's barcode (UPC / EAN), often given by the distributor: may stay empty.
+    #[serde(default)]
+    pub upc: String,
+    /// The day the package was sent to the distributor ("2026-12-08"); None: not yet.
+    #[serde(default)]
+    pub delivered: Option<String>,
+    /// What the distributor asks per track (ISRC, SACEM...), by the track's song.
+    #[serde(default)]
+    pub pack: Vec<TrackPack>,
+}
+
+/// What is kept of a track's package: the song's folder and key, and what the distributor asks.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+pub struct TrackPack {
+    pub dir: String,
+    pub vkey: String,
+    /// "FRAB12600001" (kept without dashes).
+    #[serde(default)]
+    pub isrc: String,
+    /// The work is declared to the SACEM.
+    #[serde(default)]
+    pub sacem: bool,
+    /// The track has vocals (most are instrumental): an instrumental version is then asked.
+    #[serde(default)]
+    pub vocals: bool,
+}
+
+/// A track's package as the screens show it.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, TS)]
+#[ts(export)]
+pub struct PackItem {
+    #[ts(type = "number")]
+    pub song: i64,
+    pub isrc: String,
+    pub sacem: bool,
+    pub vocals: bool,
 }
 
 /// A release as the screens show it: its tracks as song ids (None: the song is gone).
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
 #[ts(export)]
 pub struct Release {
     pub id: String,
@@ -70,6 +106,16 @@ pub struct Release {
     pub created: f64,
     #[serde(default)]
     pub board: Vec<String>,
+    #[serde(default)]
+    #[ts(optional = nullable)]
+    pub upc: Option<String>,
+    #[serde(default)]
+    #[ts(optional = nullable)]
+    pub delivered: Option<String>,
+    /// Only the tracks whose song is present (a gone track's package is kept aside).
+    #[serde(default)]
+    #[ts(optional = nullable)]
+    pub pack: Option<Vec<PackItem>>,
 }
 
 /// A folder that looks like a release ("- LP - Paper Tides"), not made one yet.
@@ -173,6 +219,17 @@ pub fn list(con: &Connection) -> rusqlite::Result<Vec<Release>> {
             folder: r.folder,
             created: r.created,
             board: r.board,
+            upc: Some(r.upc).filter(|u| !u.is_empty()),
+            delivered: r.delivered,
+            pack: Some(
+                r.pack
+                    .iter()
+                    .filter_map(|p| {
+                        id_of(&TrackRef { dir: p.dir.clone(), vkey: p.vkey.clone() })
+                            .map(|song| PackItem { song, isrc: p.isrc.clone(), sacem: p.sacem, vocals: p.vocals })
+                    })
+                    .collect(),
+            ),
         })
         .collect();
     // the next to come out first, then the undated by newest
@@ -202,6 +259,32 @@ pub fn to_stored(con: &Connection, r: &Release, old: Option<&Stored>) -> rusqlit
             None => gone.next(),
         })
         .collect();
+    // the package: the screen's (None: an older screen that does not know it, the stored one
+    // stays), and the stored entries of songs no longer present, kept for when they come back
+    let pack = match &r.pack {
+        None => old.map(|o| o.pack.clone()).unwrap_or_default(),
+        Some(items) => {
+            let mut v: Vec<TrackPack> = items
+                .iter()
+                .filter_map(|p| {
+                    by_id.get(&p.song).map(|t| TrackPack {
+                        dir: t.dir.clone(),
+                        vkey: t.vkey.clone(),
+                        isrc: norm_isrc(&p.isrc),
+                        sacem: p.sacem,
+                        vocals: p.vocals,
+                    })
+                })
+                .filter(|p| p != &TrackPack { dir: p.dir.clone(), vkey: p.vkey.clone(), ..Default::default() })
+                .collect();
+            for o in old.map(|o| o.pack.as_slice()).unwrap_or_default() {
+                if !by_key.contains_key(&(o.dir.clone(), o.vkey.clone())) && !v.iter().any(|x| x.dir == o.dir && x.vkey == o.vkey) {
+                    v.push(o.clone());
+                }
+            }
+            v
+        }
+    };
     Ok(Stored {
         id: r.id.clone(),
         title: r.title.trim().to_string(),
@@ -215,7 +298,27 @@ pub fn to_stored(con: &Connection, r: &Release, old: Option<&Stored>) -> rusqlit
         folder: r.folder.clone(),
         created: if r.created > 0.0 { r.created } else { old.map(|o| o.created).unwrap_or(0.0) },
         board: r.board.clone(),
+        upc: match &r.upc {
+            None => old.map(|o| o.upc.clone()).unwrap_or_default(),
+            Some(u) => u.chars().filter(|c| c.is_ascii_digit()).collect(),
+        },
+        delivered: r.delivered.clone().filter(|d| !d.is_empty()),
+        pack,
     })
+}
+
+/// "fr-ab1-26-00001" -> "FRAB12600001": letters and digits only, in capitals.
+pub fn norm_isrc(s: &str) -> String {
+    s.chars().filter(|c| c.is_ascii_alphanumeric()).map(|c| c.to_ascii_uppercase()).collect()
+}
+
+/// An ISRC as it is usually written: "FR-AB1-26-00001" (left as typed when it is not 12 long).
+pub fn show_isrc(s: &str) -> String {
+    let n = norm_isrc(s);
+    if n.len() != 12 {
+        return s.to_string();
+    }
+    format!("{}-{}-{}-{}", &n[..2], &n[2..5], &n[5..7], &n[7..])
 }
 
 /// Folders whose name says EP / LP / album / mixtape and that hold 2 songs or more, not made a
@@ -285,6 +388,47 @@ mod tests {
         assert!(KIND.is_match("- LP - Ember"));
         assert!(!KIND.is_match("Help me"));
         assert!(!KIND.is_match("Lipstick"));
+    }
+
+    #[test]
+    fn isrcs_are_kept_plain_and_shown_with_dashes() {
+        assert_eq!(norm_isrc("fr-ab1-26-00007"), "FRAB12600007");
+        assert_eq!(show_isrc("FRAB12600007"), "FR-AB1-26-00007");
+        assert_eq!(show_isrc("abc"), "abc");
+    }
+
+    #[test]
+    fn a_package_follows_its_songs_and_an_older_screen_keeps_it() {
+        let con = Connection::open_in_memory().unwrap();
+        con.execute_batch(
+            "create table songs (id integer primary key, song_dir text, vkey text, gone integer default 0);
+             insert into songs(id, song_dir, vkey) values (1, 'A', 'a'), (2, 'B', 'b');",
+        )
+        .unwrap();
+        let gone = TrackPack { dir: "C".into(), vkey: "c".into(), isrc: "FRAB12600003".into(), sacem: true, vocals: false };
+        let old = Stored { id: "r1".into(), title: "T".into(), pack: vec![gone.clone()], ..Default::default() };
+        let screen = Release {
+            id: "r1".into(),
+            title: "T".into(),
+            songs: vec![Some(1), Some(2)],
+            upc: Some("0 123-456".into()),
+            pack: Some(vec![
+                PackItem { song: 1, isrc: "fr-ab1-26-00001".into(), sacem: true, vocals: false },
+                PackItem { song: 2, ..Default::default() },
+            ]),
+            ..Default::default()
+        };
+        let s = to_stored(&con, &screen, Some(&old)).unwrap();
+        assert_eq!(s.upc, "0123456");
+        // an empty entry is not kept; the gone song's stays
+        assert_eq!(s.pack.len(), 2);
+        assert_eq!(s.pack[0].isrc, "FRAB12600001");
+        assert_eq!(s.pack[1], gone);
+        // a screen that sends no package keeps the stored one
+        let older = Release { pack: None, upc: None, ..screen.clone() };
+        let s2 = to_stored(&con, &older, Some(&s)).unwrap();
+        assert_eq!(s2.pack, s.pack);
+        assert_eq!(s2.upc, "0123456");
     }
 
     #[test]

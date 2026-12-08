@@ -13,7 +13,7 @@ fn main() {
     let h = &hints[0];
     let mk = |title: &str, kind: &str, ids: Vec<i64>, folder: Option<String>| app_core::releases::Release {
         id: String::new(), title: title.into(), kind: kind.into(), artist: String::new(), date: None, cover_song: None, cover: None, notes: String::new(),
-        songs: ids.into_iter().map(Some).collect(), folder, created: 0.0, board: vec![],
+        songs: ids.into_iter().map(Some).collect(), folder, created: 0.0, board: vec![], ..Default::default()
     };
     let (sooth, _) = app.release_save(mk(&h.title, &h.kind, h.songs.clone(), Some(h.folder.clone()))).unwrap();
     let p = app.release_arrange_plan(&sooth, None).unwrap();

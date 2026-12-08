@@ -173,5 +173,70 @@
   "playAll": {
     "one": "Play the release ({n} track)",
     "other": "Play the whole release ({n} tracks)"
+  },
+  "phase": {
+    "prod": "Production",
+    "prodTip": "Some tracks are not mastered or finished yet.",
+    "pack": "Package",
+    "packTip": "Every track is finished: the package for the distributor is left to complete.",
+    "ready": "Ready",
+    "readyTip": "The package is complete: ready to deliver.",
+    "delivered": "Delivered",
+    "deliveredTip": "Sent to the distributor.",
+    "out": "Out",
+    "outTip": "The release date has passed."
+  },
+  "pack": {
+    "title": "Release package",
+    "chain": "Production chain",
+    "todo": {
+      "one": "{n} thing to complete",
+      "other": "{n} things to complete"
+    },
+    "complete": "Package complete.",
+    "relMissing": "For the release: {list}.",
+    "rel": {
+      "cover": "a cover",
+      "date": "a release date",
+      "artist": "an artist",
+      "tracks": "tracks"
+    },
+    "upc": "UPC",
+    "upcPh": "optional, often given by the distributor",
+    "isrcBad": "\"{isrc}\" is not a whole ISRC (12 characters, for example FR-AB1-26-00001). It is kept as typed.",
+    "isrcCol": "ISRC",
+    "sacemCol": "SACEM",
+    "sacemAll": "Tick or untick all",
+    "vocals": "Vocals",
+    "left": "Left to do",
+    "isrcPh": "FR-AB1-26-00001",
+    "isrcOf": "ISRC of {title}",
+    "sacemTip": "Registered with the SACEM",
+    "sacemOf": "{title} registered with the SACEM",
+    "vocalsTip": "The track has vocals: an instrumental version is then asked for.",
+    "vocalsOf": "{title} has vocals",
+    "miss": {
+      "master": "master",
+      "masterTip": "Not mastered yet: stage Master or Done, or a render with \"master\" in its name.",
+      "genre": "genre",
+      "genreTip": "Give the song a style.",
+      "bpm": "BPM",
+      "bpmTip": "No known tempo for this song.",
+      "key": "key",
+      "keyTip": "No known key for this song.",
+      "sacem": "SACEM",
+      "sacemTip": "Not registered with the SACEM yet.",
+      "instru": "instrumental",
+      "instruTip": "No render with \"instru\" in its name for this sung track."
+    },
+    "trackOk": "complete",
+    "copy": "Copy the package",
+    "copyTip": "Copies the release and its tracks as text, to paste in a form or a mail.",
+    "copied": "Package copied.",
+    "deliver": "Mark as delivered",
+    "deliverTip": "The package went to the distributor: the release moves to Delivered. Ctrl+Z undoes.",
+    "deliveredOn": "Delivered on {date}",
+    "undeliverTip": "Click to take \"delivered\" off.",
+    "instrumental": "instrumental"
   }
 }

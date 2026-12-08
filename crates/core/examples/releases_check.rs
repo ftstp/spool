@@ -10,7 +10,7 @@ fn main() {
     let r = app_core::releases::Release {
         id: String::new(), title: h.title.clone(), kind: h.kind.clone(), artist: h.artist.clone(), date: Some("2026-11-25".into()),
         cover_song: h.songs.first().copied(), cover: None, notes: String::new(), songs: h.songs.iter().map(|s| Some(*s)).collect(),
-        folder: Some(h.folder.clone()), created: 0.0, board: vec![],
+        folder: Some(h.folder.clone()), created: 0.0, board: vec![], ..Default::default()
     };
     let (id, st) = app.release_save(r).unwrap();
     println!("saved {id}: {:?}", st.label);

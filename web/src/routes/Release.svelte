@@ -12,6 +12,7 @@
   import Stage from "../lib/components/Stage.svelte";
   import PlayBtn from "../lib/components/PlayBtn.svelte";
   import { KIND_KEYS, kinds, countdown, daysUntil, kindLabel, longDate, minutes, summary } from "../lib/releases";
+  import ReleasePack from "../lib/components/ReleasePack.svelte";
   import { dur } from "../lib/format";
   import { t } from "../lib/i18n/index.svelte";
   import BoardFiles from "../lib/components/BoardFiles.svelte";
@@ -324,6 +325,7 @@
       </div>
     </section>
     {#if r.folder}<p class="small faint">{t("releases.page.fromFolder", { folder: r.folder })}</p>{/if}
+    {#if app.config?.production_chain}<ReleasePack {r} {save} />{/if}
     </div>
     <aside class="side">
       <section class="card">

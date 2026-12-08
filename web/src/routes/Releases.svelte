@@ -6,7 +6,7 @@
   import type { ReleaseHint } from "../lib/api";
   import { app } from "../lib/state.svelte";
   import Art from "../lib/components/Art.svelte";
-  import { KIND_KEYS, countdown, kindLabel, longDate, minutes, natural, summary } from "../lib/releases";
+  import { KIND_KEYS, countdown, kindLabel, longDate, minutes, natural, phase, summary } from "../lib/releases";
   import PlayBtn from "../lib/components/PlayBtn.svelte";
   import { tracksOf, releasePlaying, playRelease } from "../lib/releasePlay.svelte";
   import { t } from "../lib/i18n/index.svelte";
@@ -52,7 +52,7 @@
       creating = false;
     }
   }
-  const all = $derived(app.releases.map((r) => ({ r, s: summary(r, app.songs) })));
+  const all = $derived(app.releases.map((r) => ({ r, s: { ...summary(r, app.songs), phase: phase(r, app.songs) } })));
 
   // a release played whole, from its card (see lib/releasePlay)
   const isPlaying = releasePlaying;
@@ -146,6 +146,7 @@
           </div>
           <div class="info">
             <b class="t">{r.title}</b>
+            {#if app.config?.production_chain}<span class="ph small ph-{s.phase}" title={t(`releases.phase.${s.phase}Tip`)}>{t(`releases.phase.${s.phase}`)}</span>{/if}
             <span class="small muted">{kindLabel(r.kind)}{r.artist ? ` · ${r.artist}` : ""}</span>
             <span class="small faint">{t("releases.nTracks", { n: s.count })}{s.seconds ? ` · ${minutes(s.seconds)}` : ""}</span>
             <div class="prog" title={t("releases.readyTitle", { n: s.ready, total: s.count })}>
@@ -245,4 +246,7 @@
   .hint { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: var(--r); border: 1px dashed var(--line); }
   .hi { display: flex; flex-direction: column; min-width: 0; }
   .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ph { align-self: flex-start; padding: 0 8px; border-radius: 999px; font-size: 11px; color: var(--muted); background: color-mix(in srgb, var(--line) 50%, transparent); }
+  .ph-ready, .ph-delivered { color: var(--ink); background: var(--accent-bg); }
+  .ph-out { color: var(--on-accent); background: var(--accent); }
 </style>

@@ -83,7 +83,13 @@
     "autoOn": "On",
     "autoOff": "Off: the analysis runs with the sidebar's \"Analyse\" button.",
     "autoOnSaid": "Automatic analysis on",
-    "autoOffSaid": "Automatic analysis off: the \"Analyse\" button is at the bottom of the sidebar"
+    "autoOffSaid": "Automatic analysis off: the \"Analyse\" button is at the bottom of the sidebar",
+    "chain": "Releases production chain",
+    "chainHint": "On each release: where it is (Production, Package, Ready, Delivered, Out) and the package for the distributor (ISRC, SACEM, genre, BPM, key, master, instrumental).",
+    "chainOn": "Shown on releases.",
+    "chainOff": "Hidden.",
+    "chainOnSaid": "Production chain shown",
+    "chainOffSaid": "Production chain hidden"
   },
   "spool": {
     "sub": "The installed version and its updates.",

@@ -5,6 +5,16 @@ installed copies offer each update by themselves.
 
 *This file is generated from `CHANGELOG.json` at each release.*
 
+## 0.1.86 (2026-12-08)
+
+- Releases can follow their production chain (turn it on in Settings > Data): each release shows where it is (Production, Package, Ready, Delivered, Out) and a package per track for the distributor, filled in with what Spool already knows: genre, BPM, key, master, ISRC, SACEM, vocals or instrumental. What is missing is flagged, and "Copy the package" turns it into text ready to paste.
+
+<details><summary>En français</summary>
+
+- Les sorties peuvent suivre leur chaîne de production (à activer dans Réglages > Données) : chaque sortie montre où elle en est (Production, Paquet, Prête, Livrée, Sortie) et un paquet par titre pour le distributeur, pré-rempli avec ce que Spool sait déjà : genre, BPM, tonalité, master, ISRC, SACEM, voix ou instrumental. Ce qui manque est signalé, et « Copier le paquet » le met en texte prêt à coller.
+
+</details>
+
 ## 0.1.85 (2026-12-08)
 
 - A song's renders now include the exports kept in any of its sub-folders, whatever the folder is called, so you can pick one as the render or a reference. Stems, multitracks, freezes, samples and reference folders stay out.
